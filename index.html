@@ -340,6 +340,8 @@ button[disabled]{opacity:.5;cursor:default}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (max-width:380px){.g2{grid-template-columns:1fr}.cell small{font-size:9.5px}}
+/* 1.9 */
+.ssr{border:1px solid var(--line,#d5dbe3);border-radius:14px;padding:10px;margin-bottom:10px}.ssr-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 /* 1.8 */
 .occbox{margin:6px 0 2px}.occd{font-size:12px;color:var(--mut,#667);margin-bottom:5px}.occ{display:inline-block;font-size:12.5px;padding:3px 10px;border-radius:99px;margin:0 0 4px 6px;background:color-mix(in srgb,var(--pri,#0a3a7a) 12%,transparent)}
 .occ[data-k="h"]{background:color-mix(in srgb,#2a9d6a 16%,transparent)}.occ[data-k="g"]{background:color-mix(in srgb,#8a6d3b 16%,transparent)}.occ.hol{background:color-mix(in srgb,#d33 18%,transparent);color:#b22;font-weight:700}
@@ -444,7 +446,7 @@ input,select,textarea,button{font-family:inherit}
 const FA='۰۱۲۳۴۵۶۷۸۹';
 let invOv=null;
 const EN=()=>{if(invOv)return invOv==='en';try{return !!(S&&S.settings&&S.settings.digits==='en')}catch(e){return false}};
-const fa=s=>EN()?String(s):String(s).replace(/\d/g,d=>FA[d]);
+const fa=s=>EN()?String(s).replace(/[۰-۹]/g,d=>FA.indexOf(d)):String(s).replace(/\d/g,d=>FA[d]);
 const unfa=s=>String(s).replace(/[۰-۹]/g,d=>FA.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٬،,\s]/g,'').replace(/٫/g,'.');
 const num=s=>{const v=parseFloat(unfa(s));return isNaN(v)?0:v};
 const sep=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,EN()?',':'٬');
@@ -748,7 +750,7 @@ function applyLook(){const r=document.documentElement,s=S.settings;const MK={oce
   if(s.theme==='light'||s.theme==='dark')r.setAttribute('data-mode',s.theme);else r.removeAttribute('data-mode');
   r.setAttribute('data-font',FONT_LIST.some(f=>f[0]===s.font)?s.font:'thameen');r.setAttribute('data-accent',ACC.some(a=>a[0]===s.accent)?s.accent:'karmali')}
 const TYPE={fixed:'فیکسه',hourly:'ساعتی',invoice:'پروژه‌ای'};
-const TYPEL={fixed:'فیکسه (حقوق ثابت ماهانه)',hourly:'ساعتی (مبلغ برای ۲۲۰ ساعت + ضرایب)',invoice:'پروژه‌ای / فاکتوری'};
+const TYPEL={fixed:'فیکسه (حقوق ثابت ماهانه)',hourly:'ساعتی (توافقی - قانون کار)',invoice:'پروژه‌ای / فاکتوری'};
 const ui={tab:'today',pid:null,jy:0,jm:0,mpid:'all',rpid:null,rjy:0,rjm:0,rmode:'month',prompts:[]};
 const clientName=id=>{const c=C(id);return c?c.name:'بدون کارفرما'};
 const payrollProjects=()=>S.projects.filter(p=>p.type!=='invoice');
@@ -1006,18 +1008,39 @@ function sessionsView(p){
   }else h+=empty('هنوز فاکتوری از جلسه‌ها صادر نشده.');
   return h;
 }
+const itemsOfSess=x=>x.items&&x.items.length?x.items:[{k:'svc',desc:x.title,qty:0,unit:'',price:x.amount,total:x.amount}];
 function openSession(pid,id){
   const p=P(pid);if(!guard(p))return;const ex=id?SS().find(s=>s.id===id):null;
   if(ex&&invOf(ex)){const j=invOf(ex);openSheet('جلسه‌ی فاکتورشده','<p>این جلسه در «'+esc(j.title)+'» آمده است. برای تغییر آن، اول فاکتور را باطل کنید.</p>',[{label:'دیدن فاکتور',cls:'pri',fn:()=>{setTimeout(()=>openItem('job',pid,j.id),0);return false}}]);return}
   const s=ex||{date:todayISO(),title:'',amount:p.sessAmount||0,note:''};
-  const titles=[...new Set(SS().filter(x=>x.pid===pid).map(x=>x.title))];
-  const body=fld('تاریخ جلسه',jdateField('ss-date',s.date))+fld('شرح عملیات',inp('ss-title',s.title,'list="dl-st" placeholder="مثلاً برداشت و پیاده‌سازی"'),'ss-title')+'<datalist id="dl-st">'+titles.map(t=>'<option value="'+esc(t)+'">').join('')+'</datalist>'+
-    fld('هزینه‌ی این جلسه ('+unit()+')',moneyIn('ss-amount',s.amount),'ss-amount')+fld('یادداشت (اختیاری)',inp('ss-note',s.note||''),'ss-note');
-  const acts=[{label:'ذخیره',cls:'pri',fn:()=>{const title=val('ss-title').trim()||'جلسه',amount=Math.round(fromDisp(num(val('ss-amount'))));
-    if(amount<=0){toast('هزینه‌ی جلسه را وارد کنید');return false}
-    const o=ex||{id:uid(),pid,invId:null};Object.assign(o,{date:jdateVal('ss-date'),title,amount,note:val('ss-note').trim()});if(!ex)SS().push(o);saveS();render();toast('جلسه ثبت شد')}}];
+  let rows=ex?itemsOfSess(ex).map(x=>Object.assign({},x)):[{k:'svc',desc:'',qty:0,unit:'',price:p.sessAmount||0,total:p.sessAmount||0}];
+  const titles=[...new Set(SS().filter(x=>x.pid===pid).flatMap(x=>itemsOfSess(x).map(i=>i.desc||x.title)))].filter(Boolean);
+  const us=(S.settings.units||[]).slice();
+  const rowH=(r,i)=>{const g=r.k==='item';
+    return '<div class="ssr"><div class="ssr-h"><b>ردیف '+fa(i+1)+'</b>'+(rows.length>1?'<button type="button" class="btn sm danger" data-ssdel="'+i+'">حذف ردیف</button>':'')+'</div>'+
+    '<div class="g2">'+fld('نوع',sel('ss-k'+i,[['svc','خدمت'],['item','کالا']],r.k),'ss-k'+i)+(g?fld('واحد',sel('ss-u'+i,[['','—']].concat((r.unit&&!us.includes(r.unit)?us.concat([r.unit]):us).map(u=>[u,u])),r.unit||''),'ss-u'+i):'<div></div>')+'</div>'+
+    fld('شرح',inp('ss-d'+i,r.desc,'list="dl-st" placeholder="'+(g?'مثلاً لامپ':'مثلاً برداشت توپوگرافی')+'"'),'ss-d'+i)+
+    '<div class="g2">'+(g?fld('تعداد',inp('ss-q'+i,r.qty?fmtNum(r.qty):'','inputmode="decimal" placeholder="۱"'),'ss-q'+i):'<div></div>')+fld(g?'قیمت هر واحد ('+unit()+')':'قیمت ('+unit()+')',moneyIn('ss-p'+i,r.price),'ss-p'+i)+'</div></div>'};
+  const rowsHTML=()=>rows.map(rowH).join('');
+  const collect=()=>rows.map((r,i)=>{if(!$('#ss-k'+i))return r;const k=val('ss-k'+i)||'svc',g=k==='item',q=g?num(val('ss-q'+i)):0,qty=g?(q>0?q:1):0,price=Math.round(fromDisp(num(val('ss-p'+i))));
+    return{k,desc:val('ss-d'+i).trim(),qty,unit:g?val('ss-u'+i):'',price,total:g?Math.round(qty*price):price}});
+  const tot=()=>{const t=collect().reduce((a,r)=>a+r.total,0);const e=$('#ss-tot');if(e)e.textContent=money(t)};
+  const body=fld('تاریخ جلسه',jdateField('ss-date',s.date))+'<datalist id="dl-st">'+titles.map(t=>'<option value="'+esc(t)+'">').join('')+'</datalist>'+
+    '<p class="lbl">ردیف‌های این جلسه</p><div id="ss-rows">'+rowsHTML()+'</div><div class="acts"><button type="button" class="btn sm" data-ssadd="1">+ افزودن ردیف</button></div><p class="mut">هر فعالیت یا کالای این جلسه یک ردیف جدا است. کالا تعداد و واحد دارد؛ در خدمات تعداد و واحد خط‌تیره چاپ می‌شود.</p>'+
+    '<dl class="kv num"><dt>جمع این جلسه</dt><dd id="ss-tot">'+money(rows.reduce((a,r)=>a+r.total,0))+'</dd></dl>'+fld('یادداشت (اختیاری)',inp('ss-note',s.note||''),'ss-note');
+  const acts=[{label:'ذخیره',cls:'pri',fn:()=>{const all=collect().filter(r=>r.desc||r.price>0);const amount=all.reduce((a,r)=>a+r.total,0);
+    if(amount<=0){toast('قیمت حداقل یک ردیف را وارد کنید');return false}
+    const items=all.map(r=>Object.assign({},r,{desc:r.desc||'جلسه'}));const title=items.map(r=>r.desc).join('، ');
+    const o=ex||{id:uid(),pid,invId:null};Object.assign(o,{date:jdateVal('ss-date'),title,amount,items,note:val('ss-note').trim()});if(!ex)SS().push(o);saveS();render();toast('جلسه ثبت شد')}}];
   if(ex)acts.push({label:'حذف',cls:'danger',fn:()=>{S.sessions=SS().filter(x=>x!==ex);saveS();render();toast('جلسه حذف شد')}});
   openSheet(ex?'ویرایش جلسه':'جلسه‌ی جدید — '+p.name,body,acts);
+  const redraw=()=>{$('#ss-rows').innerHTML=rowsHTML();tot()};
+  const sb=$('#sheetBody');
+  sb.onclick=e=>{const a=e.target.closest('[data-ssadd]'),d=e.target.closest('[data-ssdel]');
+    if(a){rows=collect();rows.push({k:'svc',desc:'',qty:0,unit:'',price:0,total:0});redraw()}
+    else if(d){rows=collect();rows.splice(+d.dataset.ssdel,1);redraw()}};
+  sb.onchange=e=>{if(e.target.id&&e.target.id.indexOf('ss-k')===0){rows=collect();redraw()}};
+  sb.addEventListener('input',()=>setTimeout(tot,0));
 }
 function nextNo(p,commit){
   const c=C(p.clientId);let code,seq;
@@ -1027,7 +1050,7 @@ function nextNo(p,commit){
   return{code,seq,no:pad(code)+'-'+String(seq).padStart(3,'0')};
 }
 function invCalc(d,ss){
-  const rows=[];ss.forEach(x=>rows.push({k:'svc',sess:true,desc:x.title,price:x.amount,total:x.amount}));
+  const rows=[];ss.forEach(x=>itemsOfSess(x).forEach(it=>rows.push({k:it.k||'svc',sess:true,desc:it.desc||x.title,qty:it.qty||0,unit:it.unit||'',price:it.price,total:it.total})));
   d.lines.forEach((l,i)=>rows.push(Object.assign({idx:i},l)));
   const sub=rows.reduce((t,r)=>t+r.total,0);
   const da=d.discType==='pct'?Math.round(sub*Math.min(100,Math.max(0,d.disc))/100):Math.min(sub,Math.max(0,Math.round(d.disc)));
@@ -1086,7 +1109,7 @@ function openInvoice(pid,keep){
     if(cl&&!cl.abbr){const ab=(d.abbr||'').toUpperCase().replace(/[^A-Z]/g,'');if(!ab){toast('حروف اختصاری انگلیسی کارفرما را بنویسید');return false}
       if(S.clients.some(x=>x.abbr===ab)){toast('این حروف برای کارفرمای دیگری است');return false}cl.abbr=ab}
     const n2=nextNo(p,true),sess=invSess(d),tf=titleFlags(c2.rows,d.tSvc,d.tGoods);
-    const lines=c2.rows.map(r=>({k:r.qty>0?'item':'svc',desc:r.desc,unit:r.unit||'',qty:r.qty||0,price:r.price||0,total:r.total,sess:!!r.sess}));
+    const lines=c2.rows.map(r=>({k:r.sess?(r.k||'svc'):(r.qty>0?'item':'svc'),desc:r.desc,unit:r.unit||'',qty:r.qty||0,price:r.price||0,total:r.total,sess:!!r.sess}));
     const j={id:uid(),pid,title:'فاکتور '+n2.no,no:n2.no,date:d.date,invoiceDate:d.date,amount:c2.pay,subtotal:c2.sub,discType:d.discType,disc:d.disc,discAmt:c2.da,lines,when:'',note:d.note.trim(),sessIds:sess.map(x=>x.id),bankId:d.bank||'',cur:d.cur,sub:d.sub||'',oId:!!d.oId,
       paper:d.paper||'auto',digits:d.digits||'',profId:d.profId||'',signId:d.signId||'',stampId:d.stampId||'',stampPos:d.stampPos||'',tSvc:tf.tS,tGoods:tf.tG};
     S.jobs.push(j);sess.forEach(x=>{x.invId=j.id});if(j.bankId)S.settings.lastBank=j.bankId;ui.ssel=[];ui.invDraft=null;saveS();render();toast('فاکتور '+fa(n2.no)+' صادر شد');setTimeout(()=>openInvoiceView(j.id),400)}}]);
@@ -1148,7 +1171,7 @@ async function drawInvoice(j){
   const bw=(DW-2*M-30)/2;
   const party=(x,title,name,phone,addr)=>{box(x,y,bw,150);const sx=x+bw-46;cx.strokeStyle='#222';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(sx,y);cx.lineTo(sx,y+150);cx.moveTo(x,y+50);cx.lineTo(sx,y+50);cx.moveTo(x,y+100);cx.lineTo(sx,y+100);cx.stroke();
     cx.save();cx.translate(sx+23,y+75);cx.rotate(-Math.PI/2);T(title,0,0,{align:'center',wt:800,sz:26});cx.restore();
-    [['نام شخص/شرکت:',name],['تلفن/موبایل:',phone],['آدرس:',addr]].forEach((r,i)=>{const yy=y+25+i*50,lw=mw(r[0],24,800);T(r[0],sx-14,yy,{wt:800,sz:24});const ev=sx-14-lw-14;T(fit(fa(r[1]||''),ev-(x+14),26),ev,yy,{sz:26})})};
+    [['نام شخص/شرکت:',name],['تلفن/موبایل:',phone],['آدرس:',addr]].forEach((r,i)=>{const yy=y+25+i*50,lw=mw(r[0],24,800);T(r[0],sx-14,yy,{wt:800,sz:24});const ev=sx-14-lw-14;T(fit(fa(r[1]||''),ev-(x+14),26),ev,yy,{sz:26,dir:i===1?'ltr':'rtl'})})};
   const hasQ=L.some(l=>l.qty>0);let cw,heads;
   if(hasQ){cw=[70,0,110,130,250,300];heads=['ردیف','شرح کالا / خدمات','تعداد','سنجش','قیمت واحد ('+U+')','قیمت کل ('+U+')']}
   else{cw=[70,0,330];heads=['ردیف','شرح کالا / خدمات','قیمت ('+U+')']}
@@ -1161,7 +1184,7 @@ async function drawInvoice(j){
   newPage();head(true);
   party(DW-M-bw,'فروشنده',sl.name,sl.phone,sl.addr);party(M,'خریدار',cl.name,cl.phone,cl.addr);y+=176;
   rowDraw(heads,56,true);
-  const rows=L.map((l,i)=>{const lines=wrap(l.desc,cw[1]-28,26,400,3),cells=hasQ?[fa(i+1),'',l.qty>0?fa(fmtD(l.qty)):'',l.qty>0?(l.unit||''):'',l.qty>0&&l.price?mv(l.price):'',mv(l.total)]:[fa(i+1),'',mv(l.total)];return{cells,h:Math.max(52,lines.length*36+16),lines}});
+  const rows=L.map((l,i)=>{const lines=wrap(l.desc,cw[1]-28,26,400,3),cells=hasQ?[fa(i+1),'',l.qty>0?fa(fmtD(l.qty)):'—',l.qty>0?(l.unit||'—'):'—',l.qty>0&&l.price?mv(l.price):'—',mv(l.total)]:[fa(i+1),'',mv(l.total)];return{cells,h:Math.max(52,lines.length*36+16),lines}});
   while(rows.length<2)rows.push({cells:hasQ?['','','','','','']:['','',''],h:52,lines:[]});
   rows.forEach((r,i)=>{const need=(i===rows.length-1)?F:60;if(y+r.h+need>DH-M){newPage();head(false);rowDraw(heads,56,true)}rowDraw(r.cells,r.h,false,r.lines)});
   if(y+F>DH-M){newPage();head(false)}
@@ -1173,7 +1196,7 @@ async function drawInvoice(j){
   wrap(words,DW-2*M-tw-60-lw2,28,600,2).forEach((t,kk)=>T(t,DW-M-lw2-16,y+24+kk*42,{sz:28,wt:600}));
   const by=y+tr.length*rh+30;
   if(bk){const bx=M,bwid=560,bh=200;cx.strokeStyle='#222';cx.lineWidth=2;cx.strokeRect(bx,by,bwid,bh);T('اطلاعات بانکی:',bx+bwid-16,by+28,{wt:800,sz:26});
-    [['بانک '+bk.bank+(bk.branch?' — شعبه '+bk.branch:'')],bk.holder?['به نام '+bk.holder]:null,bk.card?['شماره کارت: '+fa(grp4(bk.card))]:null,bk.sheba?['شماره شبا: IR'+fa(bk.sheba)]:null].filter(Boolean).forEach((r,kk)=>T(r[0],bx+bwid-16,by+66+kk*36,{sz:25}))}
+    [['بانک '+bk.bank+(bk.branch?' — شعبه '+bk.branch:'')],bk.holder?['به نام '+bk.holder]:null,bk.card?['شماره کارت:',fa(grp4(bk.card))]:null,bk.sheba?['شماره شبا:','IR'+fa(bk.sheba)]:null].filter(Boolean).forEach((r,kk)=>{const yy=by+66+kk*36,xr=bx+bwid-16;T(r[0],xr,yy,{sz:25});if(r[1]){const lw=mw(r[0],25,400);T(r[1],xr-lw-12,yy,{sz:25,dir:'ltr'})}})}
   /* marked place for stamp and signature, full name under it */
   const sw=440,sh=190,sx=DW-M-sw;
   cx.save();cx.setLineDash([10,8]);cx.strokeStyle='#8a8a8a';cx.lineWidth=2;cx.strokeRect(sx,by,sw,sh);cx.restore();
@@ -1268,17 +1291,20 @@ function spClients(){
    (L.length?'<div class="rows">'+L.map(c=>{const n=S.projects.filter(p=>p.clientId===c.id).length;return '<button class="row" data-act="editClient" data-id="'+c.id+'"><span class="rt"><b>'+esc(clientWord(c)+' '+c.name)+'</b><small>'+fa(n)+' پروژه'+(c.phone?' · '+esc(c.phone):'')+'</small></span><span class="chev" aria-hidden="true">‹</span></button>'}).join('')+'</div>':empty('کارفرمایی ثبت نشده.'))+
    '<div class="acts"><button class="btn pri" data-act="newClient">افزودن شرکت یا کارفرما</button></div></section>';
 }
+const CL_PRE=['شرکت','مهندس','دکتر','آقای','خانم','جناب','سرکار','استاد','موسسه','مؤسسه','گروه','فروشگاه'];
+function clientFull(n,k,tt){const f=n.split(/\s+/)[0];if(k==='company')return f==='شرکت'?n:'شرکت '+n;if(tt&&!CL_PRE.includes(f))return tt+' '+n;return n}
 function openClient(id){
   const c=id?C(id):{name:'',phone:'',kind:'company'};
-  const acts=[{label:'ذخیره',cls:'pri',fn:()=>{const n=val('cf-name').trim();if(!n){toast('نام را بنویسید');return false}
-    const k=val('cf-kind')||'company',ph=val('cf-phone').trim(),ab=val('cf-abbr').toUpperCase().replace(/[^A-Z]/g,''),ad=val('cf-addr').trim();
+  const acts=[{label:'ذخیره',cls:'pri',fn:()=>{let n=val('cf-name').trim();if(!n){toast('نام را بنویسید');return false}
+    const k=val('cf-kind')||'company',tt=k==='person'?val('cf-title'):'';n=clientFull(n,k,tt);ph=val('cf-phone').trim(),ab=val('cf-abbr').toUpperCase().replace(/[^A-Z]/g,''),ad=val('cf-addr').trim();
     if(ab&&S.clients.some(x=>x.id!==id&&x.abbr===ab)){toast('این حروف اختصاری برای کارفرمای دیگری است');return false}
-    if(id){Object.assign(c,{name:n,phone:ph,kind:k,abbr:ab,addr:ad})}else S.clients.push({id:uid(),name:n,phone:ph,kind:k,abbr:ab,addr:ad});
-    saveS();render();toast(clientWord({kind:k})+' '+n+(id?' ویرایش شد':' افزوده شد'))}}];
+    if(id){Object.assign(c,{name:n,phone:ph,kind:k,abbr:ab,addr:ad,title:tt})}else S.clients.push({id:uid(),name:n,phone:ph,kind:k,abbr:ab,addr:ad,title:tt});
+    saveS();render();toast(n+(id?' ویرایش شد':' افزوده شد'))}}];
   if(id)acts.push({label:'حذف',cls:'danger',fn:()=>{
     if(S.projects.some(p=>p.clientId===id)){toast('اول پروژه‌های '+clientWord(c)+' '+c.name+' را به کارفرمای دیگر منتقل کنید');return false}
     S.clients=S.clients.filter(x=>x.id!==id);saveS();render();toast(clientWord(c)+' '+c.name+' حذف شد')}});
-  openSheet(id?'ویرایش کارفرما':'کارفرمای جدید',fld('نوع',sel('cf-kind',[['company','شرکت'],['person','شخص']],c.kind||'company'),'cf-kind')+fld('نام',inp('cf-name',c.name),'cf-name')+fld('تلفن (اختیاری)',inp('cf-phone',c.phone||'','inputmode="tel"'),'cf-phone')+fld('آدرس (اختیاری)',inp('cf-addr',c.addr||''),'cf-addr')+fld('حروف اختصاری انگلیسی برای شماره‌ی فاکتور (مثلاً ARM) '+ib('abbr'),inp('cf-abbr',c.abbr||'','dir="ltr" maxlength="6" autocapitalize="characters" placeholder="ARM"'),'cf-abbr'),acts);
+  openSheet(id?'ویرایش کارفرما':'کارفرمای جدید',fld('نوع',sel('cf-kind',[['company','شرکت'],['person','شخص']],c.kind||'company'),'cf-kind')+'<div id="cf-tw">'+fld('عنوان شخص',sel('cf-title',[['مهندس','مهندس'],['دکتر','دکتر'],['آقای','آقای'],['خانم','خانم'],['','بدون عنوان']],c.title==null?'مهندس':c.title),'cf-title')+'</div>'+fld('نام',inp('cf-name',c.name,'placeholder="سازه بنا داران"'),'cf-name')+fld('تلفن (اختیاری)',inp('cf-phone',c.phone||'','inputmode="tel"'),'cf-phone')+fld('آدرس (اختیاری)',inp('cf-addr',c.addr||''),'cf-addr')+fld('حروف اختصاری انگلیسی برای شماره‌ی فاکتور (مثلاً ARM) '+ib('abbr'),inp('cf-abbr',c.abbr||'','dir="ltr" maxlength="6" autocapitalize="characters" placeholder="ARM"'),'cf-abbr'),acts);
+  {const sy=()=>{const w=$('#cf-tw');if(w)w.hidden=val('cf-kind')!=='person'};sy();$('#cf-kind').onchange=sy}
 }
 
 /* ---- 1.5: report for any date range ---- */
@@ -1495,8 +1521,15 @@ function projectsView(){
   return h;
 }
 /* ---- version + what is new ---- */
-const APP_VER='1.8';
+const APP_VER='1.9';
 const VERS=[
+ {v:'1.9',t:'چند ردیف در هر جلسه، اصلاح فاکتور، مهر از روی عکس',items:[
+  'هر جلسه چند ردیف دارد: خدمت یا کالا، هر کدام با شرح و قیمت جدا. کالا تعداد و واحد هم دارد و در خدمات، تعداد و واحد با خط‌تیره چاپ می‌شود. جمع جلسه خودکار حساب می‌شود و ردیف‌ها در فاکتور جدا می‌آید.',
+  'رقم‌های فاکتور (فارسی یا انگلیسی) روی همه‌ی عددها اثر می‌کند، از جمله تلفن‌ها.',
+  'شماره‌ی کارت در فاکتور به ترتیب درست چاپ می‌شود (۶۲۷۴ ۱۲۱۱ ۶۶۰۲ ۹۰۷۴). تلفن و شبا هم همین‌طور.',
+  'مهر شخصی را می‌توان از روی عکس افزود؛ پس‌زمینه پاک می‌شود و رنگ اصلی مهر می‌ماند.',
+  'کارفرمای جدید: «شرکت» خودکار اول نام می‌آید و برای شخص عنوان (مهندس، دکتر، آقای، خانم) قابل انتخاب است؛ اگر خودتان نوشته باشید دوباره اضافه نمی‌شود.',
+  'عنوان مدل ساعتی در فرم پروژه: «ساعتی (توافقی - قانون کار)».']},
  {v:'1.8',t:'روش قانون کار، فاکتور بازطراحی‌شده، چند امضا و مهر، قلم‌های بیشتر',items:[
   'روش محاسبه‌ی «قانون کار» در پروژه‌ی ساعتی: نرخ ساعت = مزد مبنا ÷ ۲۲۰، ۴۴ ساعت هفته (پنجشنبه ۴ ساعت)، اضافه‌کار و جمعه‌کاری ۱٫۴، شب‌کاری ۳۵٪ یا فوق‌العاده‌ی نوبت‌کاری، کار در تعطیل رسمی مثل اضافه‌کار و هشدار اضافه‌کار بیش از ۴ ساعت. روش قبلی حالا «توافقی» نام دارد و دست‌نخورده است.',
   'فاکتور افقی روی A5 یا A4 (خودکار یا انتخابی، در PDF هم). عنوان با تیک «خدمات» و «کالا»، شرح ردیف بدون تاریخ، و اگر تعداد و واحد ننویسید فقط یک ستون قیمت می‌آید. هر ردیف جدا شرح، تعداد، واحد و قیمت دارد و جمع پایین فاکتور است. رقم‌های فاکتور فارسی یا انگلیسی.',
@@ -1680,11 +1713,11 @@ function spUnits(){
 }
 /* ---- 1.7: image helpers, signature cleaner, stamp ---- */
 const loadImg=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{ok(im)};im.onerror=()=>no(new Error('img'));im.src=u});
-function cleanSign(img){
+function cleanSign(img,keep){
   const sc=Math.min(1,1000/Math.max(img.width,img.height)),w=Math.max(1,Math.round(img.width*sc)),h=Math.max(1,Math.round(img.height*sc));
   const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d',{willReadFrequently:true});cx.fillStyle='#fff';cx.fillRect(0,0,w,h);cx.drawImage(img,0,0,w,h);
   const id=cx.getImageData(0,0,w,h),d=id.data,n=w*h,R=new Float32Array(n);
-  for(let i=0;i<n;i++)R[i]=d[i*4]*0.6+d[i*4+1]*0.4;
+  for(let i=0;i<n;i++)R[i]=keep?d[i*4]*0.3+d[i*4+1]*0.59+d[i*4+2]*0.11:d[i*4]*0.6+d[i*4+1]*0.4;
   const f=Math.max(10,Math.round(Math.max(w,h)/50)),bw=Math.ceil(w/f),bh=Math.ceil(h/f),bm=new Float32Array(bw*bh);
   for(let by=0;by<bh;by++)for(let bx=0;bx<bw;bx++){const hist=new Uint16Array(256);let c=0;
     for(let y=by*f;y<Math.min(h,by*f+f);y++)for(let x=bx*f;x<Math.min(w,bx*f+f);x++){hist[R[y*w+x]|0]++;c++}
@@ -1692,15 +1725,17 @@ function cleanSign(img){
   const sm=new Float32Array(bw*bh);
   for(let by=0;by<bh;by++)for(let bx=0;bx<bw;bx++){let m=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const yy=Math.min(bh-1,Math.max(0,by+dy)),xx=Math.min(bw-1,Math.max(0,bx+dx));m=Math.max(m,bm[yy*bw+xx])}sm[by*bw+bx]=m}
   let dk=0,bl=0;for(let i=0;i<n;i+=3){if(R[i]<140){dk++;if(d[i*4+2]-d[i*4]>50)bl++}}
-  const blueInk=dk>40&&bl/dk>0.5;
+  const blueInk=!keep&&dk>40&&bl/dk>0.5;
+  let ir=0,ig=0,ib=0,ic=0;
   let x0=w,y0=h,x1=-1,y1=-1,cnt=0;const A=new Uint8Array(n);
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,bg=Math.max(40,sm[Math.min(bh-1,(y/f)|0)*bw+Math.min(bw-1,(x/f)|0)]);
     let ratio=R[i]/bg,a=Math.max(0,Math.min(1,(0.78-ratio)/0.30));if(blueInk)a*=Math.max(0,Math.min(1,(d[i*4+2]-d[i*4]-14)/40));
-    A[i]=Math.round(a*255);if(a>0.5){cnt++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+    A[i]=Math.round(a*255);if(a>0.5){cnt++;if(a>0.85){ir+=d[i*4];ig+=d[i*4+1];ib+=d[i*4+2];ic++}if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
   if(cnt<30)return null;
   const pad=8;x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(w-1,x1+pad);y1=Math.min(h-1,y1+pad);
+  const cr=keep&&ic?Math.round(ir/ic*0.85):22,cg=keep&&ic?Math.round(ig/ic*0.85):50,cb=keep&&ic?Math.round(ib/ic*0.85):158;
   const ow=x1-x0+1,oh=y1-y0+1,out=document.createElement('canvas');out.width=ow;out.height=oh;const oc=out.getContext('2d'),od=oc.createImageData(ow,oh);
-  for(let y=0;y<oh;y++)for(let x=0;x<ow;x++){const i=(y+y0)*w+(x+x0),j=(y*ow+x)*4;od.data[j]=22;od.data[j+1]=50;od.data[j+2]=158;od.data[j+3]=A[i]}
+  for(let y=0;y<oh;y++)for(let x=0;x<ow;x++){const i=(y+y0)*w+(x+x0),j=(y*ow+x)*4;od.data[j]=cr;od.data[j+1]=cg;od.data[j+2]=cb;od.data[j+3]=A[i]}
   oc.putImageData(od,0,0);
   const k=Math.min(1,700/ow);if(k<1){const o2=document.createElement('canvas');o2.width=Math.round(ow*k);o2.height=Math.round(oh*k);o2.getContext('2d').drawImage(out,0,0,o2.width,o2.height);return o2.toDataURL('image/png')}
   return out.toDataURL('image/png');
@@ -1748,8 +1783,8 @@ function spSign(){const s=S.settings,SG=s.signs||[],SM=s.stamps||[];
    (SG.length?SG.map(x=>'<div class="imgrow">'+prev(x.img)+'<b>'+esc(x.label)+'</b><div class="acts"><button class="btn sm" data-act="renSign" data-id="'+x.id+'">نام</button><button class="btn sm danger" data-act="delSignI" data-id="'+x.id+'">حذف</button></div></div>').join(''):empty('امضایی ثبت نشده.'))+
    '<div class="acts"><label class="btn pri filebtn">افزودن امضا<input type="file" id="sg-file" accept="image/*" hidden></label></div><div class="hint" id="sg-msg"></div></section>'+
    '<section class="card"><h2>مهرها</h2><p class="mut">هر مهر طرح، متن، نوع و اندازه‌ی قلم، سایه، زاویه و جای خودش را دارد. چند مهر بسازید؛ هنگام صدور فاکتور (یا برای هر پروژه) یکی را انتخاب می‌کنید.</p>'+
-   (SM.length?SM.map(x=>'<button class="row" data-act="editStamp" data-id="'+x.id+'"><span class="imgbox sm">'+(x.img?'<img src="'+x.img+'" alt="">':'')+'</span><span class="rt"><b>'+esc(x.label||x.l1)+'</b><small>'+esc(x.l1||'')+'</small></span><span class="chev" aria-hidden="true">‹</span></button>').join(''):empty('مهری ساخته نشده.'))+
-   '<div class="acts"><button class="btn pri" data-act="newStamp">ساخت مهر تازه</button></div></section>'+
+   (SM.length?SM.map(x=>'<button class="row" data-act="editStamp" data-id="'+x.id+'"><span class="imgbox sm">'+(x.img?'<img src="'+x.img+'" alt="">':'')+'</span><span class="rt"><b>'+esc(x.label||x.l1)+'</b><small>'+esc(x.photo?'از روی عکس':(x.l1||''))+'</small></span><span class="chev" aria-hidden="true">‹</span></button>').join(''):empty('مهری ساخته نشده.'))+
+   '<div class="acts"><button class="btn pri" data-act="newStamp">ساخت مهر تازه</button><label class="btn filebtn">افزودن مهر از روی عکس<input type="file" id="stp-file" accept="image/*" hidden></label></div><p class="mut">مهر شخصی‌تان را روی کاغذ سفید بزنید و عکس بگیرید؛ مثل امضا پس‌زمینه پاک می‌شود و رنگ اصلی مهر می‌ماند.</p></section>'+
    '<section class="card"><h2>کارت ملی (اختیاری)</h2><p class="mut">اگر بخواهید در پایین بعضی فاکتورها بیاید، عکس واضح کارت را بدهید. برای هر فاکتور جداگانه انتخاب می‌کنید که بیاید یا نه.</p>'+prev(s.idcard)+
    '<div class="acts"><label class="btn pri filebtn">'+(s.idcard?'عکس تازه':'انتخاب عکس کارت')+'<input type="file" id="id-file" accept="image/*" hidden></label>'+(s.idcard?'<button class="btn danger" data-act="delId">حذف کارت</button>':'')+'</div></section>';
 }
@@ -1758,6 +1793,12 @@ function openSignName(id){
   openSheet('نام امضا',fld('نام',inp('sgn-label',x.label),'sgn-label'),[{label:'ذخیره',cls:'pri',fn:()=>{x.label=val('sgn-label').trim()||x.label;saveS();render()}}]);
 }
 async function openStamp(id){
+  const ex0=id?(S.settings.stamps||[]).find(x=>x.id===id):null;
+  if(ex0&&ex0.photo){
+    openSheet('ویرایش مهر',fld('نام این مهر',inp('st-label',ex0.label||''),'st-label')+fld('جای مهر نسبت به امضا (پیش‌فرض)',sel('st-pos',[['r','مهر سمت راست'],['l','مهر سمت چپ'],['over','روی امضا']],ex0.pos||'r'),'st-pos')+'<div class="imgbox"><img src="'+ex0.img+'" alt=""></div>',
+     [{label:'ذخیره',cls:'pri',fn:()=>{ex0.label=val('st-label').trim()||ex0.label;ex0.pos=val('st-pos');saveS();render();toast('مهر «'+ex0.label+'» ویرایش شد')}},
+      {label:'حذف',cls:'danger',fn:()=>{S.settings.stamps=S.settings.stamps.filter(z=>z!==ex0);S.projects.forEach(p=>{if(p.stampId===ex0.id)p.stampId=''});saveS();render();toast('مهر «'+ex0.label+'» حذف شد')}}]);
+    return}
   const ex=id?(S.settings.stamps||[]).find(x=>x.id===id):null,st=Object.assign({tpl:1,l1:'',l2:'',l3:'',font:'',sz:100,angle:-6,shadow:false,pos:'r',label:''},ex||{});
   const body=fld('نام این مهر (برای تشخیص)',inp('st-label',st.label||''),'st-label')+
    fld('طرح',sel('st-tpl',STAMP_T.map(t=>[t[0],t[1]]),st.tpl),'st-tpl')+
@@ -2303,6 +2344,7 @@ document.addEventListener('input',e=>{if(e.target.id==='iv-dv')updInv()});
 document.addEventListener('change',async e=>{if(e.target.id==='iv-dt')updInv();
   if(e.target.id==='iv-bank'){const w=$('#iv-bw');if(w)w.textContent=bankWarn((S.settings.banks||[]).find(b=>b.id===e.target.value))}
   if((e.target.id==='iv-tsvc'||e.target.id==='iv-tgoods')&&ui.invDraft)ui.invDraft.tTouched=true;
+  if(e.target.id==='stp-file'){const f=e.target.files&&e.target.files[0];if(!f)return;try{const im=await loadImg(f);const u=cleanSign(im,true);if(!u){toast('مهری پیدا نشد؛ روی کاغذ سفید و در نور بهتر دوباره عکس بگیرید');return}(S.settings.stamps||(S.settings.stamps=[])).push({id:uid(),label:'مهر '+fa((S.settings.stamps||[]).length+1),img:u,photo:true,pos:'r'});saveS();render();toast('مهر از روی عکس آماده شد')}catch(x){toast('خواندن عکس انجام نشد')}return}
   if(e.target.id==='sg-file'||e.target.id==='id-file'){const f=e.target.files&&e.target.files[0];if(!f)return;const m=$('#sg-msg');if(m)m.textContent='در حال پردازش…';
     try{const im=await loadImg(f);if(e.target.id==='sg-file'){const u=cleanSign(im);if(!u){toast('امضایی پیدا نشد؛ با خودکار آبی روی کاغذ سفید و در نور بهتر دوباره عکس بگیرید');if(m)m.textContent='امضایی پیدا نشد.';return}(S.settings.signs||(S.settings.signs=[])).push({id:uid(),label:'امضا '+fa(S.settings.signs.length+1),img:u});toast('امضا آماده شد')}else{S.settings.idcard=smallJpg(im,1100);toast('کارت ذخیره شد')}saveS();render()}catch(x){toast('خواندن عکس انجام نشد')}}});
 setInterval(()=>{if(ui.tab==='today'&&$('#sheet').hidden&&S.days.some(d=>d.in&&!d.out))render()},30000);
