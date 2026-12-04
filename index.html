@@ -267,6 +267,15 @@ input,select,textarea{font-size:calc(16px*var(--fs,1))}
 .qt.pri{background:var(--grad);color:var(--brand-ink);border-color:transparent}.qt.pri .qi{background:rgba(255,255,255,.2);color:inherit}.qt.pri small{color:inherit;opacity:.85}
 .qt.haz{background:linear-gradient(135deg,#ffd23d,var(--hazard));color:var(--hazard-ink);border-color:transparent}.qt.haz .qi{background:rgba(0,0,0,.12);color:inherit}.qt.haz small{color:inherit;opacity:.8}
 .qt.dis{opacity:.55;cursor:default}
+.qt .qm{font-size:calc(26px*var(--fs,1));font-weight:800;line-height:1}
+.qt.qsplit{padding:0;overflow:hidden;flex-direction:row;align-items:stretch;gap:0}
+.qsplit .qh{all:unset;box-sizing:border-box;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 4px;cursor:pointer;text-align:center;min-width:0;transition:filter .15s}
+.qsplit .qh:active{filter:brightness(.92)}.qsplit .qh:focus-visible{outline:3px solid var(--brand);outline-offset:-3px}
+.qsplit .qi{width:34px;height:34px;border-radius:12px;background:rgba(255,255,255,.28);display:grid;place-items:center;margin:0 0 2px}.qsplit .qi svg{width:21px;height:21px}
+.qsplit .qh b{font-size:calc(15px*var(--fs,1))}.qsplit .qh small{font-size:calc(13px*var(--fs,1));font-weight:700}
+.qsplit.xi .a{background:#8be3a8;color:#0b3d1f}.qsplit.xi .b{background:#1f8f55;color:#fff}
+.qsplit.xo .a{background:#ffc98a;color:#4a2300}.qsplit.xo .b{background:#e0700b;color:#fff}
+.qsplit .qh small{color:inherit!important;opacity:1}
 .tab.qk svg{width:48px;height:48px;padding:11px;border-radius:19px;background:var(--grad);color:var(--brand-ink);margin-top:-24px;border:2px solid rgba(255,255,255,.8);box-shadow:0 14px 24px -6px var(--brand),0 4px 10px rgba(8,20,30,.30),0 1px 0 rgba(255,255,255,.55) inset}
 .calrow{display:flex;flex-direction:column;gap:6px;padding:8px 0;border-top:1px solid var(--glass-b)}
 .tab.qk[aria-current="page"]{background:transparent;box-shadow:none;color:var(--ink)}
@@ -348,6 +357,8 @@ button[disabled]{opacity:.5;cursor:default}
 @media (max-width:380px){.g2{grid-template-columns:1fr}.cell small{font-size:calc(9.5px*var(--fs,1))}}
 /* 1.9 */
 .item[data-act="item"],.item[data-act="ssel"]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.lw-top{position:sticky;top:-1px;z-index:3;background:var(--card,var(--bg));padding:6px 0 8px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.lw-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}.lw-sum div{background:var(--soft);border-radius:12px;padding:6px 4px;text-align:center;min-width:0}.lw-sum small{display:block;color:var(--muted);font-size:calc(11px*var(--fs,1))}.lw-sum b{font-size:calc(13px*var(--fs,1));overflow-wrap:anywhere}
 .ssr{border:1px solid var(--line,#d5dbe3);border-radius:14px;padding:10px;margin-bottom:10px}.ssr-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 /* 1.8 */
 .occbox{margin:6px 0 2px}.occd{font-size:calc(12px*var(--fs,1));color:var(--mut,#667);margin-bottom:5px}.occ{display:inline-block;font-size:calc(12.5px*var(--fs,1));padding:3px 10px;border-radius:99px;margin:0 0 4px 6px;background:color-mix(in srgb,var(--pri,#0a3a7a) 12%,transparent)}
@@ -432,7 +443,12 @@ input,select,textarea,button{font-family:inherit}
 .acc-t{font-weight:700;flex:1}.acc-v{color:var(--muted);font-size:calc(13.5px*var(--fs,1))}
 .acc-i{width:9px;height:9px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin-inline-start:4px;transition:transform .2s}
 .acc.open .acc-i{transform:rotate(-135deg)}
-.acc-b{padding:4px 12px 14px}
+.cnt{font-size:calc(12.5px*var(--fs,1));color:var(--muted);margin:-8px 2px 10px;min-height:1em;direction:rtl}.cnt.ok{color:var(--ok,#1c8a4f)}.cnt.bad{color:var(--bad)}
+.pfx{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:14px;background:var(--field);overflow:hidden}.pfx span{padding:0 12px;display:grid;place-items:center;font-weight:800;background:var(--soft);color:var(--brand)}.pfx input{flex:1;border:0!important;background:transparent!important;min-width:0}
+.acc-b{padding:4px 12px 14px;animation:accIn .26s var(--spring,ease-out)}
+@keyframes accIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.faq[open] p{animation:accIn .26s ease-out}
+.top-date .hd{display:block;opacity:.85}.top-date .hd bdi{display:block;white-space:nowrap}
 .fpick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fpick button{border:1.5px solid var(--line);background:var(--field);color:var(--ink);border-radius:14px;padding:10px 8px;min-height:64px;cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;line-height:1.5}
 .fpick button b{font-size:calc(16px*var(--fs,1))}.fpick button small{font-size:calc(13px*var(--fs,1));color:var(--muted)}
@@ -567,7 +583,7 @@ const OCC_G=[[1,1,'آغاز سال میلادی'],[2,14,'روز ولنتاین']
 const HOL_F=[["2026-03-21","نوروز و تعطیل عید فطر","official"],["2026-03-22","عید نوروز","official"],["2026-03-23","عید نوروز","official"],["2026-03-24","عید نوروز","official"],["2026-04-01","روز جمهوری اسلامی ایران","official"],["2026-04-02","روز طبیعت (سیزده بدر)","official"],["2026-04-13","شهادت امام جعفر صادق (ع)","official"],["2026-05-24","شهادت امام محمد باقر (ع)","official"],["2026-05-27","عید قربان","official"],["2026-06-04","رحلت امام خمینی و عید غدیر","official"],["2026-06-05","قیام ۱۵ خرداد","official"],["2026-06-24","تاسوعا","official"],["2026-06-25","عاشورا","official"],["2026-07-04","تعطیلی استان تهران","local"],["2026-07-05","تعطیلی کل کشور","official"],["2026-07-06","تعطیلی سراسری کشور","official"],["2026-07-07","تعطیلی استان تهران","local"],["2026-08-04","اربعین حسینی","official"],["2026-08-12","رحلت پیامبر و شهادت امام حسن مجتبی (ع)","official"],["2026-08-13","شهادت امام رضا (ع)","official"],["2026-08-21","شهادت امام حسن عسکری (ع)","official"],["2026-08-30","ولادت پیامبر و ولادت امام صادق (ع)","official"],["2026-11-13","شهادت حضرت فاطمه زهرا (س)","official"],["2026-12-23","ولادت امام علی (ع) (روز پدر)","official"],["2027-01-06","مبعث پیامبر","official"],["2027-01-24","ولادت امام زمان و نیمه شعبان","official"],["2027-02-11","پیروزی انقلاب اسلامی","official"],["2027-02-28","شهادت امام علی (ع)","official"],["2027-03-10","عید فطر","official"],["2027-03-11","تعطیل عید فطر","official"],["2027-03-20","ملی شدن صنعت نفت","official"]];
 const OCC_F=[["2026-03-21","روز جهانی جنگل‌ها","g"],["2026-03-21","روز جهانی شعر","g"],["2026-03-21","روز جهانی سندرم داون","g"],["2026-03-22","روز جهانی آب","g"],["2026-03-23","روز جهانی هواشناسی","g"],["2026-03-24","روز جهانی سل","g"],["2026-03-26","زادروز زرتشت (روز امید)","a"],["2026-03-27","روز جهانی تئاتر","g"],["2026-03-30","روز جهانی صفر پسماند","g"],["2026-04-02","روز جهانی آگاهی از اوتیسم","g"],["2026-04-06","روز جهانی ورزش برای توسعه و صلح","g"],["2026-04-07","روز جهانی بهداشت","g"],["2026-04-08","جشن فروردینگان","a"],["2026-04-09","روز ملی فناوری هسته‌ای","j"],["2026-04-12","روز دندانپزشک","j"],["2026-04-14","روز بزرگداشت عطار","j"],["2026-04-18","روز ارتش","j"],["2026-04-18","ولادت حضرت معصومه (روز دختر)","h"],["2026-04-21","روز سعدی","j"],["2026-04-21","روز جهانی خلاقیت و نوآوری","g"],["2026-04-22","روز زمین پاک","j"],["2026-04-23","روز معمار","j"],["2026-04-23","روز بزرگداشت شیخ بهایی","j"],["2026-04-23","روز جهانی کتاب و حق مؤلف","g"],["2026-04-25","حادثه طبس","j"],["2026-04-25","روز جهانی مالاریا","g"],["2026-04-27","روز جهانی طراحی و گرافیک","g"],["2026-04-28","روز جهانی ایمنی و بهداشت در کار","g"],["2026-04-28","ولادت امام رضا (ع)","h"],["2026-04-29","روز شوراها","j"],["2026-04-30","روز خلیج فارس","j"],["2026-05-01","روز جهانی کارگر","g"],["2026-05-02","روز معلم","j"],["2026-05-03","روز جهانی آزادی مطبوعات","g"],["2026-05-05","روز شیراز","j"],["2026-05-05","روز جهانی ماما","g"],["2026-05-08","روز هلال احمر و صلیب سرخ","j"],["2026-05-12","روز جهانی پرستار","g"],["2026-05-13","روز بهداشت و سلامت ایران","j"],["2026-05-15","روز فردوسی","j"],["2026-05-15","روز جهانی خانواده","g"],["2026-05-16","روز جهانی پسر","g"],["2026-05-17","روز جهانی ارتباطات و جامعه اطلاعاتی","g"],["2026-05-17","شهادت امام محمد تقی (امام جواد) (ع)","h"],["2026-05-18","بزرگداشت حکیم عمر خیام","j"],["2026-05-18","روز جهانی موزه و میراث فرهنگی","g"],["2026-05-18","سالروز ازدواج حضرت علی (ع) و حضرت فاطمه (س)","h"],["2026-05-20","روز جهانی زنبور عسل","g"],["2026-05-21","روز جهانی تنوع فرهنگی","g"],["2026-05-22","بزرگداشت ملاصدرا","j"],["2026-05-22","روز جهانی تنوع زیستی","g"],["2026-05-24","فتح خرمشهر","j"],["2026-05-26","روز عرفه","h"],["2026-05-31","روز جهانی بدون دخانیات","g"],["2026-06-01","روز جهانی شیر (لبنیات)","g"],["2026-06-03","روز جهانی دوچرخه","g"],["2026-06-05","روز محیط زیست","j"],["2026-06-06","ولادت امام موسی کاظم (ع)","h"],["2026-06-08","روز جهانی اقیانوس‌ها","g"],["2026-06-10","روز جهانی صنایع دستی","g"],["2026-06-10","روز مباهله","h"],["2026-06-12","روز جهانی مبارزه با کار کودکان","g"],["2026-06-14","روز جهانی اهداکنندگان خون","g"],["2026-06-15","روز ملی گل و گیاه","j"],["2026-06-17","روز جهانی بیابان‌زدایی","g"],["2026-06-20","روز جهانی پناهندگان","g"],["2026-06-21","روز جهانی پدر","g"],["2026-06-21","روز جهانی یوگا / روز جهانی موسیقی","g"],["2026-06-22","روز اصناف","j"],["2026-06-26","روز جهانی مبارزه با مواد مخدر","g"],["2026-06-27","شهادت امام زین‌العابدین (ع)","h"],["2026-06-28","روز قوه قضاییه","j"],["2026-06-30","روز جهانی سیارک‌ها","g"],["2026-07-01","روز صنعت و معدن","j"],["2026-07-01","روز بزرگداشت صائب تبریزی","j"],["2026-07-04","جشن تیرگان","a"],["2026-07-05","روز قلم","j"],["2026-07-11","روز جهانی جمعیت","g"],["2026-07-13","روز فناوری اطلاعات","j"],["2026-07-15","روز جهانی مهارت‌های جوانان","g"],["2026-07-16","روز بهزیستی و تامین اجتماعی","j"],["2026-07-17","روز جهانی ایموجی","g"],["2026-07-18","روز جهانی نلسون ماندلا","g"],["2026-07-20","روز جهانی شطرنج","g"],["2026-07-28","روز جهانی هپاتیت","g"],["2026-07-30","روز جهانی مبارزه با قاچاق انسان","g"],["2026-07-30","روز جهانی دوستی","g"],["2026-08-01","آغاز هفته جهانی شیردهی","g"],["2026-08-01","روز جهانی دوست‌دختر","g"],["2026-08-04","روز دریانوردی","j"],["2026-08-08","روز خبرنگار","j"],["2026-08-12","روز جهانی جوانان","g"],["2026-08-13","روز جهانی چپ‌دست‌ها","g"],["2026-08-14","هجرت پیامبر (ص)","h"],["2026-08-19","روز جهانی عکاسی","g"],["2026-08-19","روز جهانی بشردوستی","g"],["2026-08-20","کنکور سراسری علوم تجربی ۱۴۰۵","j"],["2026-08-22","آغاز امامت امام زمان (عج)","h"],["2026-08-23","روز پزشک","j"],["2026-08-24","آغاز هفته دولت","j"],["2026-08-25","آغاز هفته وحدت","j"],["2026-08-27","روز داروساز","j"],["2026-08-28","ماه‌گرفتگی ۶ شهریور ۱۴۰۵","g"],["2026-09-01","روز بانکداری اسلامی","j"],["2026-09-02","روز پرستار","j"],["2026-09-03","روز مددکار اجتماعی","j"],["2026-09-08","روز جهانی سوادآموزی","g"],["2026-09-09","رویداد اپل ۱۸ شهریور ۱۴۰۵","g"],["2026-09-10","روز جهانی پیشگیری از خودکشی","g"],["2026-09-11","حادثه ۱۱ سپتامبر","g"],["2026-09-12","روز سینمای ایران","j"],["2026-09-13","روز برنامه‌نویس","j"],["2026-09-15","روز جهانی دموکراسی","g"],["2026-09-16","روز جهانی حفاظت از لایه اوزون","g"],["2026-09-16","ولادت حضرت عبدالعظیم حسنی (ع)","h"],["2026-09-17","روز اورژانس و فوریت‌های پزشکی","j"],["2026-09-17","روز جهانی ایمنی بیمار","g"],["2026-09-17","اعلام نتایج اولیه کنکور سراسری","j"],["2026-09-18","روز شعر و ادب فارسی (شهریار)","j"],["2026-09-20","ولادت امام حسن عسکری (ع)","h"],["2026-09-21","روز جهانی صلح / گفتگوی تمدن‌ها","g"],["2026-09-21","یوم کیپور ۱۴۰۵ - 2026","g"],["2026-09-22","روز دفاع مقدس","j"],["2026-09-22","وفات حضرت معصومه (س)","h"],["2026-09-22","آغاز هفته دفاع مقدس","j"],["2026-09-23","روز جهانی زبان اشاره","g"],["2026-09-26","روز گرامیداشت سربازان وطن","j"],["2026-09-27","شکست حصر آبادان","j"],["2026-09-27","روز جهانی جهانگردی (توریسم)","g"],["2026-09-28","روز جهانی دسترسی همگانی به اطلاعات","g"],["2026-09-28","روز جهانی هاری","g"],["2026-09-29","روز آتش‌نشانی","j"],["2026-09-29","روز جهانی اتلاف و هدررفت غذا","g"],["2026-09-29","روز جهانی قلب","g"],["2026-09-30","بزرگداشت مولوی","j"],["2026-09-30","روز جهانی ترجمه","g"],["2026-09-30","روز جهانی ناشنوایان","g"],["2026-10-01","روز جهانی سالمندان","g"],["2026-10-02","جشن مهرگان","a"],["2026-10-02","روز جهانی بدون خشونت","g"],["2026-10-03","روز جهانی دوست پسر","g"],["2026-10-04","مقابله زحل ۱۲ مهر ۱۴۰۵","g"],["2026-10-04","آغاز هفته جهانی فضا ۲۰۲۶","g"],["2026-10-05","روز نیروی انتظامی","j"],["2026-10-05","روز جهانی معلم","g"],["2026-10-05","آغاز هفته نیروی انتظامی","j"],["2026-10-06","روز دامپزشکی","j"],["2026-10-06","روز جهانی مربی","g"],["2026-10-08","جشن مهرگان / روز ملی کودک","a"],["2026-10-09","روز جهانی تخم‌مرغ","g"],["2026-10-10","روز جهانی بهداشت روان","g"],["2026-10-11","روز جهانی دختر بچه (Girl Child)","g"],["2026-10-11","روز جهانی دختر","g"],["2026-10-12","روز حافظ","j"],["2026-10-13","روز جهانی کاهش خطر بلایای طبیعی","g"],["2026-10-14","روز جهانی استاندارد","g"],["2026-10-15","روز جهانی زنان روستایی","g"],["2026-10-15","روز جهانی عصای سفید","g"],["2026-10-16","روز جهانی غذا","g"],["2026-10-16","ولادت حضرت زینب (س) و روز پرستار","h"],["2026-10-17","روز جهانی پاستا","g"],["2026-10-18","روز تربیت بدنی و ورزش","j"],["2026-10-18","آغاز هفته تربیت بدنی و ورزش","j"],["2026-10-20","روز جهانی آمار","g"],["2026-10-20","روز جهانی تنبل","g"],["2026-10-21","روز ملی کوهنورد","j"],["2026-10-22","بارش شهابی جباری ۳۰ مهر ۱۴۰۵","g"],["2026-10-23","روز آمار و برنامه‌ریزی","j"],["2026-10-24","روز ملل متحد","j"],["2026-10-24","روز جهانی پولیو","g"],["2026-10-24","آغاز فاطمیه اول","h"],["2026-10-25","روز جهانی هنرمند","g"],["2026-10-26","روز جهانی کدو تنبل","g"],["2026-10-29","روز کوروش بزرگ","a"],["2026-10-30","روز نوجوان (شهادت حسین فهمیده)","h"],["2026-10-31","روز جهانی شهرها","g"],["2026-10-31","هالووین","g"],["2026-11-03","انتخابات میان‌دوره‌ای آمریکا ۲۰۲۶","g"],["2026-11-04","روز دانش‌آموز","j"],["2026-11-04","روز مبارزه با استکبار","j"],["2026-11-05","روز فرهنگ عمومی","j"],["2026-11-05","روز جهانی آگاهی از سونامی","g"],["2026-11-08","روز جهانی کاپوچینو","g"],["2026-11-11","روز جهانی مجردها","g"],["2026-11-13","روز جهانی مهربانی","g"],["2026-11-13","آغاز فاطمیه دوم","h"],["2026-11-14","روز جهانی دیابت","g"],["2026-11-15","روز کتاب و کتابخوانی","j"],["2026-11-15","آغاز هفته کتاب و کتابخوانی","j"],["2026-11-16","روز جهانی مدارا","g"],["2026-11-17","روز جهانی دانش‌آموز","g"],["2026-11-17","بارش شهابی اسدی ۱۴۰۵","g"],["2026-11-19","روز آرایشگر","j"],["2026-11-19","روز جهانی مرد","g"],["2026-11-19","روز جهانی توالت","g"],["2026-11-20","روز جهانی کودک","g"],["2026-11-20","هفته بسیج ۱۴۰۵","j"],["2026-11-21","روز جهانی تلویزیون","g"],["2026-11-22","روز اصفهان","j"],["2026-11-25","روز جهانی مبارزه با خشونت علیه زنان","g"],["2026-11-26","روز بسیج مستضعفان","j"],["2026-11-26","روز جهانی کیک","g"],["2026-11-27","جمعه سیاه چه روزی است","g"],["2026-11-30","ولادت حضرت فاطمه (روز مادر)","h"],["2026-11-30","سایبرماندی ۱۴۰۵","g"],["2026-12-01","روز جهانی ایدز","g"],["2026-12-03","روز جهانی معلولین","g"],["2026-12-04","روز جهانی جوراب","g"],["2026-12-05","روز جهانی خاک","g"],["2026-12-06","روز حسابدار","j"],["2026-12-07","روز دانشجو","j"],["2026-12-09","روز جهانی مبارزه با فساد","g"],["2026-12-10","روز جهانی حقوق بشر","g"],["2026-12-11","روز جهانی کوهستان","g"],["2026-12-11","ولادت امام محمد باقر (ع)","h"],["2026-12-12","روز خیاط","j"],["2026-12-12","روز جهانی پوشش همگانی سلامت","g"],["2026-12-13","شهادت امام هادی (ع)","h"],["2026-12-13","بارش شهابی جوزایی ۲۲ آذر ۱۴۰۵","g"],["2026-12-14","روز جهانی میمون","g"],["2026-12-15","روز جهانی چای (نسخه سنتی)","g"],["2026-12-16","روز پژوهش و فناوری","j"],["2026-12-16","روز پژوهش و آغاز هفته پژوهش و فناوری","j"],["2026-12-18","روز جهانی مهاجران","g"],["2026-12-20","روز جهانی همبستگی انسانی","g"],["2026-12-20","ولادت امام جواد (ع)","h"],["2026-12-21","شب یلدا - شب چله","a"],["2026-12-21","روز جهانی دختران کوتاه‌قد","g"],["2026-12-23","آغاز اعتکاف رجبیه ۱۴۰۵","h"],["2026-12-25","روز بزرگداشت رودکی","j"],["2026-12-25","جشن کریسمس","g"],["2026-12-25","وفات حضرت زینب (س)","h"],["2026-12-25","کریسمس ۱۴۰۵ (۲۰۲۶)","g"],["2026-12-26","سالروز زلزله بم (روز ایمنی در برابر زلزله)","j"],["2026-12-26","سالروز درگذشت زرتشت","a"],["2026-12-27","روز جهانی کیک میوه‌ای","g"],["2026-12-29","روز ملی موسیقی ایرانی","j"],["2026-12-31","روز تربیت بدنی و ورزش","j"],["2027-01-01","جشن آغاز سال نو میلادی","g"],["2027-01-03","شهادت سردار سلیمانی","h"],["2027-01-03","بارش شهابی کوادرانتی ۱۳ دی ۱۴۰۵","g"],["2027-01-04","روز جهانی خط بریل (نابینایان)","g"],["2027-01-04","روز جهانی اسپاگتی","g"],["2027-01-04","شهادت امام موسی کاظم (ع)","h"],["2027-01-05","روز جهانی پرنده","g"],["2027-01-07","افتتاحیه جام ملت‌های آسیا ۲۰۲۷","g"],["2027-01-11","روز جهانی شیر (نسخه آمریکایی)","g"],["2027-01-12","ولادت امام حسین (ع) و روز پاسدار","h"],["2027-01-13","ولادت حضرت ابوالفضل (ع) و روز جانباز","h"],["2027-01-14","ولادت امام زین العابدین (ع)","h"],["2027-01-15","روز جهانی کلاه","g"],["2027-01-19","روز هوای پاک","j"],["2027-01-20","ولادت حضرت علی‌اکبر (ع) و روز جوان","h"],["2027-01-21","روز جهانی بغل کردن","g"],["2027-01-24","روز جهانی آموزش","g"],["2027-01-26","روز جهانی انرژی پاک","g"],["2027-01-26","آغاز هفته دیزاین تهران (دوره سوم ۱۴۰۵)","g"],["2027-01-27","روز جهانی یادبود قربانیان هولوکاست","g"],["2027-01-29","روز جهانی پازل","g"],["2027-01-30","جشن سده","a"],["2027-01-31","روز جهانی هات‌چاکلت","g"],["2027-02-02","روز جهانی تالاب‌ها","g"],["2027-02-04","روز جهانی سرطان","g"],["2027-02-05","فینال جام ملت‌های آسیا ۲۰۲۷","g"],["2027-02-08","روز نیروی هوایی","j"],["2027-02-08","آغاز ماه رمضان ۱۴۰۵","h"],["2027-02-09","روز جهانی پیتزا","g"],["2027-02-11","روز جهانی زنان و دختران در علم","g"],["2027-02-11","مقابله مشتری ۲۲ بهمن ۱۴۰۵","g"],["2027-02-13","روز جهانی رادیو","g"],["2027-02-14","روز جهانی عشق (ولنتاین)","g"],["2027-02-17","روز جهانی عطر","g"],["2027-02-18","جشن سپندارمذگان (روز عشق ایرانی)","a"],["2027-02-20","روز جهانی عدالت اجتماعی","g"],["2027-02-21","روز جهانی زبان مادری","g"],["2027-02-22","ولادت امام حسن مجتبی (ع)","h"],["2027-02-24","روز مهندس","j"],["2027-02-25","شب احیای ۱۹ رمضان ۱۴۰۵","h"],["2027-02-27","شب احیای ۲۱ رمضان ۱۴۰۵","h"],["2027-03-01","شب احیای ۲۳ رمضان ۱۴۰۵","h"],["2027-03-03","روز جهانی حیات وحش","g"],["2027-03-05","روز قدس","h"],["2027-03-06","روز درختکاری","j"],["2027-03-08","روز جهانی زن","g"],["2027-03-13","روز بزرگداشت شهدا","j"],["2027-03-15","مراسم اسکار ۲۰۲۷","g"],["2027-03-16","چهارشنبه سوری ۱۴۰۵","j"],["2027-03-20","روز جهانی شادمانی","g"]];
 const OCC_A=[[1,19,'جشن فروردینگان'],[2,3,'جشن اردیبهشتگان'],[3,6,'جشن خردادگان'],[4,13,'جشن تیرگان'],[5,7,'جشن امردادگان'],[6,4,'جشن شهریورگان'],[7,16,'جشن مهرگان'],[8,10,'جشن آبانگان'],[9,9,'جشن آذرگان'],[9,30,'شب یلدا'],[10,8,'جشن دیگان'],[11,2,'جشن بهمنگان'],[11,10,'جشن سده'],[12,5,'جشن سپندارمذگان']];
-const CAL_DEF={j:{on:1,w:'both'},h:{on:1,w:'both'},g:{on:1,w:'day'},a:{on:1,w:'both'}};
+const CAL_DEF={j:{on:1,w:'both',hd:0},h:{on:1,w:'both',hd:0},g:{on:1,w:'day',hd:0},a:{on:1,w:'both',hd:0}};
 const calCfg=k=>Object.assign({},CAL_DEF[k],((S&&S.settings&&S.settings.cal)||{})[k]||{});
 const F_FROM='2026-03-21',F_TO='2027-03-20';
 function occOf(iso){
@@ -586,6 +602,11 @@ function occOf(iso){
 }
 const occWhere=(o,w)=>o.hol||o.k==='o'||calCfg(o.k).w==='both'||calCfg(o.k).w===w;
 const mainOcc=iso=>{const o=occOf(iso).filter(x=>occWhere(x,'head'));return o[0]||null};
+const headDates=iso=>{const g=parseISO(iso),h=hijOf(iso),j=toJ(iso),w=t=>'<bdi>'+t+'</bdi>',p=[];
+  if(calCfg('g').hd)p.push(w(fa(g.d)+' '+GM[g.m-1]+' '+fa(g.y)));
+  if(calCfg('h').hd)p.push(w(fa(h.hd)+' '+HM[h.hm-1]+' '+fa(h.hy)));
+  if(calCfg('a').hd)p.push(w(fa(j.jd)+' '+JM[j.jm-1]+' '+fa(j.jy+1180)+' شاهنشاهی'));
+  return p.join('')};
 const datesLine=iso=>{const g=parseISO(iso),h=hijOf(iso),j=toJ(iso),w=t=>'<bdi>'+t+'</bdi>',p=[];
   if(calCfg('g').on)p.push(w(fa(g.d)+' '+GM[g.m-1]+' '+fa(g.y)));
   if(calCfg('h').on)p.push(w(fa(h.hd)+' '+HM[h.hm-1]+' '+fa(h.hy)));
@@ -607,14 +628,49 @@ const SHIFTP={none:0,ma:.10,mas:.15,ms:.225,as:.225};
 const isLaw=p=>p.type==='hourly'&&p.method==='law';
 const lawStd=(p,iso,cat)=>cat==='work'?((p.lawDaily||[8,8,8,8,8,4,0])[weekIdx(iso)]||0):0;
 const LAWK={base:['حقوق پایه',1,1],sen:['پایه سنوات',1,1],food:['بن کارگری',0,1],house:['حق مسکن',0,1],marr:['حق تأهل',0,0],child:['حق اولاد',0,0],sup:['فوق‌العاده سرپرستی',1,1],job:['فوق‌العاده شغل',1,1],other:['قلم دیگر',0,0]};
-const LAW1405=[['base',166255500],['sen',5000000],['food',22000000],['house',30000000],['marr',5000000],['child',49876650]];
-const lawItems=p=>p.lawItems&&p.lawItems.length?p.lawItems:[{id:'b0',k:'base',name:'حقوق پایه',amount:p.amount||0,n:1,inBase:true,ins:true}];
+const LAW1405=[['base',166255500],['sen',5000000],['food',22000000],['house',30000000],['marr',5000000],['child',16625550]];
+const LAW2_DEF=()=>({v:2,amtType:'base',base:0,mode:'simple',div:220,married:false,kids:[],ins720:false,sen:'auto',senManual:0,extras:[],
+  food:{on:true,amt:0,inBase:false,ins:true},house:{on:true,amt:0,inBase:false,ins:true},marr:{on:true,amt:0,inBase:false,ins:true},child:{on:true,amt:0,inBase:false},
+  txOff:{},insOn:false,insPct:0,taxOn:false,ded:[],empBox:false});
+const LAWP_1405={minDay:5541850,senDay:166667,food:22000000,house:30000000,marr:5000000,childMult:3,insCap:7,insPct:7,eidCap:90,
+  taxB:[[4800000000,0],[9600000000,.10],[12000000000,.15],[14400000000,.20],[16800000000,.25],[null,.30]],
+  src:'حداقل مزد و مزایای ۱۴۰۵ طبق مصوبه‌ی شورای عالی کار؛ پله‌های مالیات: معافیت ۴۸۰ میلیون تومان در سال و پله‌های ۱۰ تا ۳۰ درصد (تاریخ و منبع را خودتان کنترل کنید).'};
+function lawParams(jy){const t=(S&&S.settings&&S.settings.lawP)||{};
+  const ks=Object.keys(t).map(Number).filter(k=>t[k]&&t[k].minDay).sort((a,b)=>a-b);
+  if(!ks.length)return Object.assign({prov:true,provFrom:1405},LAWP_1405);
+  if(t[jy]&&t[jy].minDay)return Object.assign({},LAWP_1405,t[jy]);
+  let b=null;ks.forEach(k=>{if(k<jy)b=k});if(b==null)b=ks[0];
+  return Object.assign({},LAWP_1405,t[b],{prov:true,provFrom:b})}
+const todayJ=()=>toJ(todayISO());
+function lawKids(L,E){return(L.kids||[]).filter(k=>{if(!k.bd)return true;if(k.bd>E)return false;const j=toJ(k.bd),a=fromJ(j.jy+18,j.jm,j.jd);return E<a||(k.student&&(!k.end||E<=k.end))}).length}
+function law2Others(p,jy,jm){const L=p.law2,P=lawParams(jy),E=fromJ(jy,jm,jmLen(jy,jm)),it=[];
+  const tx=k=>!(L.txOff||{})[k],push=(k,name,amt,inB,ins,t,n)=>it.push({id:k,k,name,amount:amt,n:n||1,inBase:!!inB,ins:!!ins,tx:!!t});
+  const senOn=L.sen==='off'?false:L.sen==='on'?true:diffDays(E,p.startDate)>=365;
+  if(senOn)push('sen','پایه‌ی سنوات',L.senManual>0?L.senManual:P.senDay*30,1,1,0);
+  (L.extras||[]).forEach((e,i)=>{if(e.amount>0)push('x'+i,e.name||'فوق‌العاده‌ی شغل',e.amount,e.inFixed!==false,e.inFixed!==false,0)});
+  const w=(o,k,name,def)=>{if(o&&o.on)push(k,name,o.amt>0?o.amt:def,o.inBase,o.ins!==false,tx(k))};
+  w(L.food,'food','بن کارگری',P.food);w(L.house,'house','حق مسکن',P.house);
+  if(L.married)w(L.marr,'marr','حق تأهل',P.marr);
+  if(L.child&&L.child.on&&L.ins720){const n=lawKids(L,E);if(n>0)push('child','حق اولاد',L.child.amt>0?L.child.amt:P.childMult*P.minDay,L.child.inBase,0,tx('child'),n)}
+  return it}
+function law2Net(p,b,others,jy,jm){const L=p.law2,P=lawParams(jy),len=jmLen(jy,jm);
+  const its=[{amount:b,n:1,k:'base',ins:1,tx:0}].concat(others),g=its.reduce((a,i)=>a+lawAmt(i),0),insB=its.filter(i=>i.ins).reduce((a,i)=>a+lawAmt(i),0),txS=its.filter(i=>i.tx).reduce((a,i)=>a+lawAmt(i),0);
+  const ins=L.insOn?Math.min(insB,P.insCap*P.minDay*len)*(L.insPct>0?L.insPct:P.insPct)/100:0,tax=L.taxOn?lawTaxP(Math.max(0,g-txS),P):0;
+  return g-ins-tax}
+function law2Base(p,jy,jm,others){const L=p.law2;others=others||law2Others(p,jy,jm);
+  if(L.amtType==='gross')return Math.max(0,(L.base||0)-others.reduce((a,i)=>a+lawAmt(i),0));
+  if(L.amtType==='net'){const tgt=L.base||0;let lo=0,hi=Math.max(tgt*3,1e9);for(let k=0;k<60;k++){const m=(lo+hi)/2;if(law2Net(p,m,others,jy,jm)<tgt)lo=m;else hi=m}return Math.max(0,Math.round((lo+hi)/2))}
+  return L.base||0}
+function law2Items(p,jy,jm){const o=law2Others(p,jy,jm);return[{id:'b0',k:'base',name:'حقوق پایه',amount:law2Base(p,jy,jm,o),n:1,inBase:true,ins:true,tx:false}].concat(o)}
+const lawItems=(p,jy,jm)=>{if(p.law2){if(jy==null){const j=todayJ();jy=j.jy;jm=j.jm}return law2Items(p,jy,jm)}
+  return p.lawItems&&p.lawItems.length?p.lawItems:[{id:'b0',k:'base',name:'حقوق پایه',amount:p.amount||0,n:1,inBase:true,ins:true}]};
 const lawAmt=i=>i.amount*(i.k==='child'?(i.n||1):1);
-const lawTotal=p=>lawItems(p).reduce((a,i)=>a+lawAmt(i),0);
-const lawBase=p=>lawItems(p).filter(i=>i.inBase).reduce((a,i)=>a+lawAmt(i),0);
-const lawDiv=p=>p.lawDiv>0?p.lawDiv:188.57;
+const lawTotal=(p,jy,jm)=>lawItems(p,jy,jm).reduce((a,i)=>a+lawAmt(i),0);
+const lawBase=(p,jy,jm)=>lawItems(p,jy,jm).filter(i=>i.inBase).reduce((a,i)=>a+lawAmt(i),0);
+const lawDiv=p=>p.lawDiv>0?p.lawDiv:(p.law2?220:188.57);
 const TAXB=[[0,400e6,0],[400e6,800e6,.10],[800e6,1000e6,.15],[1000e6,1200e6,.20],[1200e6,1400e6,.25],[1400e6,Infinity,.30]];
 const lawTax=m=>TAXB.reduce((a,b)=>a+Math.max(0,Math.min(m,b[1])-b[0])*b[2],0);
+function lawTaxP(m,P){let prev=0,t=0;for(const x of P.taxB){const up=x[0]==null?Infinity:x[0]/12;if(m>prev)t+=(Math.min(m,up)-prev)*x[1];prev=up;if(m<=up)break}return t}
 const rateBase=p=>isLaw(p)?lawBase(p):p.rateBase>0?p.rateBase:p.amount*((p.basePct==null?65:p.basePct)/100);
 const stdDaily=p=>Math.max(0,(toM(p.stdOut)-toM(p.stdIn)-p.lunch)/60);
 const dayOf=(pid,iso)=>S.days.find(d=>d.pid===pid&&d.date===iso);
@@ -691,7 +747,8 @@ function monthCalc(p,jy,jm,today){
       w+=dc.weighted;T.worked+=dc.worked;if(dc.worked>0)T.daysWorked++;T.nightH+=dc.nightH;T.otH+=dc.otH||0;T.offH+=dc.offH||0;row.cross=!!(rec.in&&(rec.next||(rec.out&&toM(rec.out)<toM(rec.in))));
       if(rec.in&&!rec.out&&iso<today)row.noOut=true;
       if((p.earlyMode||'always')==='ask'&&earlyRaw(p,rec,c.cat)&&rec.early==null){row.earlyQ=true;T.earlyQ=(T.earlyQ||0)+1}
-      if(rec.leaveH){if(rec.leaveType==='unpaid'){T.leaveUnpaid+=rec.leaveH;if(c.cat==='work'&&qd>0)T.absent+=Math.min(1,rec.leaveH/qd)}else{T.leavePaid+=rec.leaveH;if(!law)w+=rec.leaveH;if(rec.leaveType==='reward')T.leaveReward+=rec.leaveH}}
+      if(rec.leaveH){const lt0=rec.leaveType==='sick'&&rec.sickMode==='unpaid'?'unpaid':rec.leaveType;if(rec.leaveType==='sick'&&rec.sickMode==='ins'){const f=qd>0?Math.min(1,rec.leaveH/qd):0;T.sickD=(T.sickD||0)+f;T.sickH=(T.sickH||0)+rec.leaveH;T.insAmtSet=(T.insAmtSet||0)+(rec.insAmt||0);T.insEstDays=(T.insEstDays||0)+(rec.insAmt?0:f);if(!law)w-=rec.leaveH*2/3}
+      if(lt0==='unpaid'){T.leaveUnpaid+=rec.leaveH;if(c.cat==='work'&&qd>0)T.absent+=Math.min(1,rec.leaveH/qd)}else{T.leavePaid+=rec.leaveH;if(!law)w+=rec.leaveH;if(rec.leaveType==='reward')T.leaveReward+=rec.leaveH}}
       if(c.cat==='work'&&!dc.running&&iso<today){const gap=qd-(dc.regH!=null?dc.regH:dc.worked)-(rec.leaveH||0);if(gap>0.25){row.defH=gap;T.defH+=gap;if(p.type!=='fixed'){row.short=gap;T.short+=gap}}}
     }
     if(c.cat==='holiday'&&p.holidayPaid&&iso<=today){if(!law)w+=q;T.holPaid+=q}
@@ -701,20 +758,21 @@ function monthCalc(p,jy,jm,today){
   let pay;
   if(p.type==='fixed'){
     const days=done?(T.actDays===len?30:Math.min(30,T.actDays)):Math.min(30,T.actTo);
-    const pd=Math.max(0,days-T.absent),tot=p.amount/30*pd;
+    const pd=Math.max(0,days-T.absent-(T.sickD||0)*2/3),tot=p.amount/30*pd;
     pay={frac:pd/30,std:0,X:0,base:tot,extra:0,deduct:0,total:tot,full:p.amount,days,absent:T.absent,payDays:pd,daily:p.amount/30};
   }else if(law){
     const fr=T.actDays>0?(done?T.actDays:T.actTo)/len:0,std=done?(T.lawHAll||0):(T.lawHTo||0);
-    const fixed=lawTotal(p),bse=lawBase(p),div=lawDiv(p),rate=bse/div;
-    const shiftMoney=(SHIFTP[p.shift]||0)*bse*fr,absMoney=T.absent*fixed/30;
+    const its=lawItems(p,jy,jm),fixed=its.reduce((a,i)=>a+lawAmt(i),0),bse=its.filter(i=>i.inBase).reduce((a,i)=>a+lawAmt(i),0),div=lawDiv(p),rate=bse/div;
+    const shiftMoney=(SHIFTP[p.shift]||0)*bse*fr,absMoney=T.absent*fixed/30+(T.sickD||0)*fixed/30*2/3;
     const X=T.u1+T.u2+T.u3,extra=X*rate+shiftMoney,base=fixed*fr;
     const gross=Math.max(0,base+extra-absMoney);
-    const insFix=lawItems(p).filter(i=>i.ins).reduce((a,i)=>a+lawAmt(i),0);
-    let ins=0,tax=0;
-    if(p.lawIns){const ib0=Math.max(0,insFix*fr-(fixed>0?absMoney*insFix/fixed:0)+extra);ins=ib0*(p.insPct>0?p.insPct:7)/100}
-    if(p.lawTax)tax=lawTax(Math.max(0,gross-ins));
+    const insFix=its.filter(i=>i.ins).reduce((a,i)=>a+lawAmt(i),0),gg=fixed>0?fr-absMoney/fixed:fr,PP=lawParams(jy);
+    let ins=0,tax=0,ib1=0;
+    if(p.lawIns||(p.law2&&p.law2.empBox)){const ib0=Math.max(0,insFix*gg+extra);ib1=p.law2?Math.min(ib0,PP.insCap*PP.minDay*len):ib0;if(p.lawIns)ins=ib1*(p.insPct>0?p.insPct:p.law2?PP.insPct:7)/100}
+    if(p.lawTax){if(p.law2){const txS=its.filter(i=>i.tx).reduce((a,i)=>a+lawAmt(i),0)*gg;tax=lawTaxP(Math.max(0,gross-txS),PP)}else tax=lawTax(Math.max(0,gross-ins))}
+    const ded=p.law2?(p.law2.ded||[]).reduce((a,d)=>a+(d.amount||0),0):0,emp=p.law2&&p.law2.empBox?ib1*.23:0;
     T.weighted=std+X;
-    pay={frac:fr,std,X,base,extra,deduct:absMoney,rate,gross,ins,tax,total:Math.max(0,gross-ins-tax),full:fixed,law:true,shiftMoney,absMoney,div,fixed};
+    pay={frac:fr,std,X,base,extra,deduct:absMoney,rate,gross,ins,tax,ded,emp,total:Math.max(0,gross-ins-tax-ded),full:fixed,law:true,shiftMoney,absMoney,div,fixed,its,prov:PP.prov?PP.provFrom:0};
   }else{
     const fr=T.expAll>0?(done?T.expAct:T.expTo)/T.expAll:(done?1:0);
     const std=p.stdHours*fr,X=T.weighted-std;
@@ -722,11 +780,12 @@ function monthCalc(p,jy,jm,today){
     const base=p.amount*fr,extra=X>0?X*rate:0,deduct=X<0?-X*drate:0;
     pay={frac:fr,std,X,base,extra,deduct,rate,total:Math.max(0,base+extra-deduct),full:p.amount};
   }
+  if(T.sickD>0){const dly=p.type==='fixed'?p.amount/30:law?lawTotal(p,jy,jm)/30:q*(rateBase(p)/(p.stdHours||220));pay.sickIns=(T.insAmtSet||0)+(T.insEstDays||0)*dly*2/3;pay.sickD=T.sickD;pay.sickSet=T.insAmtSet>0}
   return{rows,T,done,pay,q,len,effEnd,mEnd};
 }
 function leaveUsed(p,jy){
   const a=fromJ(jy,1,1),b=fromJ(jy,12,jmLen(jy,12));const q=stdDaily(p)||8;
-  return S.days.filter(d=>d.pid===p.id&&d.date>=a&&d.date<=b&&d.leaveH&&d.leaveType!=='unpaid'&&d.leaveType!=='reward').reduce((s,d)=>s+d.leaveH,0)/q;
+  return S.days.filter(d=>d.pid===p.id&&d.date>=a&&d.date<=b&&d.leaveH&&d.leaveType!=='unpaid'&&d.leaveType!=='reward'&&d.leaveType!=='sick').reduce((s,d)=>s+d.leaveH,0)/q;
 }
 const paidFor=(pid,tt,tk)=>S.pays.filter(x=>x.pid===pid&&x.tt===tt&&x.tk===tk).reduce((a,b)=>a+b.amount,0);
 const OFF=()=>S.offsets||(S.offsets=[]);
@@ -763,14 +822,15 @@ function statusOf(it,p,today){
   return{c,text:c==='orange'?'منتظر واریز':c==='red'?'دیرکرد':'معوق',days:dp,dtext:fa(dp)+' روز از سررسید'};
 }
 /* ---- 1.12: سنوات و عیدی ---- */
-function minDayFor(jy){const t=S.settings.minDay||{'1405':5541850};const ks=Object.keys(t).map(Number).sort((a,b)=>a-b);let b=null;ks.forEach(k=>{if(k<=jy)b=t[k]});return b==null?t[ks[0]]:b}
-const eidCapDays=()=>S.settings.eidCapDays||90;
+function minDayFor(jy){return lawParams(jy).minDay}
+const eidCapDays=jy=>lawParams(jy||todayJ().jy).eidCap
 function sanGaps(p,today){
   if(p.type==='fixed')return[];
   const ds=S.days.filter(d=>d.pid===p.id&&d.in&&d.date>=p.startDate&&d.date<=today).map(d=>d.date).sort(),out=[];
   for(let i=1;i<ds.length;i++)if(diffDays(ds[i],ds[i-1])>30)out.push({from:ds[i-1],to:ds[i]});
   return out;
 }
+const modeOf=m=>m==='settle'?'settle':m==='monthly'?'monthly':'yearend';
 function sanCalc(p,today,months){
   const r={ok:false,asks:[],eid:[],sev:null};
   if(p.type==='invoice')return r;
@@ -780,28 +840,37 @@ function sanCalc(p,today,months){
   r.start=st;r.end=end;r.days=days;
   if(days<90)return r;
   r.ok=true;
-  const closed=!!(p.closed||(p.endDate&&p.endDate<=today)),sm=p.sanMode||'accrue',em=p.eidMode||'yearend';
-  const baseM=isLaw(p)?lawTotal(p):p.amount,ej=toJ(end).jy,md=minDayFor(ej);
-  const earnIn=(a,b)=>months.filter(i=>i.kind==='month'&&i.sort>=a&&i.sort<=b).reduce((x,i)=>x+i.earned,0);
+  const closed=!!(p.closed||(p.endDate&&p.endDate<=today)),sm=modeOf(p.sanMode),em=modeOf(p.eidMode);
+  const ejj=toJ(end),baseM=isLaw(p)?(p.law2?lawBase(p,ejj.jy,ejj.jm):lawTotal(p)):p.amount,ej=ejj.jy,md=minDayFor(ej);
+  const earnIn=(a,b)=>months.filter(i=>i.kind==='month'&&i.sort>=a&&i.sort<=b).reduce((x,i)=>x+(i.earnedB!=null?i.earnedB:i.earned),0);
   const yrs=days/365,avgM=earnIn(st,end)/(days/30);
   const lo=Math.max(baseM,30*md)*yrs,hi=Math.max(lo,avgM*yrs);
-  r.sev={lo,hi,show:sm==='accrue'||closed};
+  r.sev={lo,hi,show:closed,mode:sm,perYear:[]};
   const sj=toJ(st).jy,cj=toJ(end).jy;
   for(let y=sj;y<=cj;y++){
     const a=st>fromJ(y,1,1)?st:fromJ(y,1,1),ye=fromJ(y,12,jmLen(y,12)),b=end<ye?end:ye,dd=diffDays(b,a)+1;
     const m=Math.min(12,Math.floor((dd+1.5)/30.44));if(m<1)continue;
-    const mdy=minDayFor(y),cap=eidCapDays()*mdy*m/12,fl=60*mdy*m/12;
+    const mdy=minDayFor(y),cap=eidCapDays(y)*mdy*m/12,fl=60*mdy*m/12;
     const l=Math.min(cap,Math.max(2*baseM*m/12,fl)),av=earnIn(a,b)/(dd/30);
     const h=Math.min(cap,Math.max(l,2*av*m/12));
     const done=y<cj||(y===cj&&end>=ye);
-    r.eid.push({y,lo:l,hi:h,m,due:b,show:em==='accrue'||closed||(em==='yearend'&&done)});
+    const sh=Math.max(baseM,30*mdy)*(dd/365),shh=Math.max(sh,av*(dd/365));
+    r.sev.perYear.push({y,lo:sh,hi:shh,due:b,done,m,l12:Math.max(baseM,30*mdy)/12});
+    r.eid.push({y,lo:l,hi:h,m,due:b,show:em==='monthly'?false:(em==='settle'?closed:(closed||done)),l12:Math.min(cap,Math.max(2*baseM,60*mdy))/12,mode:em});
   }
   return r;
 }
 function sanItems(p,today,out){
   const r=sanCalc(p,today,out);p._san=r;
   if(!r.ok)return;
-  if(r.sev&&r.sev.show){const it={kind:'sev',pid:p.id,key:'san',label:'سنوات',earned:Math.round(r.sev.lo),due:r.end,sort:r.end,auto:true,rng:[r.sev.lo,r.sev.hi]};it.paid=paidFor(p.id,'sev','san');it.st=statusOf(it,p,today);out.push(it)}
+  const sm=r.sev.mode,closedP=!!(p.closed||(p.endDate&&p.endDate<=today));
+  if(sm==='settle'&&closedP){const it={kind:'sev',pid:p.id,key:'san',label:'سنوات',earned:Math.round(r.sev.lo),due:r.end,sort:r.end,auto:true,rng:[r.sev.lo,r.sev.hi]};it.paid=paidFor(p.id,'sev','san');it.st=statusOf(it,p,today);out.push(it)}
+  if(sm==='yearend')r.sev.perYear.filter(y=>y.done||closedP).forEach(y=>{const it={kind:'sev',pid:p.id,key:'san'+y.y,label:'سنوات '+fa(y.y),earned:Math.round(y.lo),due:y.due,sort:y.due,auto:true,rng:[y.lo,y.hi]};it.paid=paidFor(p.id,'sev','san'+y.y);it.st=statusOf(it,p,today);out.push(it)});
+  const em=modeOf(p.eidMode);
+  if(sm==='monthly'||em==='monthly')out.filter(i=>i.kind==='month'&&i.sort>=r.start).forEach(i=>{const y=toJ(i.sort).jy,py=r.sev.perYear.find(z=>z.y===y),ey=r.eid.find(z=>z.y===y);const fr=i.mc&&i.mc.pay?Math.min(1,i.mc.pay.frac||0):1;let add=0,ex={};
+    if(sm==='monthly'&&py){ex.san=py.l12*fr;add+=ex.san}
+    if(em==='monthly'&&ey){ex.eid=ey.l12*fr;add+=ex.eid}
+    if(add>0){if(i.earnedB==null)i.earnedB=i.earned;i.earned=Math.round(i.earned+add);i.mx=ex;i.st=statusOf(i,p,today)}});
   r.eid.filter(e=>e.show).forEach(e=>{const it={kind:'sev',pid:p.id,key:'eid'+e.y,label:'عیدی '+fa(e.y),earned:Math.round(e.lo),due:e.due,sort:e.due,auto:true,rng:[e.lo,e.hi]};it.paid=paidFor(p.id,'sev','eid'+e.y);it.st=statusOf(it,p,today);out.push(it)});
 }
 function itemsOf(p,today){
@@ -952,7 +1021,7 @@ const empty=m=>'<div class="empty">'+m+'</div>';
 function header(){
   const t=todayISO(),j=toJ(t);
   const inP=ui.tab==='prefs';
-  return '<div class="top"><div class="brand">'+(inP?'<button class="icon-btn bk" data-act="back" aria-label="بازگشت"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>':'')+MARK+'<span class="brand-name">کارمالی</span></div><div class="top-r"><div class="top-date">'+WD[weekIdx(t)]+'<br>'+fa(j.jd)+' '+JM[j.jm-1]+' '+fa(j.jy)+(()=>{const o=mainOcc(t);return o?'<small class="occ-h'+(o.hol?' hol':'')+'">'+esc(o.t)+'</small>':''})()+'</div>'+(inP?'':'<button class="icon-btn" data-act="tab" data-tab="prefs" aria-label="تنظیمات">'+IC.gear+'</button>')+'</div></div>';
+  return '<div class="top"><div class="brand">'+(inP?'<button class="icon-btn bk" data-act="back" aria-label="بازگشت"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>':'')+MARK+'<span class="brand-name">کارمالی</span></div><div class="top-r"><div class="top-date">'+WD[weekIdx(t)]+'<br>'+fa(j.jd)+' '+JM[j.jm-1]+' '+fa(j.jy)+(()=>{const hd=headDates(t);return hd?'<small class="occ-h hd">'+hd+'</small>':''})()+(()=>{const o=mainOcc(t);return o?'<small class="occ-h'+(o.hol?' hol':'')+'">'+esc(o.t)+'</small>':''})()+'</div>'+(inP?'':'<button class="icon-btn" data-act="tab" data-tab="prefs" aria-label="تنظیمات">'+IC.gear+'</button>')+'</div></div>';
 }
 function nav(){
   const T=[['today','خانه'],['days','کارکرد'],['quick','سریع'],['money','مالی'],['proj','فعالیت‌ها']];
@@ -1049,14 +1118,14 @@ function quickView(){
   const tl=(ic,lab,sub,attr,cls)=>'<button class="qt '+(cls||'')+'" '+attr+'><span class="qi">'+ic+'</span><b>'+lab+'</b><small>'+sub+'</small></button>';
   const T=[];
   if(p.type!=='invoice'){
-    T.push(run?tl(QI.out,'ثبت خروج','ورود '+faT(run.in)+' · مدت '+fmtH(elapsedH(run)),'data-act="out" data-pid="'+p.id+'"','haz'):tl(QI.in,'ثبت ورود','همین الان','data-act="in" data-pid="'+p.id+'"','pri'));
-    T.push(tl(QI.edit,'ثبت دستی امروز','ساعت ورود و خروج','data-act="day" data-pid="'+p.id+'" data-iso="'+t+'"'));
-    T.push(tl(QI.leave,'مرخصی امروز','با حقوق، کل روز','data-act="qleave" data-pid="'+p.id+'"'));
+    const man='data-act="day" data-pid="'+p.id+'" data-iso="'+t+'"';
+    T.push('<div class="qt qsplit '+(run?'xo':'xi')+'" role="group" aria-label="'+(run?'ثبت خروج':'ثبت ورود')+'"><button class="qh a" '+(run?'data-act="out"':'data-act="in"')+' data-pid="'+p.id+'"><span class="qi">'+(run?QI.out:QI.in)+'</span><b>'+(run?'خروج':'ورود')+'</b><small>الان</small></button><button class="qh b" '+man+'><span class="qi">'+QI.edit+'</span><b>'+(run?'خروج':'ورود')+'</b><small>دستی</small></button></div>');
+    T.push('<button class="qt" data-act="qleave" data-pid="'+p.id+'"><span class="qi qm">م</span><b>مرخصی امروز</b><small>با حقوق، کل روز</small></button>');
   }else T.push(tl(QI.job,'ثبت جلسه','تاریخ، عملیات و هزینه','data-act="newSess" data-pid="'+p.id+'"','pri'));
   T.push(tl(QI.pay,'ثبت واریزی','دریافت از کارفرما','data-act="newPay" data-pid="'+p.id+'"'));
   T.push(tl(QI.report,'گزارش فعالیت','ماهانه یا کامل','data-act="qreport" data-pid="'+p.id+'"'));
   if(p.type==='invoice')T.push(tl(QI.inv,'صدور فاکتور',fa(unbilled(p.id).length)+' جلسه فاکتورنشده','data-act="qissue" data-pid="'+p.id+'"'));
-  return h+'<div class="qgrid">'+T.join('')+'</div>';
+  return h+(run?'<p class="mut" style="margin:0 2px 8px">ورود امروز: <bdi>'+faT(run.in)+'</bdi> · مدت تا الان: <bdi>'+fmtH(elapsedH(run))+'</bdi></p>':'')+'<div class="qgrid">'+T.join('')+'</div>';
 }
 
 /* ---- 1.5: shared helpers ---- */
@@ -1251,6 +1320,9 @@ function invCalc(d,ss){
 function titleFlags(rows,tS,tG){if(tS==null&&tG==null){const g=rows.some(r=>r.qty>0),s=rows.some(r=>!(r.qty>0));return{tS:s||!g,tG:g}}return{tS:!!tS,tG:!!tG}}
 const titleOf=f=>f.tS&&f.tG?'فاکتور کالا و خدمات':f.tG?'فاکتور فروش کالا':'فاکتور خدمات';
 const stripDate=s=>String(s).replace(/^[\d۰-۹]{4}\/[\d۰-۹]{1,2}\/[\d۰-۹]{1,2}\s*[—–-]\s*/,'');
+const shebaFmt=d=>{d=String(d).replace(/\D/g,'').slice(0,24);let o=d.slice(0,2);for(let i=2;i<d.length;i+=4)o+=' '+d.slice(i,i+4);return o};
+const luhnOk=d=>{if(!/^\d{16}$/.test(d))return false;let s=0;for(let i=0;i<16;i++){let x=+d[i];if(i%2===0){x*=2;if(x>9)x-=9}s+=x}return s%10===0};
+const shebaOk=d=>{if(!/^\d{24}$/.test(d))return false;const r=d.slice(2)+'1827'+d.slice(0,2);let m=0;for(const c of r)m=(m*10+ +c)%97;return m===1};
 const bankMiss=b=>{const m=[];if(!b.holder)m.push('نام صاحب حساب');if(!b.card||b.card.length!==16)m.push('شماره کارت (۱۶ رقم)');if(!b.sheba||b.sheba.length!==24)m.push('شماره شبا (۲۴ رقم)');return m};
 const bankWarn=b=>{const m=b?bankMiss(b):[];return m.length?'اطلاعات این حساب ناقص است: '+m.join('، ')+'. هر مقدار که ثبت شده چاپ می‌شود؛ از «تنظیمات ← مدیریت بانک‌ها» کاملش کنید.':''};
 function invSync(){const d=ui.invDraft;if(!d||!$('#iv-date'))return;d.date=jdateVal('iv-date');d.note=val('iv-note');const bk=$('#iv-bank');if(bk)d.bank=bk.value;
@@ -1468,15 +1540,24 @@ function spBanks(){
 function openBank(id){
   const L=S.settings.banks||(S.settings.banks=[]);let ex=id?L.find(b=>b.id===id):null;const b=ex||{bank:'',branch:'',holder:'',acc:'',card:'',sheba:''};
   const body=fld('نام بانک',inp('bk-bank',b.bank,'placeholder="مثلاً ملی"'),'bk-bank')+fld('شعبه',inp('bk-branch',b.branch||''),'bk-branch')+fld('نام صاحب حساب',inp('bk-holder',b.holder||''),'bk-holder')+
-    fld('شماره حساب',inp('bk-acc',b.acc||'','inputmode="numeric" dir="ltr"'),'bk-acc')+fld('شماره کارت (۱۶ رقم)',inp('bk-card',b.card||'','inputmode="numeric" dir="ltr"'),'bk-card')+fld('شماره شبا (۲۴ رقم، بدون IR)',inp('bk-sheba',b.sheba||'','inputmode="numeric" dir="ltr"'),'bk-sheba')+
+    fld('شماره حساب',inp('bk-acc',b.acc||'','inputmode="numeric" dir="ltr"'),'bk-acc')+'<div class="cnt" id="bk-acc-c"></div>'+
+    fld('شماره کارت (۱۶ رقم)',inp('bk-card',grp4(b.card||''),'inputmode="numeric" dir="ltr" maxlength="19" placeholder="0000 0000 0000 0000"'),'bk-card')+'<div class="cnt" id="bk-card-c"></div>'+
+    fld('شماره شبا (۲۴ رقم؛ فقط رقم‌ها، IR ثابت است)','<div class="pfx" dir="ltr"><span>IR</span><input type="text" id="bk-sheba" value="'+shebaFmt(b.sheba||'')+'" inputmode="numeric" dir="ltr" maxlength="30" placeholder="00 0000 0000 0000 0000 0000 00" autocomplete="off"></div>','bk-sheba')+'<div class="cnt" id="bk-sheba-c"></div>'+
     '<div class="hint warn" id="bk-w"></div><p class="mut">هر چه می‌نویسید همان لحظه ذخیره می‌شود؛ لازم نیست دکمه‌ای بزنید.</p>';
   const read=()=>{const dg=x=>unfa(x).replace(/\D/g,'');return{bank:val('bk-bank').trim(),branch:val('bk-branch').trim(),holder:val('bk-holder').trim(),acc:dg(val('bk-acc')),card:dg(val('bk-card')),sheba:unfa(val('bk-sheba')).replace(/^\s*IR/i,'').replace(/\D/g,'')}};
   const warn=o=>{const w=$('#bk-w');if(!w)return;const m=bankMiss(o);w.textContent=(!o.bank?'نام بانک را بنویسید تا ذخیره شود. ':'')+(m.length?'ناقص: '+m.join('، ')+'.':(o.bank?'اطلاعات کامل است.':''))};
-  const auto=()=>{const o=read();warn(o);if(!o.bank)return o;if(!ex){ex={id:uid()};L.push(ex)}Object.assign(ex,o);syncAccts();saveS();return o};
+  const cntU=()=>{const dg=x=>unfa(x).replace(/\D/g,''),a=dg(val('bk-acc')),c=dg(val('bk-card')),h=unfa(val('bk-sheba')).replace(/^\s*IR/i,'').replace(/\D/g,'');
+    const st=(id,t,ok,full)=>{const e=$(id);if(e){e.textContent=t;e.className='cnt'+(full?(ok?' ok':' bad'):'')}};
+    st('#bk-acc-c',a.length?fa(a.length)+' رقم (طول شماره حساب در بانک‌ها فرق دارد)':'',true,false);
+    st('#bk-card-c',fa(c.length)+' از ۱۶'+(c.length===16?(luhnOk(c)?' — معتبر ✓':' — اشتباه؛ رقم‌ها را دوباره بررسی کنید'):''),luhnOk(c),c.length===16);
+    st('#bk-sheba-c',fa(h.length)+' از ۲۴'+(h.length===24?(shebaOk(h)?' — معتبر ✓':' — اشتباه؛ رقم‌ها را دوباره بررسی کنید'):'')+'   پیش‌نمایش: IR'+(h.length?shebaFmt(h).replace(/ /g,' '):'۰۰ ۰۰۰۰ …'),shebaOk(h),h.length===24)};
+  const fmtLive=e=>{const t=e.target;if(!t||!/^bk-(card|sheba)$/.test(t.id))return;const dg=unfa(t.value).replace(/^\s*IR/i,'').replace(/\D/g,''),pos=t.selectionStart,before=unfa(t.value.slice(0,pos)).replace(/\D/g,'').length;
+    const nv=t.id==='bk-card'?grp4(dg):shebaFmt(dg);t.value=nv;let c=0,np=0;for(;np<nv.length&&c<before;np++)if(/\d/.test(nv[np]))c++;try{t.setSelectionRange(np,np)}catch(_){}};
+  const auto=()=>{cntU();const o=read();warn(o);if(!o.bank)return o;if(!ex){ex={id:uid()};L.push(ex)}Object.assign(ex,o);syncAccts();saveS();return o};
   const acts=[{label:'بستن',cls:'pri',fn:()=>{const o=read();if(!o.bank){toast('نام بانک را بنویسید');return false}auto();const m=bankMiss(o);render();toast('بانک '+o.bank+(m.length?' ذخیره شد، ولی ناقص است: '+m.join('، '):' ذخیره شد')) }}];
   if(ex)acts.push({label:'حذف',cls:'danger',fn:()=>{const e=ex;ex=null;S.settings.banks=L.filter(x=>x!==e);syncAccts();saveS();sheetOnClose=null;render();toast('بانک '+e.bank+' حذف شد')}});
   openSheet(ex?'ویرایش بانک':'بانک جدید',body,acts);
-  warn(read());$('#sheetBody').oninput=auto;sheetOnClose=()=>{syncAccts();render()};
+  warn(read());cntU();$('#sheetBody').oninput=e=>{fmtLive(e);auto()};sheetOnClose=()=>{syncAccts();render()};
 }
 
 /* ---- 1.5: clients page ---- */
@@ -1561,13 +1642,15 @@ function openDay(pid,iso){
     '<label class="chk"><input type="checkbox" id="df-next"'+(rec&&(rec.next||(rec.in&&rec.out&&toM(rec.out)<=toM(rec.in)))?' checked':'')+'>خروج در روز بعد است (شیفت شبانه یا ۲۴ ساعته) '+ib('next')+'</label>'+
     '<div id="df-early-w" hidden>'+fld('زودتر آمدن (ساعت رسمی شروع: '+faT(p.stdIn)+') '+ib('early'),sel('df-early',[['','هنوز پاسخ نداده‌ام (از ساعت رسمی)'],['yes','بله، به درخواست کارفرما بود: از ورود واقعی حساب شود'],['no','نه، از ساعت رسمی حساب شود']],rec&&rec.early||''),'df-early')+'</div>'+
     '<div class="r2">'+fld('نهار (دقیقه)',inp('df-lunch',rec&&rec.lunch!=null?rec.lunch:p.lunch,'inputmode="numeric"'),'df-lunch')+fld('مقدار مرخصی (ساعت)',inp('df-lh',rec?(rec.leaveH||0):0,'inputmode="decimal"'),'df-lh')+'</div>'+
-    fld('نوع مرخصی',sel('df-lt',[['paid','با حقوق (از سهمیه)'],['reward','تشویقی (با حقوق، بدون کسر از سهمیه)'],['unpaid','بدون حقوق']],rec&&rec.leaveType||'paid'),'df-lt')+
+    fld('نوع مرخصی',sel('df-lt',[['paid','با حقوق (از سهمیه)'],['reward','تشویقی (با حقوق، بدون کسر از سهمیه)'],['unpaid','بدون حقوق'],['sick','استعلاجی (بیماری با گواهی پزشک)']],rec&&rec.leaveType||'paid'),'df-lt')+
+    '<div id="df-sick" hidden>'+fld('پرداخت روزهای استعلاجی',sel('df-sm',[['full','کامل از کارفرما'],['ins','دو‌سوم از بیمه (کارفرما یک‌سوم)'],['unpaid','بدون حقوق']],rec&&rec.sickMode||'full'),'df-sm')+
+    fld('مبلغ بیمه‌ی دریافتی، اختیاری ('+unit()+')',moneyIn('df-ia',rec&&rec.insAmt||0),'df-ia')+'<p class="mut">اگر «دو‌سوم از بیمه» را بزنید، سهم کارفرما برای این روزها کم می‌شود و مبلغ بیمه جدا در ماه نشان داده می‌شود؛ هرگز دوباره جزو پرداخت کارفرما حساب نمی‌شود. عدد خودکار فقط برآورد است و منوط به تأیید بیمه؛ اگر مبلغ واقعی را می‌دانید همین‌جا بنویسید.</p></div>'+
     '<div class="qrow" role="group" aria-label="وضعیت سریع روز">'+chip('std','work','حضور عادی')+chip('lp','leave','مرخصی')+chip('lu','red','غیبت')+chip('clr','muted','خالی')+'</div>'+
     fld('یادداشت',inp('df-note',rec&&rec.note||''),'df-note');
   const acts=[{label:'ذخیره',cls:'pri',fn:()=>{
     const i=val('df-in')||null,o=val('df-out')||null,lh=num(val('df-lh')),note=val('df-note').trim();
     if(!i&&!lh&&!note){if(rec)S.days=S.days.filter(d=>d!==rec);saveS();render();return}
-    const r=rec||{id:uid(),pid,date:iso};Object.assign(r,{in:i,out:o,next:!!(i&&o&&$('#df-next').checked),lunch:num(val('df-lunch')),leaveH:lh,leaveType:val('df-lt'),note,early:(c.cat==='work'&&!$('#df-early-w').hidden&&val('df-early'))||null,src:rec&&rec.src||'manual'});
+    const r=rec||{id:uid(),pid,date:iso};Object.assign(r,{in:i,out:o,next:!!(i&&o&&$('#df-next').checked),lunch:num(val('df-lunch')),leaveH:lh,leaveType:val('df-lt'),sickMode:val('df-lt')==='sick'?val('df-sm'):null,insAmt:val('df-lt')==='sick'&&val('df-sm')==='ins'?Math.round(fromDisp(num(val('df-ia')))):0,note,early:(c.cat==='work'&&!$('#df-early-w').hidden&&val('df-early'))||null,src:rec&&rec.src||'manual'});
     if(!rec)S.days.push(r);saveS();render();toast('ذخیره شد')}}];
   if(rec)acts.push({label:'حذف روز',cls:'danger',fn:()=>{S.days=S.days.filter(d=>d!==rec);saveS();render()}});
   openSheet('ثبت '+fmtJ(iso,false),body,acts);
@@ -1578,8 +1661,9 @@ function openDay(pid,iso){
     if(k==='lp'||k==='lu'){setTime('df-in','');setTime('df-out','');$('#df-next').checked=false;$('#df-lh').value=q;$('#df-lt').value=k==='lp'?'paid':'unpaid'}
     if(k==='clr'){setTime('df-in','');setTime('df-out','');$('#df-next').checked=false;$('#df-lh').value=0}
     mark(k);u24()};
+  const sk=()=>{const d=$('#df-sick');if(d)d.hidden=val('df-lt')!=='sick'};sk();
   const u24=()=>{const a=timeVal('df-in'),b=timeVal('df-out'),h=$('#df-24');if(h)h.textContent=(a||b)?'ساعت ۲۴ ساعته — ورود: '+(a?faT(a):'—')+' · خروج: '+(b?faT(b):'—'):'';const w=document.getElementById('df-early-w');if(w)w.hidden=!((p.earlyMode||'always')==='ask'&&earlyRaw(p,{in:a},c.cat))};u24();
-  sb.oninput=sb.onchange=e=>{u24();const id=e.target&&e.target.id||'';if(id!=='df-note')mark('');
+  sb.oninput=sb.onchange=e=>{u24();sk();const id=e.target&&e.target.id||'';if(id!=='df-note')mark('');
     if(/^df-(in|out)$/.test(id)){const a=timeVal('df-in'),b=timeVal('df-out');if(a&&b&&toM(b)<=toM(a))$('#df-next').checked=true}};
 }
 
@@ -1591,7 +1675,7 @@ function cellInfo(r){
   if(r.cat==='weekend')cls+=' wk';
   else if(r.cat==='holiday'){const k=r.hol.kind;cls+=k==='local'?' hol-local':k==='force'?' hol-force':' hol';lab='تعطیل'}
   if(r.rec&&r.rec.in){cls+=' worked';lab=r.rec.out?fmtH(r.worked):(r.isToday?'در حال':'بدون خروج');if(r.cross){cls+=' nt';lab+=MOON}else if(r.otH>5)cls+=' ot3';else if(r.otH>2)cls+=' ot2';else if(r.otH>0.02)cls+=' ot1'}
-  if(r.rec&&r.rec.leaveH){cls+=' leave'+(r.rec.leaveType==='unpaid'&&!r.rec.in?' abs':'');lab=(r.rec.in&&r.rec.out?lab+'+':'')+(r.rec.leaveType==='unpaid'?(r.rec.in?'م✕':'غ'):r.rec.leaveType==='reward'?'ت':'م')}
+  if(r.rec&&r.rec.leaveH){cls+=' leave'+(r.rec.leaveType==='unpaid'&&!r.rec.in?' abs':'');lab=(r.rec.in&&r.rec.out?lab+'+':'')+(r.rec.leaveType==='unpaid'?(r.rec.in?'م✕':'غ'):r.rec.leaveType==='reward'?'ت':r.rec.leaveType==='sick'?'ب':'م')}
   if(r.earlyQ){cls+=' eq';lab+=CLK}
   if(!r.rec&&r.pending){cls+=' pend';lab='؟'}
   if(r.short)cls+=' short';
@@ -1625,22 +1709,22 @@ function daysView(){
   if(p.type==='fixed'){
     h+='<dt>حقوق ماهانه</dt><dd>'+money(p.amount)+'</dd><dt>نرخ یک روز (÷ ۳۰)</dt><dd>'+money(pay.daily)+'</dd><dt>روزهای قابل پرداخت (با جمعه و تعطیلات)</dt><dd>'+fmtD(pay.days,1)+'</dd><dt>غیبت در روزهای کاری</dt><dd>'+fmtD(pay.absent,1)+' روز</dd><dt class="mut">آمار ماه (فقط گزارش؛ حقوق بر پایه‌ی روز حضور است)</dt><dd></dd><dt>ساعت حضور واقعی</dt><dd>'+fmtH(T.worked)+'</dd>'+statLines(T)+'<dt class="tot">'+(mc.done?'حقوق ماه':'حقوق تا امروز')+'</dt><dd class="tot">'+money(pay.total)+'</dd>';
   }else if(pay.law){
-    const its=lawItems(p),fr=pay.frac;
+    const its=pay.its||lawItems(p,ui.jy,ui.jm),fr=pay.frac;
     h+='<dt>ساعت حضور واقعی</dt><dd>'+fmtH(T.worked)+'</dd>'+statLines(T)+
       '<dt>ساعت کار قانونی این ماه'+(mc.done?'':' (تا امروز)')+' '+ib('lawstd')+'</dt><dd>'+fmtD(pay.std)+' ساعت</dd>'+
-      '<dt>نرخ هر ساعت '+ib('lawrate')+'</dt><dd>'+money(pay.rate)+'</dd><dt class="mut">'+money(lawBase(p),false)+' ÷ '+fa(fmtD(pay.div,2))+' ساعت</dt><dd></dd>'+
+      '<dt>نرخ هر ساعت '+ib('lawrate')+'</dt><dd>'+money(pay.rate)+'</dd><dt class="mut">'+money(its.filter(i=>i.inBase).reduce((a,i)=>a+lawAmt(i),0),false)+' ÷ '+fa(fmtD(pay.div,2))+' ساعت</dt><dd></dd>'+
       its.map(i=>'<dt>'+esc(i.name)+(i.k==='child'&&(i.n||1)>1?' ('+fa(i.n)+' فرزند)':'')+'</dt><dd>'+money(lawAmt(i)*fr)+'</dd>').join('')+
       '<dt>اضافه‌کار، شب‌کاری، جمعه و تعطیل ('+fmtD(pay.X)+' ساعت معادل)</dt><dd>'+money(pay.X*pay.rate)+'</dd>'+
       (pay.shiftMoney?'<dt>فوق‌العاده‌ی نوبت‌کاری</dt><dd>'+money(pay.shiftMoney)+'</dd>':'')+(pay.absMoney?'<dt>− غیبت (روزهای کاری)</dt><dd>'+money(pay.absMoney)+'</dd>':'')+
-      (pay.ins||pay.tax?'<dt>جمع ناخالص</dt><dd>'+money(pay.gross)+'</dd>':'')+(pay.ins?'<dt>− بیمه‌ی سهم کارگر ('+fa(p.insPct>0?p.insPct:7)+'٪)</dt><dd>'+money(pay.ins)+'</dd>':'')+(pay.tax?'<dt>− مالیات حقوق</dt><dd>'+money(pay.tax)+'</dd>':'')+
-      (T.warnOT?'<dt style="color:var(--bad)">روزهای با اضافه‌کار بیش از ۴ ساعت</dt><dd>'+fa(T.warnOT)+'</dd>':'')+
-      '<dt class="tot">'+(mc.done?(pay.ins||pay.tax?'خالص حقوق ماه':'حقوق ماه'):'حقوق تا امروز')+'</dt><dd class="tot">'+money(pay.total)+'</dd>';
+      (pay.ins||pay.tax||pay.ded?'<dt>جمع ناخالص</dt><dd>'+money(pay.gross)+'</dd>':'')+(pay.ins?'<dt>− بیمه‌ی سهم کارگر ('+fa(p.insPct>0?p.insPct:7)+'٪)</dt><dd>'+money(pay.ins)+'</dd>':'')+(pay.tax?'<dt>− مالیات حقوق</dt><dd>'+money(pay.tax)+'</dd>':'')+(pay.ded?'<dt>− سایر کسورات (قسط، مساعده…)</dt><dd>'+money(pay.ded)+'</dd>':'')+
+      (T.warnOT?'<dt style="color:var(--bad)">روزهای با اضافه‌کار بیش از ۴ ساعت</dt><dd>'+fa(T.warnOT)+'</dd>':'')+(pay.emp?'<dt class="mut">هزینه‌ی بیمه‌ای کارفرما (۲۰٪ + ۳٪ بیکاری؛ فقط اطلاع)</dt><dd class="mut">'+money(pay.emp)+'</dd>':'')+(pay.prov?'<dt style="color:var(--bad)">هشدار: پارامترهای قانونی این سال ثبت نشده؛ برآورد موقت با مقادیر '+fa(pay.prov)+'</dt><dd></dd>':'')+
+      '<dt class="tot">'+(mc.done?(pay.ins||pay.tax||pay.ded?'خالص حقوق ماه':'حقوق ماه'):'حقوق تا امروز')+'</dt><dd class="tot">'+money(pay.total)+'</dd>';
   }else{
     h+='<dt>ساعت حضور واقعی</dt><dd>'+fmtH(T.worked)+'</dd>'+statLines(T)+'<dt>کارکرد با ضرایب (شب/جمعه/تعطیل/اضافه)</dt><dd>'+fmtD(T.weighted)+'</dd>'+(T.leavePaid?'<dt>… شامل مرخصی با حقوق</dt><dd>'+fmtD(T.leavePaid)+' ساعت</dd>':'')+(T.holPaid?'<dt>… شامل تعطیلی‌های حقوق‌دار</dt><dd>'+fmtD(T.holPaid)+' ساعت</dd>':'')+(T.leaveUnpaid?'<dt>مرخصی بدون حقوق</dt><dd>'+fmtD(T.leaveUnpaid)+' ساعت</dd>':'')+
       '<dt>ساعت مبنای ماه ('+fa(p.stdHours)+' ساعت'+(mc.done?'':'، تا امروز')+') '+ib('std')+'</dt><dd>'+fmtD(pay.std)+'</dd><dt>'+(pay.X>=0?'اضافه‌کار':'کسر کار')+'</dt><dd>'+fmtD(Math.abs(pay.X))+' ساعت</dd>'+
       '<dt>حقوق پایه</dt><dd>'+money(pay.base)+'</dd>'+(pay.extra?'<dt>+ اضافه‌کار</dt><dd>'+money(pay.extra)+'</dd>':'')+(pay.deduct?'<dt>− کسر کار</dt><dd>'+money(pay.deduct)+'</dd>':'')+'<dt class="tot">'+(mc.done?'حقوق ماه':'حقوق تا امروز')+'</dt><dd class="tot">'+money(pay.total)+'</dd>';
   }
-  h+='</dl><p class="mut">مرخصی با حقوق امسال: '+fmtD(used,1)+' از '+fa(p.leaveYear)+' روز</p></div>';
+  h+='</dl>'+(pay.sickIns>0?'<dl class="kv num" style="margin-top:8px"><dt>مرخصی استعلاجی با پرداخت بیمه ('+fmtD(pay.sickD,1)+' روز)</dt><dd></dd><dt>سهم بیمه: برآورد، منوط به تأیید بیمه</dt><dd>'+money(pay.sickIns)+'</dd></dl>':'')+'<p class="mut">مرخصی با حقوق امسال: '+fmtD(used,1)+' از '+fa(p.leaveYear)+' روز</p></div>';
   return h;
 }
 
@@ -1738,8 +1822,17 @@ function projectsView(){
   return h;
 }
 /* ---- version + what is new ---- */
-const APP_VER='1.13.0';
+const APP_VER='1.14.0';
 const VERS=[
+ {v:'1.14.0',t:'ساعتی قانون کار از نو، سنوات و عیدی سه‌حالته، کلیدهای دوتکه',items:[
+  'ساعتی قانون کار از نو ساخته شد: حالت «ساده» (مزد پایه و چند پرسش بله و خیر) و «پیشرفته» (همه‌ی آیتم‌ها قابل ویرایش) با نوار خلاصه‌ی ثابت (نرخ ساعت، ناخالص، کسورات، خالص). مخرج پیش‌فرض ۲۲۰ شد.',
+  'بن، مسکن، حق تأهل و حق اولاد جزو مبنای اضافه‌کار، عیدی و سنوات نیستند (قابل تغییر). حق اولاد هر فرزند سه برابر حداقل مزد روزانه است (اشتباه قبلی اصلاح شد)؛ لیست فرزندان با تاریخ تولد و محصلی و تیک ۷۲۰ روز بیمه. پایه‌ی سنوات بعد از یک سال خودکار.',
+  'بیمه با سقف روزانه و مالیات پلکانی (تقریب ماهانه) با معافیت مزایای رفاهی؛ مبلغ واردشده می‌تواند مزد پایه، ناخالص یا خالص تضمین‌شده باشد؛ بخش «سایر کسورات» و کادر هزینه‌ی بیمه‌ای کارفرما. صفحه‌ی تازه‌ی «پارامترهای قانونی سال».',
+  'فعالیت‌های قدیمی قانون کار تغییر نمی‌کنند؛ دکمه‌ی «به‌روزرسانی با قواعد جدید» تغییرها را نشان می‌دهد و تأیید می‌گیرد.',
+  'سنوات و عیدی: آخر هر سال، همراه حقوق هر ماه (یک‌دوازدهم) یا فقط موقع تسویه؛ پیش‌فرض آخر سال.',
+  'مرخصی استعلاجی با سه حالت پرداخت (کامل از کارفرما، دو‌سوم از بیمه، بدون حقوق) و مبلغ بیمه‌ی اختیاری جدا.',
+  'سربرگ: تاریخ میلادی، قمری و شاهنشاهی با مناسبت‌هایشان قابل نمایش؛ صفحه‌ی تقویم با تعطیلات یکی شد و بازشونده‌ها تک‌باز و با حرکت‌اند.',
+  'بانک: شماره کارت چهار‌رقم‌چهار‌رقم، شبا با IR ثابت و پیش‌نمایش، شمارنده‌ی رقم و بررسی درستی. اقدام سریع: ورود و خروج «الان» و «دستی»، علامت «م» برای مرخصی. «درباره» فقط سه نسخه‌ی آخر را نشان می‌دهد.']},
  {v:'1.13.0',t:'تقویم کامل ۱۴۰۵، تاریخ شاهنشاهی، ظاهر نوار پایین',items:[
   'همه‌ی مناسبت‌های تقویم ۱۴۰۵ (حدود ۳۲۰ مورد) وارد شد؛ تعطیلات رسمی دقیق‌تر شد (تاریخ شهادت امام صادق و امام رضا اصلاح شد) و تعطیلی ۱۳ و ۱۶ تیر ویژه‌ی استان تهران «محلی» ثبت شد.',
   'تاریخ شاهنشاهی کنار تاریخ میلادی و قمری زیر هر روز نشان داده می‌شود و جشن‌های باستانی ایران (مهرگان، تیرگان، سده، یلدا و…) اضافه شد.',
@@ -1907,6 +2000,7 @@ const SI={
   look:sv('<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.4-2-.7-1.2 0-2.5 1.4-2.5H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/>'),
   money:sv('<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>'),
   geo:sv('<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+  lawp:sv('<path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6"/>'),
   hol:sv('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
   data:sv('<path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>'),
   help:sv('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.01"/>'),
@@ -1917,8 +2011,9 @@ const SI={
   banks:sv('<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>'),
   clients:sv('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h2M14 8h2M8 12h2M14 12h2M10 21v-4h4v4"/>')
 };
-function spLook(){const s=S.settings,op=ui.lookOpen||(ui.lookOpen={});
-  const sec=(k,title,cur,inner)=>'<div class="acc'+(op[k]?' open':'')+'"><button type="button" class="acc-h" data-act="lookTog" data-k="'+k+'" aria-expanded="'+(!!op[k])+'"><span class="acc-t">'+title+'</span><span class="acc-v">'+esc(cur)+'</span><i class="acc-i"></i></button>'+(op[k]?'<div class="acc-b">'+inner+'</div>':'')+'</div>';
+const accSec=(st,k,title,cur,inner)=>{const op=ui[st]||(ui[st]={});return '<div class="acc'+(op[k]?' open':'')+'"><button type="button" class="acc-h" data-act="accTog" data-s="'+st+'" data-k="'+k+'" aria-expanded="'+(!!op[k])+'"><span class="acc-t">'+title+'</span><span class="acc-v">'+esc(cur||'')+'</span><i class="acc-i"></i></button>'+(op[k]?'<div class="acc-b">'+inner+'</div>':'')+'</div>'};
+function spLook(){const s=S.settings;
+  const sec=(k,title,cur,inner)=>accSec('lookOpen',k,title,cur,inner);
   const fnt=(FONT_LIST.find(f=>f[0]===(s.font||'thameen'))||FONT_LIST[0])[1],acc=(ACC.find(a=>a[0]===(s.accent||'karmali'))||ACC[0])[1];
   const fontB='<div class="fpick">'+FONT_LIST.map(f=>'<button data-act="font" data-v="'+f[0]+'" aria-pressed="'+((s.font||'thameen')===f[0])+'" style="font-family:'+(f[0]==='system'?'Tahoma,system-ui,sans-serif':"'KarmaliNum','KarmaliLat','"+f[2]+"',Tahoma")+'"><b>'+f[1]+'</b><small>حقوق ماه \u2066'+fmtInt(1234567)+'\u2069</small></button>').join('')+'</div>';
   const accB='<div class="sws">'+ACC.map(a=>'<button class="sw" data-act="accent" data-v="'+a[0]+'" aria-pressed="'+((s.accent||'karmali')===a[0])+'"><i style="background:linear-gradient(135deg,hsl('+a[2]+' '+a[3]+' '+a[4]+'),hsl('+a[5]+' '+a[6]+' calc('+a[4]+' + 6%))"></i>'+a[1]+'</button>').join('')+'</div>';
@@ -1932,7 +2027,7 @@ function spLook(){const s=S.settings,op=ui.lookOpen||(ui.lookOpen={});
 function spMoney(){const s=S.settings;
   return '<section class="card"><h2>پول و عنوان‌ها</h2>'+fld('واحد پول در کل برنامه',sel('pr-cur',[['toman','تومان'],['rial','ریال']],s.currency),'pr-cur')+
   fld('عنوان‌های واریزی (هر خط یکی)','<textarea id="pr-titles">'+esc(s.titles.join('\n'))+'</textarea>','pr-titles')+
-  fld('حداقل مزد روزانه‌ی قانونی ۱۴۰۵ ('+(s.currency==='rial'?'ریال':'تومان')+')',moneyIn('pr-minday',(s.minDay||{'1405':5541850})['1405']),'pr-minday')+fld('سقف عیدی (برابر حداقل مزد روزانه)',inp('pr-eidcap',s.eidCapDays||90,'inputmode="numeric"'),'pr-eidcap')+'<p class="mut">برای سنوات و عیدی، هر سال که اعلام شد همین‌جا بروزش کنید.</p>'+
+  '<div class="acts"><button class="btn" data-act="sp" data-v="lawp">پارامترهای قانونی سال (حداقل مزد، مزایا، مالیات)</button></div>'+
   '<p class="mut">حساب‌های بانکی را از «مدیریت بانک‌ها» بنویسید.</p>'+
   '<button class="btn pri" data-act="savePrefs">ذخیره</button></section>';
 }
@@ -1940,18 +2035,33 @@ function spGeo(){const s=S.settings;
   return '<section class="card"><h2>ثبت با لوکیشن '+ib('geo')+'</h2>'+fld('پیش‌فرض فعالیت‌های جدید',sel('pr-geo',[['confirm','با تأیید من'],['auto','خودکار'],['off','خاموش']],s.geoMode),'pr-geo')+
   '<p class="mut">محدوده‌ی هر کارگاه را در خود فعالیت تنظیم می‌کنید.</p><button class="btn pri" data-act="savePrefs">ذخیره</button></section>';
 }
-function spCal(){const rows=[['j','شمسی'],['h','قمری'],['g','میلادی'],['a','شاهنشاهی و باستانی']];
-  return '<section class="card"><h2>تقویم و مناسبت‌ها</h2><p class="mut">برای هر تقویم تعیین کنید مناسبت‌هایش نشان داده شود یا نه، و کجا: زیر روز، در سربرگ بالای برنامه، یا هر دو. تعطیلات رسمی همیشه قرمز و در هر دو جا دیده می‌شود. تاریخ هر تقویم هم زیر روز با همین کلید نشان داده یا پنهان می‌شود.</p>'+
-   rows.map(r=>{const c=calCfg(r[0]);return '<div class="calrow"><label class="chk"><input type="checkbox" data-act="calOn" data-k="'+r[0]+'"'+(c.on?' checked':'')+'><b>'+r[1]+'</b></label>'+segHTML('calW" data-k="'+r[0],[['day','زیر روز'],['head','سربرگ'],['both','هر دو']],c.w)+'</div>'}).join('')+'</section>'}
 function spHol(){const s=S.settings;
-  return '<section class="card"><h2>تعطیلات</h2><p class="mut">تعطیلات ثابت شمسی داخل برنامه است و تعطیلات رسمی و قمری ۱۴۰۵ از تقویم‌های رسمی وارد شده. تعطیلات قمری ۱۴۰۶ بعد از انتشار تقویم رسمی اضافه می‌شود. تعطیلی محلی کارگاه یا قهری (سیل، جنگ، …) را همین‌جا اضافه کنید.</p><div class="list">'+
-  s.holidays.slice().sort((a,b)=>a.date<b.date?-1:1).map(x=>'<div class="ph hrow"><span><b>'+fmtJs(x.date)+'</b> '+esc(x.title)+(x.approx?' ≈':'')+' <span class="chip">'+(x.kind==='local'?'محلی':x.kind==='force'?'قهری':'رسمی')+'</span></span><button class="btn sm danger" data-act="delHol" data-id="'+x.id+'">حذف</button></div>').join('')+'</div>'+
-  '<div class="fld"><label>افزودن تعطیلی</label>'+jdateField('hl-date',todayISO())+'</div><div class="g2">'+fld('عنوان',inp('hl-title','','placeholder="مثلاً سیل"'),'hl-title')+fld('نوع',sel('hl-kind',[['local','محلی (کارگاه)'],['force','قهری'],['official','رسمی']],'force'),'hl-kind')+'</div><button class="btn" data-act="addHol">افزودن</button></section>';
-}
+  const cal=(k,title)=>{const c=calCfg(k),cnt=c.on?'روشن':'خاموش';
+    return accSec('holOpen',k,title,cnt,'<label class="chk"><input type="checkbox" data-act="calOn" data-k="'+k+'"'+(c.on?' checked':'')+'>نمایش مناسبت‌های این تقویم</label>'+
+      '<p class="lbl">محل نمایش مناسبت</p>'+segHTML('calW" data-k="'+k,[['day','زیر روز'],['head','سربرگ'],['both','هر دو']],c.w)+
+      (k==='j'?'<p class="mut">تاریخ شمسی همیشه در سربرگ و زیر روز دیده می‌شود.</p>':'<label class="chk"><input type="checkbox" data-act="calHd" data-k="'+k+'"'+(c.hd?' checked':'')+'>نمایش خودِ تاریخ در سربرگ (یک خط کوچک زیر تاریخ شمسی)</label><p class="mut">زیر هر روز در تقویم کارکرد هم تاریخ این تقویم با همان کلید «نمایش مناسبت‌ها» دیده می‌شود.</p>')+
+      '<p class="mut">تعطیلات رسمی همیشه قرمز است و در سربرگ و زیر روز نشان داده می‌شود.</p>')};
+  const holB='<p class="mut">تعطیلات ثابت شمسی داخل برنامه است و تعطیلات رسمی و قمری ۱۴۰۵ از تقویم‌های رسمی وارد شده. تعطیلات قمری ۱۴۰۶ بعد از انتشار تقویم رسمی اضافه می‌شود. تعطیلی محلی کارگاه یا قهری (سیل، جنگ، …) را همین‌جا اضافه کنید.</p><div class="list">'+
+    s.holidays.slice().sort((a,b)=>a.date<b.date?-1:1).map(x=>'<div class="ph hrow"><span><b>'+fmtJs(x.date)+'</b> '+esc(x.title)+(x.approx?' ≈':'')+' <span class="chip">'+(x.kind==='local'?'محلی':x.kind==='force'?'قهری':'رسمی')+'</span></span><button class="btn sm danger" data-act="delHol" data-id="'+x.id+'">حذف</button></div>').join('')+'</div>'+
+    '<div class="fld"><label>افزودن تعطیلی</label>'+jdateField('hl-date',todayISO())+'</div><div class="g2">'+fld('عنوان',inp('hl-title','','placeholder="مثلاً سیل"'),'hl-title')+fld('نوع',sel('hl-kind',[['local','محلی (کارگاه)'],['force','قهری'],['official','رسمی']],'force'),'hl-kind')+'</div><button class="btn" data-act="addHol">افزودن</button>';
+  return '<section class="card"><h2>تعطیلات و مناسبت‌ها</h2><p class="mut">هر بخش را باز کنید؛ با باز شدن یکی، قبلی بسته می‌شود.</p>'+
+    accSec('holOpen','hol','تعطیلات رسمی، محلی و قهری',fa(s.holidays.length)+' مورد',holB)+cal('j','تقویم شمسی')+cal('h','تقویم قمری')+cal('g','تقویم میلادی')+cal('a','تقویم شاهنشاهی و باستانی')+'</section>'}
+function spLawP(){const j=todayJ(),yrs=new Set(Object.keys((S.settings.lawP||{})).map(Number));yrs.add(j.jy);yrs.add(j.jy+1);const y=ui.lpY||j.jy,P=lawParams(y),own=!!((S.settings.lawP||{})[y]);
+  const nm=(id,lab,v,u)=>fld(lab,moneyIn(id,v),id),pl=(id,lab,v)=>fld(lab,inp(id,v,'inputmode="decimal"'),id);
+  return '<section class="card"><h2>پارامترهای قانونی سال</h2><p class="mut">عددهای قانونی هر سال جدا نگه داشته می‌شود تا حقوق، سنوات و عیدی هر سال با قاعده‌ی همان سال حساب شود. فعلاً فقط ۱۴۰۵ پر است؛ برای سال‌های خالی برآورد موقت با آخرین سال ثبت‌شده و هشدار نشان داده می‌شود.</p>'+
+   fld('سال',sel('lp-y',[...yrs].sort().map(x=>[x,fa(x)+((S.settings.lawP||{})[x]?'':' (ثبت نشده)')]),y),'lp-y')+
+   (own?'':'<div class="banner"><b>برای این سال چیزی ثبت نشده.</b><span>مقدارها از سال '+fa(P.provFrom||1405)+' نشان داده می‌شود و فقط برآورد موقت است. با «ذخیره» برای این سال ثبت می‌شود.</span></div>')+
+   nm('lp-min','حداقل مزد روزانه ('+unit()+')',P.minDay)+nm('lp-sen','پایه‌ی سنوات روزانه ('+unit()+') — در ۳۰ ضرب می‌شود',P.senDay)+nm('lp-food','بن کارگری ماهانه ('+unit()+')',P.food)+nm('lp-house','حق مسکن ماهانه ('+unit()+')',P.house)+nm('lp-marr','حق تأهل ماهانه ('+unit()+')',P.marr)+
+   '<div class="g2">'+pl('lp-cm','ضریب حق اولاد (برابر حداقل مزد روزانه)',P.childMult)+pl('lp-ic','ضریب سقف بیمه (برابر حداقل مزد روزانه)',P.insCap)+pl('lp-ip','درصد بیمه‌ی کارگر',P.insPct)+pl('lp-ec','سقف عیدی (روز حداقل مزد)',P.eidCap)+'</div>'+
+   '<p class="lbl">پله‌های مالیات سالانه ('+unit()+') — سقف هر پله و نرخ (٪)؛ پله‌ی اول معافیت است</p>'+P.taxB.map((b,i)=>'<div class="g2">'+(b[0]==null?'<div class="mut" style="align-self:center">بالاتر از پله‌ی قبل</div>':moneyIn('lp-t'+i,b[0]))+pl('lp-r'+i,'نرخ ٪',Math.round(b[1]*1000)/10)+'</div>').join('')+
+   fld('منبع و تاریخ مصوبه (برای معافیت‌ها و مزایا)',inp('lp-src',P.src||''),'lp-src')+
+   '<div class="acts"><button class="btn pri" data-act="saveLawP">ذخیره برای این سال</button></div><p class="mut">این عددها فقط برای فعالیت‌های «ساعتی ← قانون کار» و محاسبه‌ی سنوات و عیدی استفاده می‌شود. مالیات به روش ماهانه‌ی معادل سالانه محاسبه می‌شود (تجمعی سالانه نیست).</p></section>'}
 function spData(){
   return '<section class="card"><h2>پشتیبان‌گیری و اطلاعات</h2><p class="mut">اطلاعات فقط روی همین دستگاه ذخیره می‌شود. حتماً گاهی نسخه‌ی پشتیبان بگیرید؛ با پاک شدن اطلاعات مرورگر، داده از بین می‌رود.</p><div class="acts"><button class="btn pri" data-act="backup">دریافت نسخه‌ی پشتیبان</button><label class="btn" for="restoreFile">بازیابی از فایل</label><input type="file" id="restoreFile" accept=".json,application/json" hidden></div>'+
   (S.demo?'<button class="btn" data-act="clearDemo">پاک‌کردن داده‌ی نمونه</button>':'')+'<button class="btn danger" data-act="wipe">پاک‌کردن همه‌ی اطلاعات</button></section>';
 }
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='lp-y'){ui.lpY=+e.target.value;render()}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('faq')&&d.open)document.querySelectorAll('details.faq[open]').forEach(x=>{if(x!==d)x.open=false})},true);
 const FAQ=[
  ['حقوق ساعتی چطور حساب می‌شود؟','ساعت‌های کار با ضرایب (اضافه‌کار، جمعه، تعطیل، شب) جمع می‌شود و با ساعت مبنای ماه مقایسه می‌شود. بیشتر باشد اضافه‌کار و کمتر باشد کسر کار؛ هر دو با نرخ ساعتی فعالیت حساب می‌شوند.'],
  ['اگر ورود یا خروج را فراموش کنم؟','در بخش «کارکرد» همان روز را لمس کنید و ساعت‌ها را دستی بنویسید. روزهای بدون ثبت با علامت «؟» دیده می‌شوند تا مرخصی یا حضور را مشخص کنید.'],
@@ -2075,7 +2185,7 @@ async function openStamp(id){
 }
 const inputRange=(id,mn,mx,stp,v)=>'<div class="rng"><input type="range" id="'+id+'" min="'+mn+'" max="'+mx+'" step="'+stp+'" value="'+v+'"></div>';
 function spAbout(){
-  return '<section class="card"><h2>درباره‌ی کارمالی</h2><div class="kv"><dt>نسخه</dt><dd>'+fa(APP_VER)+'</dd></div><p class="mut">دفتر ورود و خروج و حقوق؛ همه‌ی اطلاعات فقط روی همین دستگاه ذخیره می‌شود.</p></section><section class="card"><h2>تازه‌ها</h2>'+versHTML(VERS)+'</section>';
+  return '<section class="card"><h2>درباره‌ی کارمالی</h2><div class="kv"><dt>نسخه</dt><dd>'+fa(APP_VER)+'</dd></div><p class="mut">دفتر ورود و خروج و حقوق؛ همه‌ی اطلاعات فقط روی همین دستگاه ذخیره می‌شود.</p></section><section class="card"><h2>تازه‌ها (سه نسخه‌ی آخر)</h2>'+versHTML(VERS.slice(0,3))+'</section>';
 }
 const SPAGES=[
  {id:'look',t:'ظاهر برنامه',s:'حالت روشن یا تیره، رنگ و شکل رقم‌ها',k:'تم رنگ تیره روشن گرادیان رقم عدد فارسی انگلیسی',view:spLook},
@@ -2086,8 +2196,8 @@ const SPAGES=[
  {id:'seller',t:'مشخصات من (فروشنده)',s:'نام، تلفن و آدرس روی فاکتور',k:'فروشنده مشخصات نام تلفن آدرس',view:spSeller},
  {id:'sign',t:'امضا، مهر و کارت ملی',s:'برای چاپ روی فاکتور',k:'امضا مهر کارت ملی',view:spSign},
  {id:'geo',t:'ثبت با لوکیشن',s:'ورود و خروج خودکار',k:'موقعیت مکان gps',view:spGeo},
- {id:'cal',t:'تقویم و مناسبت‌ها',s:'شمسی، قمری، میلادی، شاهنشاهی',k:'مناسبت تقویم شاهنشاهی قمری میلادی سربرگ',view:spCal},
- {id:'hol',t:'تعطیلات',s:'رسمی، محلی و قهری',k:'مناسبت قمری تقویم',view:spHol},
+ {id:'hol',t:'تعطیلات و مناسبت‌ها',s:'رسمی، محلی و قهری؛ تقویم‌های شمسی، قمری، میلادی، شاهنشاهی',k:'مناسبت تقویم شاهنشاهی قمری میلادی سربرگ تعطیل',view:spHol},
+ {id:'lawp',t:'پارامترهای قانونی سال',s:'حداقل مزد، بن، مسکن، اولاد، بیمه، مالیات',k:'قانون کار حداقل مزد پایه سنوات عیدی مالیات بیمه سال',view:spLawP},
  {id:'data',t:'پشتیبان و اطلاعات',s:'نسخه‌ی پشتیبان و پاک‌کردن',k:'بکاپ بازیابی حذف',view:spData},
  {id:'help',t:'راهنما',s:'تور، پرسش‌های رایج، صفحه‌ی اصلی',k:'آموزش تور سوال',view:spHelp},
  {id:'about',t:'درباره و تازه‌ها',s:'نسخه‌ی برنامه و تغییرات',k:'ورژن نسخه تازه',view:spAbout}
@@ -2142,6 +2252,63 @@ function openProject(id){
   let litems=lawItems(p).map(x=>Object.assign({},x));
   const liHTML=()=>litems.map((it,i)=>'<div class="ssr"><div class="ssr-h"><b>'+esc(LAWK[it.k]?LAWK[it.k][0]:'قلم')+'</b>'+(litems.length>1?'<button type="button" class="btn sm danger" data-lidel="'+i+'">حذف</button>':'')+'</div>'+fld('نام',inp('li-n'+i,it.name),'li-n'+i)+'<div class="g2">'+fld(it.k==='child'?'مبلغ هر فرزند ('+unit()+')':'مبلغ ماهانه ('+unit()+')',moneyIn('li-a'+i,it.amount),'li-a'+i)+(it.k==='child'?fld('تعداد فرزند',inp('li-c'+i,it.n||1,'inputmode="numeric"'),'li-c'+i):'<div></div>')+'</div><label class="chk"><input type="checkbox" id="li-b'+i+'"'+(it.inBase?' checked':'')+'>داخل مبنای نرخ ساعتی و اضافه‌کار</label><label class="chk"><input type="checkbox" id="li-i'+i+'"'+(it.ins?' checked':'')+'>مشمول بیمه</label></div>').join('');
   const liCollect=()=>litems.map((it,i)=>$('#li-n'+i)?Object.assign({},it,{name:val('li-n'+i).trim()||it.name,amount:Math.round(fromDisp(num(val('li-a'+i)))),n:it.k==='child'?(num(val('li-c'+i))||1):1,inBase:$('#li-b'+i).checked,ins:$('#li-i'+i).checked}):it);
+  const legacyLaw=!!(ex&&isLaw(ex)&&!ex.law2);
+  const LW={L:Object.assign(LAW2_DEF(),JSON.parse(JSON.stringify(ex&&ex.law2||{}))),open:'base'};
+  if(!(ex&&ex.law2)&&p.amount>0&&!legacyLaw)LW.L.base=p.amount;
+  const lwFake=L=>{let sd=p.startDate;try{sd=jdateVal('pf-start')}catch(e){}return{startDate:sd,law2:L,lawIns:L.insOn,lawTax:L.taxOn,insPct:L.insPct,lawDiv:L.div}};
+  const lwStd=L=>{const j=todayJ(),its=law2Items(lwFake(L),j.jy,j.jm),P=lawParams(j.jy),len=jmLen(j.jy,j.jm),sm=f=>its.filter(f).reduce((a,i)=>a+lawAmt(i),0);
+    const fixed=sm(()=>true),bse=sm(i=>i.inBase),insB=Math.min(sm(i=>i.ins),P.insCap*P.minDay*len),txS=sm(i=>i.tx);
+    const ins=L.insOn?insB*(L.insPct>0?L.insPct:P.insPct)/100:0,tax=L.taxOn?lawTaxP(Math.max(0,fixed-txS),P):0,ded=(L.ded||[]).reduce((a,d)=>a+(d.amount||0),0);
+    return{its,fixed,rate:bse/(L.div||220),ins,tax,ded,net:fixed-ins-tax-ded,emp:L.empBox?insB*.23:0,prov:P.prov?P.provFrom:0,P}};
+  const lwSumH=L=>{const r=lwStd(L);return '<div id="lw-sum"><div class="lw-sum"><div><small>نرخ هر ساعت</small><b>'+money(r.rate,false)+'</b></div><div><small>ناخالص ماه</small><b>'+money(r.fixed,false)+'</b></div><div><small>کسورات</small><b>'+money(r.ins+r.tax+r.ded,false)+'</b></div><div><small>خالص ماه</small><b>'+money(r.net,false)+'</b></div></div>'+
+    '<p class="mut" style="margin:4px 0 0">بدون اضافه‌کار؛ ماه جاری با ماه کامل ('+unit()+')'+(L.empBox?' · هزینه‌ی بیمه‌ای کارفرما حدود '+money(r.emp,false):'')+'</p>'+(r.prov?'<div class="hint warn">پارامترهای قانونی این سال هنوز ثبت نشده؛ برآورد موقت با مقادیر '+fa(r.prov)+'.</div>':'')+'</div>'};
+  const lwChk=(id,lab,on)=>'<label class="chk"><input type="checkbox" id="'+id+'"'+(on?' checked':'')+'>'+lab+'</label>';
+  const lwPerk=(k,title,def,o,extra)=>'<div class="ssr"><div class="ssr-h"><b>'+title+'</b>'+lwChk('lw-'+k+'-on','فعال',o.on)+'</div>'+(o.on?fld('مبلغ ماهانه'+(k==='child'?' برای هر فرزند':'')+' ('+unit()+') — مقدار سال: '+money(def,false),moneyIn('lw-'+k+'-a',o.amt>0?o.amt:def),'lw-'+k+'-a')+'<div class="chks">'+lwChk('lw-'+k+'-b','جزو مبنای اضافه‌کار، عیدی و سنوات',o.inBase)+lwChk('lw-'+k+'-t','معاف از مالیات',!((LW.L.txOff||{})[k]))+'</div>'+(extra||''):'')+'</div>';
+  const lwAcc=(k,title,cur,inner)=>'<div class="acc'+(LW.open===k?' open':'')+'"><button type="button" class="acc-h" data-lw="tog" data-k="'+k+'" aria-expanded="'+(LW.open===k)+'"><span class="acc-t">'+title+'</span><span class="acc-v">'+esc(cur)+'</span><i class="acc-i"></i></button>'+(LW.open===k?'<div class="acc-b">'+inner+'</div>':'')+'</div>';
+  const lwHTML=()=>{const L=LW.L,j=todayJ(),P=lawParams(j.jy),atl={base:'مزد پایه',gross:'ناخالص کل',net:'خالص تضمین‌شده'};
+    const head='<div class="lw-top">'+lwSumH(L)+segHTML('lwMode',[['simple','ساده'],['adv','پیشرفته']],L.mode).replace(/data-act="lwMode"/g,'data-lw="mode"')+'</div>';
+    const amtB=fld('مبلغی که در قرارداد یا فیش دارید چیست؟',sel('lw-at',[['base','مزد پایه (حقوق پایه‌ی قراردادی)'],['gross','ناخالص کل (جمع همه‌ی اقلام قبل از کسور)'],['net','خالص تضمین‌شده (رقم نهایی که کف دریافتی است)']],L.amtType),'lw-at')+
+      fld('مبلغ ماهانه — '+atl[L.amtType]+' ('+unit()+')',moneyIn('lw-base',L.base),'lw-base')+'<p class="mut">'+({base:'مثال: مزد پایه ۱۶٫۶ میلیون؛ بقیه‌ی مزایا روی آن اضافه می‌شود.',gross:'مثال: ناخالص ۲۵ میلیون؛ مزد پایه از کم‌کردن مزایا به‌دست می‌آید.',net:'مثال: خالص ۲۰ میلیون؛ مزد پایه با محاسبه‌ی معکوس پیدا می‌شود و اضافه‌کار و مزایا جدا روی آن اضافه می‌شود.'})[L.amtType]+'</p>';
+    if(L.mode==='simple'){
+      return head+amtB+'<div class="chks">'+lwChk('lw-married','متأهل هستم',L.married)+lwChk('lw-ins','بیمه‌ی سهم کارگر کسر شود',L.insOn)+lwChk('lw-tax','مالیات کسر شود',L.taxOn)+'</div>'+
+        fld('تعداد فرزند',inp('lw-kn',L.kids.length,'inputmode="numeric"'),'lw-kn')+(L.kids.length?lwChk('lw-720','سابقه‌ی ۷۲۰ روز بیمه دارم (شرط حق اولاد)',L.ins720):'')+
+        '<p class="mut">بقیه‌ی موارد (بن، مسکن، حق تأهل، حق اولاد، پایه‌ی سنوات خودکار پس از یک سال، سقف بیمه، معافیت‌های مالیاتی) را برنامه از «پارامترهای قانونی سال» پر می‌کند. برای دیدن و ویرایش همه‌ی آیتم‌ها «پیشرفته» را بزنید؛ چیزی حذف نمی‌شود.</p>';}
+    const base=amtB+fld('مخرج نرخ ساعتی (ساعت) '+ib('lawdiv'),inp('lw-div',L.div,'inputmode="decimal"'),'lw-div')+'<p class="mut">پیش‌فرض ۲۲۰ ساعت (۳۰ × ۷ ساعت و ۲۰ دقیقه)؛ قابل تغییر. مثال: مزد ثابت ۲۲ میلیون ÷ ۲۲۰ = ۱۰۰ هزار در ساعت.</p>'+
+      fld('پایه‌ی سنوات',sel('lw-sen',[['auto','خودکار بعد از یک سال از تاریخ شروع'],['on','از همین الان'],['off','ندارم']],L.sen),'lw-sen')+(L.sen!=='off'?fld('مبلغ دستی ماهانه، اختیاری ('+unit()+') — خالی یعنی مقدار سال: '+money(P.senDay*30,false),moneyIn('lw-senm',L.senManual),'lw-senm'):'')+
+      '<p class="lbl">مزایای ثابت شغل (سرپرستی، جذب و…)</p>'+(L.extras||[]).map((e,i)=>'<div class="ssr"><div class="ssr-h"><b>قلم '+fa(i+1)+'</b><button type="button" class="btn sm danger" data-lw="xdel" data-i="'+i+'">حذف</button></div>'+fld('عنوان',inp('lw-xn'+i,e.name||''),'lw-xn'+i)+fld('مبلغ ماهانه ('+unit()+')',moneyIn('lw-xa'+i,e.amount||0),'lw-xa'+i)+lwChk('lw-xf'+i,'جزو مزد ثابت (مبنای اضافه‌کار، عیدی و سنوات)',e.inFixed!==false)+'</div>').join('')+'<div class="acts"><button type="button" class="btn sm" data-lw="xadd">+ افزودن مزیت شغل</button></div>';
+    const kids='<div class="chks">'+lwChk('lw-married','متأهل هستم (حق تأهل)',L.married)+lwChk('lw-720','سابقه‌ی ۷۲۰ روز بیمه دارم (شرط حق اولاد)',L.ins720)+'</div>'+
+      '<p class="lbl">فرزندان</p>'+L.kids.map((k,i)=>'<div class="ssr"><div class="ssr-h"><b>فرزند '+fa(i+1)+'</b><button type="button" class="btn sm danger" data-lw="kdel" data-i="'+i+'">حذف</button></div>'+
+        lwChk('lw-kh'+i,'تاریخ تولد را ثبت می‌کنم',!!k.bd)+(k.bd?jdateField('lw-kb'+i,k.bd):'')+lwChk('lw-ks'+i,'محصل است',!!k.student)+(k.student?fld('تاریخ پایان تحصیل',jdateField('lw-ke'+i,k.end||todayISO())):'')+'</div>').join('')+
+      '<div class="acts"><button type="button" class="btn sm" data-lw="kadd">+ افزودن فرزند</button></div><p class="mut">برنامه خودش شمار فرزندان مشمول را هر ماه حساب می‌کند: بعد از ۱۸ سالگی مگر محصل بودن تا پایان تحصیل. اگر تاریخ تولد نزنید، همیشه مشمول است.</p>';
+    const perk=lwPerk('food','بن کارگری',P.food,L.food)+lwPerk('house','حق مسکن',P.house,L.house)+
+      (L.married?lwPerk('marr','حق تأهل',P.marr,L.marr):'<p class="mut">حق تأهل: اگر متأهل هستید، پایین تیک بزنید.</p>')+lwPerk('child','حق اولاد',P.childMult*P.minDay,L.child,kids)+(L.child.on?'':kids)+
+      '<p class="mut">طبق قانون، این مزایا جزو مزد ثابت نیستند و در اضافه‌کار، عیدی و سنوات نمی‌آیند؛ اگر در قرارداد شما جزو مبنا است، تیک «جزو مبنا» را بزنید. مزایا در ماه ناقص یا غیبت بدون حقوق به نسبت کم می‌شود.</p>';
+    const ded=lwChk('lw-ins','بیمه‌ی سهم کارگر ('+fa(L.insPct>0?L.insPct:P.insPct)+'٪)',L.insOn)+(L.insOn?fld('درصد بیمه',inp('lw-ip',L.insPct>0?L.insPct:P.insPct,'inputmode="decimal"'),'lw-ip')+'<p class="mut">روی حقوق پایه، پایه‌ی سنوات، بن، مسکن، حق تأهل و اضافه‌کار؛ با سقف روزانه ('+fa(P.insCap)+' برابر حداقل مزد). حق اولاد، عیدی و سنوات معاف‌اند.</p>':'')+
+      lwChk('lw-tax','مالیات حقوق (پلکانی)',L.taxOn)+(L.taxOn?'<p class="mut">روش ماهانه‌ی معادل سالانه: پله‌ها بر ۱۲ تقسیم می‌شود و بیمه از پایه‌ی مالیات کم نمی‌شود. مزایای رفاهی معاف از مالیات‌اند. این روش برآورد است و محاسبه‌ی تجمعی سالانه نیست؛ برای ماه‌های ناقص یا حقوق متغیر ممکن است با فیش رسمی کمی فرق کند.</p>':'')+
+      '<p class="lbl">سایر کسورات (بعد از کسورات قانونی)</p>'+(L.ded||[]).map((d,i)=>'<div class="ssr"><div class="ssr-h"><b>کسر '+fa(i+1)+'</b><button type="button" class="btn sm danger" data-lw="ddel" data-i="'+i+'">حذف</button></div>'+fld('عنوان (قسط وام، مساعده…)',inp('lw-dn'+i,d.name||''),'lw-dn'+i)+fld('مبلغ در هر ماه ('+unit()+')',moneyIn('lw-da'+i,d.amount||0),'lw-da'+i)+'</div>').join('')+'<div class="acts"><button type="button" class="btn sm" data-lw="dadd">+ افزودن کسر</button></div>'+
+      lwChk('lw-emp','نمایش هزینه‌ی بیمه‌ای کارفرما (۲۰٪ + ۳٪ بیکاری)',L.empBox);
+    return head+lwAcc('base','پایه',atl[L.amtType],base)+lwAcc('perk','مزایا','بن، مسکن، تأهل، اولاد',perk)+lwAcc('ded','کسورات',(L.insOn||L.taxOn||(L.ded||[]).length)?'فعال':'خاموش',ded)};
+  const lwCollect=()=>{const L=LW.L,has=id=>!!$('#'+id),chk=id=>$('#'+id).checked,mny=id=>Math.round(fromDisp(num(val(id)))),P=lawParams(todayJ().jy);
+    if(has('lw-at'))L.amtType=val('lw-at');if(has('lw-base'))L.base=mny('lw-base');if(has('lw-div'))L.div=num(val('lw-div'))||220;
+    if(has('lw-married'))L.married=chk('lw-married');if(has('lw-720'))L.ins720=chk('lw-720');
+    if(has('lw-kn')){const n=Math.max(0,Math.min(20,Math.round(num(val('lw-kn')))));while(L.kids.length>n)L.kids.pop();while(L.kids.length<n)L.kids.push({bd:null,student:false,end:null})}
+    L.kids.forEach((k,i)=>{if(has('lw-kh'+i)){k.bd=chk('lw-kh'+i)?(has('lw-kb'+i)?jdateVal('lw-kb'+i):fromJ(todayJ().jy-10,1,1)):null;k.student=chk('lw-ks'+i);k.end=k.student?(has('lw-ke'+i)?jdateVal('lw-ke'+i):todayISO()):null}});
+    if(has('lw-sen'))L.sen=val('lw-sen');if(has('lw-senm'))L.senManual=mny('lw-senm');
+    (L.extras||[]).forEach((e,i)=>{if(has('lw-xn'+i)){e.name=val('lw-xn'+i).trim();e.amount=mny('lw-xa'+i);e.inFixed=chk('lw-xf'+i)}});
+    [['food',P.food],['house',P.house],['marr',P.marr],['child',P.childMult*P.minDay]].forEach(a=>{const k=a[0];if(has('lw-'+k+'-on')){const o=L[k];o.on=chk('lw-'+k+'-on');if(has('lw-'+k+'-a')){const v=mny('lw-'+k+'-a');o.amt=v&&v!==a[1]?v:0;o.inBase=chk('lw-'+k+'-b');L.txOff=L.txOff||{};if(chk('lw-'+k+'-t'))delete L.txOff[k];else L.txOff[k]=1}}});
+    if(has('lw-ins'))L.insOn=chk('lw-ins');if(has('lw-ip')){const v=num(val('lw-ip'));L.insPct=v>0&&v!==P.insPct?v:0}if(has('lw-tax'))L.taxOn=chk('lw-tax');
+    (L.ded||[]).forEach((d,i)=>{if(has('lw-dn'+i)){d.name=val('lw-dn'+i).trim();d.amount=mny('lw-da'+i)}});if(has('lw-emp'))L.empBox=chk('lw-emp');
+    return L};
+  const lwRedraw=()=>{lwCollect();const b=$('#lw-box');if(b)b.innerHTML=lwHTML()};
+  const lwUpgrade=()=>{const old=ex,its=old.lawItems||[],L=LAW2_DEF(),P=lawParams(todayJ().jy),notes=[];
+    const g=k=>its.find(i=>i.k===k);L.base=(g('base')||{amount:old.amount||0}).amount;const sn=g('sen');if(sn){L.sen='on';L.senManual=sn.amount}else L.sen='off';
+    ['food','house','marr'].forEach(k=>{const i=g(k);if(i){L[k]={on:true,amt:i.amount===P[k]?0:i.amount,inBase:false,ins:true};if(i.inBase)notes.push(LAWK[k][0]+': از مبنای اضافه‌کار و عیدی خارج می‌شود (طبق قانون)')}else L[k].on=false});
+    L.married=!!g('marr');const ch=g('child');if(ch){for(let n=0;n<(ch.n||1);n++)L.kids.push({bd:null,student:false,end:null});L.ins720=true;L.child={on:true,amt:0,inBase:false};notes.push('حق اولاد هر فرزند: '+money(ch.amount,false)+' ← '+money(P.childMult*P.minDay,false)+' (سه برابر حداقل مزد روزانه)')}else L.child.on=false;
+    its.filter(i=>['sup','job','other'].includes(i.k)).forEach(i=>L.extras.push({name:i.name,amount:i.amount,inFixed:!!i.inBase}));
+    L.div=(old.lawDiv>0&&Math.abs(old.lawDiv-188.57)>0.01)?old.lawDiv:220;if(L.div===220&&!(old.lawDiv>0&&Math.abs(old.lawDiv-220)<.01))notes.push('مخرج نرخ ساعتی: '+fa(fmtD(lawDiv(old),2))+' ← ۲۲۰');
+    L.insOn=!!old.lawIns;L.insPct=old.insPct>0&&old.insPct!==7?old.insPct:0;L.taxOn=!!old.lawTax;if(L.insOn)notes.push('بیمه: حالا سقف روزانه (۷ برابر حداقل مزد) دارد');
+    notes.push('پایه‌ی سنوات و سایر مبلغ‌ها همان‌طور که بود می‌ماند');
+    confirmSheet('این تغییرها اعمال می‌شود:<ul>'+notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul><p class="mut">اطلاعات ثبت‌شده‌ی کارکرد تغییر نمی‌کند، اما حقوق ماه‌های گذشته با قواعد جدید دوباره محاسبه می‌شود.</p>','به‌روزرسانی شود',()=>{old.law2=L;delete old.lawItems;old.lawDiv=L.div;old.lawIns=L.insOn;old.insPct=L.insPct;old.lawTax=L.taxOn;old.amount=lawTotal(old);saveS();render();toast('فعالیت با قواعد جدید به‌روز شد')})};
   const body=fld('نام فعالیت',inp('pf-name',p.name,'placeholder="مثلاً برج باغ‌ها"'),'pf-name')+
   fld('کارفرما',sel('pf-client',[['','— بدون کارفرما —']].concat(S.clients.map(c=>[c.id,c.name])),p.clientId),'pf-client')+fld('یا کارفرمای جدید',inp('pf-newc','','placeholder="نام کارفرمای جدید"'),'pf-newc')+
   fld('مدل محاسبه '+ib('model'),sel('pf-type',[['fixed',TYPEL.fixed],['hourly',TYPEL.hourly],['invoice',TYPEL.invoice]],p.type,ex?'disabled':''),'pf-type')+
@@ -2150,15 +2317,15 @@ function openProject(id){
    '<div class="g2">'+fld('ساعت شروع کار',  timeField('pf-in',p.stdIn),'pf-in')+fld('ساعت پایان کار',timeField('pf-out',p.stdOut),'pf-out')+'</div>'+
    '<div class="g2">'+fld('نهار (دقیقه)',inp('pf-lunch',p.lunch,'inputmode="numeric"'),'pf-lunch')+fld('سهمیه‌ی مرخصی سال (روز)',inp('pf-ly',p.leaveYear,'inputmode="decimal"'),'pf-ly')+'</div>'+
    fld('روزهای تعطیل هفتگی','<div class="chks">'+WD.map((w,i)=>'<label class="chk"><input type="checkbox" id="pf-wd'+i+'"'+(p.weekend.includes(i)?' checked':'')+'>'+w+'</label>').join('')+'</div>')+
-   '<div data-for="fixed hourly">'+fld('سنوات '+ib('san'),sel('pf-san',[['accrue','هر ماه انباشته شود'],['settle','فقط موقع تسویه']],p.sanMode||'accrue'),'pf-san')+fld('عیدی '+ib('san'),sel('pf-eid',[['yearend','آخر سال'],['accrue','هر ماه انباشته شود'],['settle','فقط موقع تسویه']],p.eidMode||'yearend'),'pf-eid')+'</div>'+
+   '<div data-for="fixed hourly">'+fld('سنوات '+ib('san'),sel('pf-san',[['yearend','آخر هر سال'],['monthly','همراه حقوق هر ماه (یک‌دوازدهم)'],['settle','فقط موقع تسویه']],modeOf(p.sanMode)),'pf-san')+fld('عیدی '+ib('san'),sel('pf-eid',[['yearend','آخر هر سال'],['monthly','همراه حقوق هر ماه (یک‌دوازدهم)'],['settle','فقط موقع تسویه (اگر قبل از پایان سال و بیش از ۹۰ روز متوالی، به نسبت)']],modeOf(p.eidMode)),'pf-eid')+'</div>'+
    fld('زودتر آمدن از ساعت شروع رسمی '+ib('early'),sel('pf-early',[['ask','همیشه بپرس'],['never','هرگز حساب نکن'],['always','همیشه حساب کن']],p.earlyMode||'always'),'pf-early')+
    '<label class="chk"><input type="checkbox" id="pf-hp"'+(p.holidayPaid?' checked':'')+'>تعطیلات رسمی، محلی و قهری (غیر از تعطیل هفتگی) حقوق‌دار حساب شود</label></div>'+
   '<div data-for="hourly">'+fld('روش محاسبه '+ib('meth'),sel('pf-meth',[['agree','توافقی (ضرایب و ساعت شناور را خودتان تعیین می‌کنید)'],['law','قانون کار (۴۴ ساعت در هفته)']],p.method||'agree'),'pf-meth')+'<div data-meth="agree">'+fld('ساعت مبنای ماه (دقیقاً ساعتِ قراردادیِ همین فعالیت) '+ib('std'),inp('pf-std',p.stdHours,'inputmode="decimal"'),'pf-std')+fld('مبلغ مبنای نرخ ساعتی ('+unit()+') '+ib('rate'),moneyIn('pf-rb',p.rateBase>0?p.rateBase:(p.amount?rateBase(p):0)),'pf-rb')+
    '<p class="mut">نرخ هر ساعت = این مبلغ ÷ ساعت مبنا. ضرایب اضافه‌کار، جمعه و تعطیل روی همین نرخ اضافه می‌شود و کسر کار هم با همین نرخ کم می‌شود. مثال: حقوق ۱۰۰ میلیون، مبنای ساعتی ۶۰ میلیون، ساعت مبنای ماه ۲۴۰. اگر خالی بگذارید ۶۵٪ حقوق حساب می‌شود.</p>'+
    '<label class="chk"><input type="checkbox" id="pf-flex"'+(p.flexOn?' checked':'')+'>قانون ساعت شناور و اضافه‌کار یک‌ساعته '+ib('flex')+'</label><div class="g2">'+fld('بازه‌ی شناوری ورود (دقیقه)',inp('pf-fm',p.flexMin==null?30:p.flexMin,'inputmode="numeric"'),'pf-fm')+fld('حداقل اضافه‌کار (دقیقه)',inp('pf-om',p.otMin==null?60:p.otMin,'inputmode="numeric"'),'pf-om')+'</div></div>'+
-   '<div data-meth="law"><p class="lbl">حقوق و مزایای ثابت ماهانه '+ib('lawitems')+'</p><div id="li-box">'+liHTML()+'</div><div class="g2">'+fld('افزودن قلم',sel('li-add',Object.keys(LAWK).map(k=>[k,LAWK[k][0]]),'sup'),'li-add')+'<div class="acts" style="align-items:flex-end"><button type="button" class="btn sm" data-liadd="1">+ افزودن</button></div></div><div class="acts"><button type="button" class="btn sm" data-lipre="1">مقادیر پیشنهادی ۱۴۰۵</button></div><p class="mut">مبلغ‌ها را خودتان وارد کنید یا با دکمه‌ی «مقادیر پیشنهادی ۱۴۰۵» پر کنید (همه قابل ویرایش‌اند). نرخ هر ساعت = جمع اقلام تیک‌خورده‌ی «مبنا» ÷ مخرج ساعت. ساعت عادی هر روز را طبق ۴۴ ساعت هفته بنویسید؛ ساعت بیشتر از آن اضافه‌کار (ضریب ۱٫۴) حساب می‌شود و در جمعه و تعطیل رسمی همه‌ی ساعت‌ها اضافه‌کار است.</p>'+
+   '<div data-meth="law">'+(legacyLaw?('<div class="banner info"><span>این فعالیت با قواعد قدیمی ساخته شده و تغییری نکرده است. برای استفاده از قواعد جدید (نرخ ساعت ۲۲۰، حق اولاد درست، سقف بیمه، مالیات و…) دکمه‌ی زیر را بزنید؛ تغییرها را نشان می‌دهد و قبل از اعمال تأیید می‌گیرد.</span></div><div class="acts"><button type="button" class="btn sm pri" data-lw="upg">به‌روزرسانی با قواعد جدید</button></div>'+'<p class="lbl">حقوق و مزایای ثابت ماهانه '+ib('lawitems')+'</p><div id="li-box">'+liHTML()+'</div><div class="g2">'+fld('افزودن قلم',sel('li-add',Object.keys(LAWK).map(k=>[k,LAWK[k][0]]),'sup'),'li-add')+'<div class="acts" style="align-items:flex-end"><button type="button" class="btn sm" data-liadd="1">+ افزودن</button></div></div><div class="acts"><button type="button" class="btn sm" data-lipre="1">مقادیر پیشنهادی ۱۴۰۵</button></div><p class="mut">مبلغ‌ها را خودتان وارد کنید یا با دکمه‌ی «مقادیر پیشنهادی ۱۴۰۵» پر کنید (همه قابل ویرایش‌اند). نرخ هر ساعت = جمع اقلام تیک‌خورده‌ی «مبنا» ÷ مخرج ساعت. ساعت عادی هر روز را طبق ۴۴ ساعت هفته بنویسید؛ ساعت بیشتر از آن اضافه‌کار (ضریب ۱٫۴) حساب می‌شود و در جمعه و تعطیل رسمی همه‌ی ساعت‌ها اضافه‌کار است.</p>'+
    fld('مخرج نرخ ساعتی (ساعت) '+ib('lawdiv'),inp('pf-ldiv',lawDiv(p),'inputmode="decimal"'),'pf-ldiv')+'<p class="mut">پیش‌فرض ۱۸۸٫۵۷ ساعت (۴۴ ÷ ۷ × ۳۰) است و قابل تغییر؛ مثلاً ۲۲۰ برای روش رایج ۳۰ × ۷ ساعت و ۲۰ دقیقه.</p>'+
-   '<p class="lbl">کسورات (اختیاری، پیش‌فرض خاموش) '+ib('lawins')+'</p><label class="chk"><input type="checkbox" id="pf-lins"'+(p.lawIns?' checked':'')+'>بیمه‌ی سهم کارگر از اقلام مشمول</label>'+fld('درصد بیمه',inp('pf-lip',p.insPct>0?p.insPct:7,'inputmode="decimal"'),'pf-lip')+'<label class="chk"><input type="checkbox" id="pf-ltax"'+(p.lawTax?' checked':'')+'>مالیات حقوق (پلکانی، معافیت ماهانه ۴۰ میلیون تومان)</label>'+
+   '<p class="lbl">کسورات (اختیاری، پیش‌فرض خاموش) '+ib('lawins')+'</p><label class="chk"><input type="checkbox" id="pf-lins"'+(p.lawIns?' checked':'')+'>بیمه‌ی سهم کارگر از اقلام مشمول</label>'+fld('درصد بیمه',inp('pf-lip',p.insPct>0?p.insPct:7,'inputmode="decimal"'),'pf-lip')+'<label class="chk"><input type="checkbox" id="pf-ltax"'+(p.lawTax?' checked':'')+'>مالیات حقوق (پلکانی، معافیت ماهانه ۴۰ میلیون تومان)</label>'):'<div id="lw-box">'+lwHTML()+'</div>')+
    '<p class="lbl">ساعت کار عادی هر روز هفته</p><div class="g2">'+WD.map((w,i)=>fld(w,inp('pf-ld'+i,(p.lawDaily||[8,8,8,8,8,4,0])[i],'inputmode="decimal"'),'pf-ld'+i)).join('')+'</div>'+
    fld('نوبت‌کاری (اگر نوبتی هستید)',sel('pf-shift',[['none','غیرنوبتی (شب‌کاری ۳۵٪)'],['ma','صبح و عصر (۱۰٪)'],['mas','صبح، عصر و شب (۱۵٪)'],['ms','صبح و شب (۲۲٫۵٪)'],['as','عصر و شب (۲۲٫۵٪)']],p.shift||'none'),'pf-shift')+
    '<p class="mut">برای نوبت‌کار، فوق‌العاده‌ی نوبت‌کاری جای شب‌کاری ۳۵٪ می‌نشیند. اضافه‌کار بیش از ۴ ساعت در روز هشدار می‌دهد.</p></div>'+
@@ -2174,17 +2341,17 @@ function openProject(id){
   '<div data-for="fixed hourly"><p class="lbl">ثبت ورود/خروج با لوکیشن (اختیاری)</p><div class="g2">'+fld('عرض جغرافیایی',inp('pf-lat',p.geo.lat==null?'':p.geo.lat,'inputmode="decimal" dir="ltr"'),'pf-lat')+fld('طول جغرافیایی',inp('pf-lng',p.geo.lng==null?'':p.geo.lng,'inputmode="decimal" dir="ltr"'),'pf-lng')+'</div><div class="g2">'+fld('شعاع (متر)',inp('pf-rad',p.geo.radius,'inputmode="numeric"'),'pf-rad')+fld('حالت',sel('pf-gm',[['confirm','با تأیید من'],['auto','خودکار'],['off','خاموش']],p.geo.mode),'pf-gm')+'</div><div class="acts"><button class="btn sm" data-qa="here">گرفتن موقعیت فعلی</button></div><div class="hint" id="pf-gh"></div></div>';
   const acts=[{label:'ذخیره',cls:'pri',fn:()=>{
     const name=val('pf-name').trim();if(!name){toast('نام فعالیت را بنویسید');return false}
-    const type=ex?ex.type:val('pf-type');const lawM=type==='hourly'&&val('pf-meth')==='law';const litF=lawM?liCollect():null;const amount=lawM?litF.reduce((a,i)=>a+lawAmt(i),0):Math.round(fromDisp(num(val('pf-amount'))));
-    if(type!=='invoice'&&amount<=0){toast('مبلغ حقوق را وارد کنید');return false}
+    const type=ex?ex.type:val('pf-type');const lawM=type==='hourly'&&val('pf-meth')==='law';const L2=lawM&&!legacyLaw?lwCollect():null;const litF=lawM&&legacyLaw?liCollect():null;const amount=lawM?(L2?lawTotal({law2:L2,startDate:jdateVal('pf-start'),lawIns:L2.insOn,lawTax:L2.taxOn,insPct:L2.insPct,lawDiv:L2.div},todayJ().jy,todayJ().jm):litF.reduce((a,i)=>a+lawAmt(i),0)):Math.round(fromDisp(num(val('pf-amount'))));
+    if(type!=='invoice'&&(amount<=0||(L2&&L2.base<=0))){toast('مبلغ حقوق را وارد کنید');return false}
     let cid=val('pf-client');const nc=val('pf-newc').trim();if(nc){cid=uid();S.clients.push({id:cid,name:nc})}
     const q=ex||p;
     Object.assign(q,{name,clientId:cid,type,startDate:jdateVal('pf-start')});
     if(type!=='invoice'){
       Object.assign(q,{amount,dueDay:num(val('pf-due'))||10,stdIn:val('pf-in')||'08:00',stdOut:val('pf-out')||'17:00',lunch:num(val('pf-lunch')),leaveYear:num(val('pf-ly'))||30,
-        weekend:WD.map((w,i)=>i).filter(i=>$('#pf-wd'+i).checked),holidayPaid:$('#pf-hp').checked,earlyMode:val('pf-early')||'always',sanMode:val('pf-san')||'accrue',eidMode:val('pf-eid')||'yearend'});
+        weekend:WD.map((w,i)=>i).filter(i=>$('#pf-wd'+i).checked),holidayPaid:$('#pf-hp').checked,earlyMode:val('pf-early')||'always',sanMode:val('pf-san')||'yearend',eidMode:val('pf-eid')||'yearend'});
       const lat=val('pf-lat').trim(),lng=val('pf-lng').trim();
       q.geo={lat:lat===''?null:num(lat),lng:lng===''?null:num(lng),radius:num(val('pf-rad'))||150,mode:val('pf-gm')};
-      if(type==='hourly'){const law=val('pf-meth')==='law';Object.assign(q,{method:law?'law':'agree',shift:val('pf-shift')||'none',lawDaily:WD.map((w,i)=>num(val('pf-ld'+i)))});if(law){q.lawItems=litF;q.lawDiv=num(val('pf-ldiv'))||188.57;q.lawIns=$('#pf-lins').checked;q.insPct=num(val('pf-lip'))||7;q.lawTax=$('#pf-ltax').checked;q.stdHours=q.lawDiv;q.rateBase=0;q.flexOn=false;if(q.leaveYear===30)q.leaveYear=26}}
+      if(type==='hourly'){const law=val('pf-meth')==='law';Object.assign(q,{method:law?'law':'agree',shift:val('pf-shift')||'none',lawDaily:WD.map((w,i)=>num(val('pf-ld'+i)))});if(law){if(L2){q.law2=L2;delete q.lawItems;q.lawDiv=L2.div;q.lawIns=L2.insOn;q.insPct=L2.insPct;q.lawTax=L2.taxOn}else{q.lawItems=litF;q.lawDiv=num(val('pf-ldiv'))||188.57;q.lawIns=$('#pf-lins').checked;q.insPct=num(val('pf-lip'))||7;q.lawTax=$('#pf-ltax').checked}q.stdHours=q.lawDiv;q.rateBase=0;q.flexOn=false;if(q.leaveYear===30)q.leaveYear=26}}
       if(type==='hourly'&&val('pf-meth')!=='law')Object.assign(q,{flexOn:$('#pf-flex').checked,flexMin:num(val('pf-fm')),otMin:num(val('pf-om')),stdHours:num(val('pf-std'))||220,rateBase:Math.round(fromDisp(num(val('pf-rb')))),nightFrom:val('pf-nf')||'22:00',nightTo:val('pf-nt')||'06:00',offPlus:val('pf-offm')==='plus',offMin:+val('pf-offmin')||0,dinner:num(val('pf-dn')),breakfast:num(val('pf-bf')),
         mult:{ot:num(val('pf-mo'))||1,weekend:num(val('pf-mw'))||1,holiday:num(val('pf-mh'))||1,night:num(val('pf-mn'))||1}});
     }
@@ -2198,7 +2365,14 @@ function openProject(id){
     const mt=t==='hourly'?val('pf-meth'):'';document.querySelectorAll('#sheetBody [data-meth]').forEach(d=>{d.hidden=d.dataset.meth!==mt});
     const l=$('#pf-amt-l');if(l)l.textContent=t==='fixed'?'حقوق ماهانه (÷۳۰ × روز حضور)':'حقوق پایه‌ی ماهانه';const aw=$('#pf-amtw');if(aw)aw.hidden=mt==='law'};
   sync();$('#pf-type').onchange=sync;$('#pf-meth').onchange=()=>{sync();if(val('pf-meth')==='law'&&num(val('pf-ly'))===30)$('#pf-ly').value=26};
+  $('#sheetBody').oninput=e=>{if(/^lw-/.test(e.target.id||'')){lwCollect();const o=$('#lw-sum');if(o)o.outerHTML=lwSumH(LW.L)}};
+  $('#sheetBody').onchange=e=>{const id=e.target.id||'';if(!/^lw-/.test(id))return;if(/^lw-(at|married|kn|720|sen|ins|tax|emp|(food|house|marr|child)-on|k[hs]\d+)$/.test(id))lwRedraw();else{lwCollect();const o=$('#lw-sum');if(o)o.outerHTML=lwSumH(LW.L)}};
   $('#sheetBody').onclick=e=>{
+    const lb=e.target.closest('[data-lw]');if(lb){const a=lb.dataset.lw,L=LW.L;lwCollect();
+      if(a==='mode'){L.mode=lb.dataset.v}else if(a==='tog'){LW.open=LW.open===lb.dataset.k?'':lb.dataset.k}else if(a==='xadd')L.extras.push({name:'',amount:0,inFixed:true});else if(a==='xdel')L.extras.splice(+lb.dataset.i,1);
+      else if(a==='kadd')L.kids.push({bd:null,student:false,end:null});else if(a==='kdel')L.kids.splice(+lb.dataset.i,1);else if(a==='dadd')L.ded.push({name:'',amount:0});else if(a==='ddel')L.ded.splice(+lb.dataset.i,1);
+      else if(a==='upg'){lwUpgrade();return}
+      $('#lw-box').innerHTML=lwHTML();return}
     const mk=k=>({id:uid(),k,name:LAWK[k][0],amount:0,n:1,inBase:!!LAWK[k][1],ins:!!LAWK[k][2]}),redr=()=>{$('#li-box').innerHTML=liHTML()};
     const dl=e.target.closest('[data-lidel]'),ad=e.target.closest('[data-liadd]'),pr=e.target.closest('[data-lipre]');
     if(dl){litems=liCollect();litems.splice(+dl.dataset.lidel,1);redr();return}
@@ -2549,6 +2723,10 @@ async function exportPdf(r0){
 const H={
   info:d=>{const h=HELP[d.k];if(!h)return;$('#hTitle').textContent=h.t;$('#hBody').innerHTML=h.x;$('#hsheet').hidden=false},
   hclose:()=>{$('#hsheet').hidden=true},
+  saveLawP:()=>{const y=+val('lp-y'),mny=id=>Math.round(fromDisp(num(val(id))));const t=S.settings.lawP||(S.settings.lawP={}),old=lawParams(y);
+    const tb=old.taxB.map((b,i)=>[b[0]==null?null:mny('lp-t'+i),num(val('lp-r'+i))/100]);
+    t[y]={minDay:mny('lp-min'),senDay:mny('lp-sen'),food:mny('lp-food'),house:mny('lp-house'),marr:mny('lp-marr'),childMult:num(val('lp-cm')),insCap:num(val('lp-ic')),insPct:num(val('lp-ip')),eidCap:num(val('lp-ec')),taxB:tb,src:val('lp-src')};
+    saveS();render();toast('پارامترهای '+fa(y)+' ذخیره شد')},
   sp:d=>{ui.sp=d.v||'';if(d.v)hpush('s-'+d.v);render();window.scrollTo(0,0)},
   back:()=>{if(ui.hd>0)history.back();else{if(ui.sp)ui.sp='';else ui.tab='today';render();window.scrollTo(0,0)}},
   mtab:d=>{ui.mtab=d.v;render()},
@@ -2585,7 +2763,9 @@ const H={
   qissue:d=>{ui.tab='days';ui.pid=d.pid;ui.ssel=unbilled(d.pid).map(x=>x.id);render();window.scrollTo(0,0)},
   newBank:()=>openBank(),editBank:d=>openBank(d.id),
   digits:d=>{S.settings.digits=d.v;saveS();render()},
-  lookTog:d=>{const o=ui.lookOpen||(ui.lookOpen={});o[d.k]=!o[d.k];render()},
+  lookTog:d=>H.accTog({s:'lookOpen',k:d.k}),
+  accTog:d=>{const o=ui[d.s]||(ui[d.s]={}),was=!!o[d.k];Object.keys(o).forEach(x=>delete o[x]);if(!was)o[d.k]=true;render()},
+  calHd:d=>{const k=d.k,st=S.settings;st.cal=st.cal||{};st.cal[k]=Object.assign({},CAL_DEF[k],st.cal[k]||{},{hd:$('[data-act="calHd"][data-k="'+k+'"]').checked?1:0});saveS();render()},
   font:d=>{S.settings.font=d.v;saveS();applyLook();render()},
   rangeRep:d=>{ui.tab='money';ui.mtab='report';ui.rpid=d.pid;ui.rmode='range';render();window.scrollTo(0,0)},
   leave:d=>setLeave(d.pid,d.iso,d.t),
@@ -2663,6 +2843,7 @@ S.settings=Object.assign(defaultSettings(),S.settings||{});['clients','projects'
 {const j=toJ(todayISO());ui.jy=ui.rjy=j.jy;ui.jm=ui.rjm=j.jm}
 {const st=S.settings;
   if((st.holVer||0)<2){st.holidays=st.holidays.filter(h=>!h.approx);LUNAR_1405.forEach(x=>{if(!st.holidays.some(h=>h.date===x[0]))st.holidays.push({id:uid(),date:x[0],title:x[1],kind:'official'})});st.holVer=2;saveS()}}
+{const st=S.settings;if(!st.lawP){st.lawP={'1405':Object.assign({},LAWP_1405)};if(st.minDay&&st.minDay['1405'])st.lawP['1405'].minDay=st.minDay['1405'];if(st.eidCapDays)st.lawP['1405'].eidCap=st.eidCapDays;saveS()}}
 {const st=S.settings;if((st.holVer||0)<3){st.holidays=st.holidays.filter(h=>h.kind!=='official');HOL_F.forEach(x=>st.holidays.push({id:uid(),date:x[0],title:x[1],kind:x[2]}));st.holVer=3;saveS()}}
 {const st=S.settings;if(!st.banks)st.banks=[];if((st.bankVer||0)<1){if(!st.banks.length)st.banks=(st.accounts||[]).map(a=>{const q=a.split(' — شعبه ');return{id:uid(),bank:q[0],branch:q[1]||'',holder:'',acc:'',card:'',sheba:''}});st.bankVer=1;saveS()}}
 {const st=S.settings;if((st.profVer||0)<1){
