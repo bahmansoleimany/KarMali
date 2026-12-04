@@ -120,6 +120,7 @@ b,strong{font-weight:700}
 .st-orange{--st:var(--org);--stbg:var(--org-bg);--stink:var(--org)}
 .st-red{--st:var(--red);--stbg:var(--red-bg);--stink:var(--red)}
 .st-dark{--st:var(--dark-bg);--stbg:var(--dark-bg);--stink:var(--dark)}
+.st-pink{--st:#d9788f;--stbg:rgba(236,130,160,.16);--stink:#b0405f}
 .st-blue{--st:var(--credit);--stbg:var(--credit-bg);--stink:var(--credit)}
 .item{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:12px 14px;border:1.5px solid var(--st);background:var(--stbg);color:var(--stink);border-radius:18px;cursor:pointer;text-align:right;width:100%;font:inherit;transition:transform .22s var(--spring)}
 .item:active{transform:scale(.97)}
@@ -590,7 +591,7 @@ const C=id=>S.clients.find(c=>c.id===id);
 const uid=()=>Math.random().toString(36).slice(2,9);
 const SOLAR=[[1,1,'نوروز'],[1,2,'نوروز'],[1,3,'نوروز'],[1,4,'نوروز'],[1,12,'روز جمهوری اسلامی'],[1,13,'سیزده‌بدر'],[3,14,'رحلت امام خمینی'],[3,15,'قیام ۱۵ خرداد'],[11,22,'پیروزی انقلاب اسلامی'],[12,29,'ملی شدن صنعت نفت']];
 const LUNAR_1405=[['2026-04-14','شهادت امام جعفر صادق'],['2026-05-27','عید قربان'],['2026-06-24','تاسوعا'],['2026-06-25','عاشورا'],['2026-08-04','اربعین'],['2026-08-12','رحلت پیامبر'],['2026-08-14','شهادت امام رضا'],['2026-08-21','شهادت امام حسن عسکری'],['2026-08-30','میلاد پیامبر و امام صادق'],['2026-12-23','ولادت امام علی'],['2027-01-06','مبعث پیامبر'],['2027-01-24','نیمه‌ی شعبان (ولادت امام زمان)'],['2027-02-28','شهادت امام علی'],['2027-03-10','عید فطر'],['2027-03-11','تعطیل عید فطر']];
-function defaultSettings(){return{currency:'toman',titles:['حقوق','سنوات','عیدی','پاداش','فوق‌العاده','مساعده','بابت فاکتور'],accounts:['حساب اصلی'],banks:[],digits:'fa',font:'thameen',seller:{name:'',phone:'',addr:''},profiles:[],signs:[],stamps:[],sign:null,stamp:{tpl:1,l1:'',l2:'',l3:'',img:null},idcard:null,units:['عدد','متر','متر مربع','متر مکعب','نفر','روز','ساعت','کیلوگرم','دستگاه','فروند','سری','بسته'],
+function defaultSettings(){return{currency:'toman',titles:['حقوق','سنوات','عیدی','پاداش','فوق‌العاده','مساعده','بابت فاکتور'],accounts:['حساب اصلی'],banks:[],digits:'en',font:'yekan',seller:{name:'',phone:'',addr:''},profiles:[],signs:[],stamps:[],sign:null,stamp:{tpl:1,l1:'',l2:'',l3:'',img:null},idcard:null,units:['عدد','متر','متر مربع','متر مکعب','نفر','روز','ساعت','کیلوگرم','دستگاه','فروند','سری','بسته'],
   holidays:LUNAR_1405.map(x=>({id:uid(),date:x[0],title:x[1],kind:'official'})),geoMode:'confirm',dismissYE:{},theme:'system',accent:'karmali'}}
 
 /* ---- 1.8: مناسبت‌ها (شمسی، میلادی، قمری) ---- */
@@ -952,7 +953,7 @@ const HELP={
   early:{t:'زودتر آمدن',x:'<p>بعضی وقت‌ها به درخواست کارفرما زودتر از ساعت شروع رسمی می‌رسید و بعضی وقت‌ها بدون اعلام و بی‌کار. این گزینه تعیین می‌کند ساعت‌های قبل از شروع رسمی چه شوند.</p><p><b>همیشه بپرس:</b> اگر ورود دست‌کم ۱۵ دقیقه زودتر باشد، در برگه‌ی آن روز می‌پرسد. تا جواب ندهید از ساعت رسمی حساب می‌شود و روی تقویم نشانه‌ی ساعت می‌ماند.</p><p><b>هرگز حساب نکن:</b> همیشه از ساعت رسمی حساب می‌شود.</p><p><b>همیشه حساب کن:</b> از ساعت ورود واقعی (رفتار قدیمی).</p><p class="mut">اگر بله بزنید، بقیه‌ی قاعده‌ی روش (اضافه‌کار با ضریب، حد یک‌ساعته‌ی ساعت شناور) اجرا می‌شود. در حقوق ثابت فقط آمار را عوض می‌کند. ورود زودتر از سه ساعت قبل از شروع رسمی، شیفت جدا حساب می‌شود.</p>'},
   san:{t:'سنوات و عیدی',x:'<p>برای فعالیت‌های غیر فاکتوری، بعد از ۹۰ روز کار، سنوات و عیدی به‌صورت بازه (کمترین تا بیشترین) نشان داده می‌شود. کمترین: بر پایه‌ی حقوق پایه و نه کمتر از حداقل قانونی. بیشترین: بر پایه‌ی میانگین حقوق دریافتی. عیدی هرگز از سقف اداره‌ی کار بیشتر نمی‌شود. اگر کمتر از یک سال کار شده، به نسبت محاسبه می‌شود.</p><p>در مطالبات، عدد «کمترین» ثبت می‌شود تا از حق خود بیشتر نخواهید. «فقط موقع تسویه» یعنی تا زمانی که فعالیت را نبسته‌اید جزو مطالبات جاری نمی‌آید و در پایان گزارش فقط تخمین آن دیده می‌شود. دقیق‌ترین عدد را همیشه مطابق قرارداد و اداره‌ی کار تنظیم کنید.</p>'},
   legday:{t:'رنگ روزها',x:'سبزآبی یعنی حاضر. کرمی: اضافه‌کار تا ۲ ساعت. قهوه‌ای روشن: ۲ تا ۵ ساعت. قهوه‌ای تیره: بیش از ۵ ساعت. «شبانه»: شیفت شبانه که تا روز بعد ادامه دارد. بنفش: مرخصی («ت» یعنی تشویقی). قرمز پررنگ: غیبت (غ). خط‌چین نارنجی: روز بدون ثبت (؟). قرمز: تعطیل رسمی.'},
-  abbr:{t:'حروف اختصاری کارفرما',x:'<p>چند حرف انگلیسی کوتاه که کارفرما را نشان می‌دهد، مثلاً ARM. شماره‌ی فاکتورهای او به شکل ARM-001، ARM-002 و… خودکار ساخته می‌شود.</p>'},
+  abbr:{t:'حروف اختصاری کارفرما',x:'<p>چند حرف انگلیسی کوتاه که کارفرما را نشان می‌دهد، مثلاً ARM. اگر خالی بگذارید برنامه خودش از روی نام کارفرما می‌سازد و جلوی تکراری شدنش را می‌گیرد. شماره‌ی فاکتورهای او به شکل ARM-001، ARM-002 و… و پیش‌فاکتورها به شکل ARM-P-001 ساخته می‌شود.</p>'},
   next:{t:'خروج در روز بعد',x:'<p>برای شیفتی که از نیمه‌شب می‌گذرد یا ۲۴ ساعته است (مثلاً ۰۸:۰۰ تا ۰۸:۰۰ فردا) این گزینه را بزنید. اگر ساعت خروج از ورود کمتر یا برابر باشد خودکار زده می‌شود.</p><p><b>وعده‌ها:</b> نهار و شام هر روزی که کاملاً در شیفت باشد کم می‌شود؛ اگر شیفت تا ظهر روز بعد برسد صبحانه، و اگر تا بعد از ظهر برسد یک نهار دیگر هم کم می‌شود. دقیقه‌ی هر وعده را در ویرایش فعالیت می‌نویسید.</p>'},
   offm:{t:'کار در جمعه و تعطیل',x:'<p>بعضی شرکت‌ها کل ساعت جمعه را «اضافه‌کار» حساب می‌کنند (فقط ضریب، مثلاً ۱٫۴)، بعضی هم حضور عادی را به‌علاوه‌ی ضریب (۱ + ۱٫۴ = ۲٫۴). هر کدام را انتخاب کنید همان اعمال می‌شود. «حداقل» یعنی حتی اگر کمتر ماندید، دست‌کم نیم‌روز یا یک روز کامل حساب شود.</p><p>تعطیلی رسمی حقوق‌دار از قبل یک روز عادی در حقوق دارد؛ پس برای آن فقط ضریب می‌آید.</p>'},
   flex:{t:'ساعت شناور و اضافه‌کار',x:'<p><b>ساعت شناور:</b> اگر دیرتر از ساعت شروع، اما داخل بازه‌ی شناوری برسید و همان مقدار بعد از ساعت پایان بمانید، روز کامل حساب می‌شود و کسری ندارد. مثال: شروع ۸، شناوری ۳۰ دقیقه؛ ساعت ۸:۳۰ برسید و تا ۱۷:۳۰ بمانید.</p><p>اگر از بازه‌ی شناوری دیرتر برسید، کل دیرکرد کسر می‌شود حتی اگر بعدش بیشتر بمانید.</p><p><b>اضافه‌کار:</b> ماندن بیشتر از ساعت پایان، فقط وقتی اضافه‌کار حساب می‌شود که حداقل به مقدار «حداقل اضافه‌کار» (پیش‌فرض ۶۰ دقیقه) باشد؛ کمتر از آن حساب نمی‌شود.</p><p>این قانون فقط برای فعالیت‌های ساعتی است و روی فیکسه اثری ندارد.</p>'},
@@ -980,7 +981,7 @@ const ib=k=>'<button type="button" class="ib" data-act="info" data-k="'+k+'" ari
 let memOnly=false;
 function loadS(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.projects)return o}}catch(e){memOnly=true}return null}
 function saveS(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){memOnly=true}}
-const emptyState=()=>({v:1,settings:defaultSettings(),clients:[],projects:[],days:[],jobs:[],pays:[],claims:[],offsets:[],demo:false,demoPids:[]});
+const emptyState=()=>({v:1,settings:defaultSettings(),clients:[],projects:[],days:[],jobs:[],pays:[],claims:[],offsets:[],proformas:[],demo:false,demoPids:[]});
 const ACC=[['karmali','کارمالی',214,'84%','27%',207,'88%'],['survey','تراز',205,'16%','21%',215,'30%'],['caspian','دریای خزر',214,'74%','44%',192,'80%'],['firuze','فیروزه‌ی نیشابور',172,'76%','29%',195,'75%'],['shafagh','شفق',265,'55%','47%',320,'65%'],['khalij','غروب خلیج',8,'72%','46%',36,'85%'],['kavir','کویر',30,'80%','36%',48,'80%'],['yaghut','یاقوت',348,'70%','42%',330,'65%'],['hirkani','جنگل هیرکانی',140,'52%','29%',95,'55%']];
 const FONT_LIST=[['thameen','ثمین','Karmali'],['yekan','یکان','KY'],['karim','کریم','KK'],['lotus','لوتوس','KL'],['badr','بدر','F_badr'],['compset','کامپست','F_compset'],['esfahan','اصفهان','F_esfahan'],['hamid','حمید','F_hamid'],['koodak','کودک','F_koodak'],['roya','رویا','F_roya'],['homa','هما','F_homa'],['mitra','میترا','F_mitra'],['zar','زر','F_zar'],['yagut','یاقوت','F_yagut'],['nazanin','نازنین','F_nazanin'],['traffic','ترافیک','F_traffic'],['titr','تیتر','F_titr'],['mehr','مهر','F_mehr'],['lotusb','لوتوس پررنگ','F_lotusb'],['tehran','تهران','F_tehran'],['shiraz','شیراز','F_shiraz'],['sara','سارا','F_sara'],['jalal','جلال','F_jalal'],['kourosh','کوروش','F_kourosh'],['morvard','مروارید','F_morvard'],['mahsa','مهسا','F_mahsa'],['helal','هلال','F_helal'],['bardiya','بردیا','F_bardiya'],['narm','نرم','F_narm'],['system','پیش‌فرض دستگاه','Tahoma']];
 function applyLook(){const r=document.documentElement,s=S.settings;const MK={ocean:'caspian',emerald:'firuze',violet:'shafagh',coral:'khalij',amber:'kavir'};if(MK[s.accent])s.accent=MK[s.accent];
@@ -1289,7 +1290,7 @@ function sessionsView(p){
   const open=all.filter(s=>!invOf(s)),done=all.filter(s=>invOf(s));
   ui.ssel=(ui.ssel||[]).filter(id=>open.some(s=>s.id===id));
   const sum=open.reduce((a,s)=>a+s.amount,0),chosen=open.filter(s=>ui.ssel.includes(s.id)),cs=chosen.reduce((a,s)=>a+s.amount,0);
-  let h='<div class="card">'+projSelHTML(p)+(p.closed?'<div class="banner"><b>فعالیت بسته است؛ فقط‌خواندنی.</b></div>':'<div class="acts"><button class="btn pri" data-act="newSess" data-pid="'+p.id+'">ثبت جلسه</button></div>')+'</div>';
+  let h='<div class="card">'+projSelHTML(p)+(p.closed?'<div class="banner"><b>فعالیت بسته است؛ فقط‌خواندنی.</b></div>':'<div class="acts"><button class="btn pri" data-act="newSess" data-pid="'+p.id+'">ثبت جلسه</button><button class="btn" data-act="newPro" data-pid="'+p.id+'">پیش‌فاکتور جدید</button></div>')+'</div>';
   h+='<div class="sec-title"><span>جلسه‌های فاکتورنشده</span><span class="mut num">'+fa(open.length)+' جلسه · '+money(sum)+'</span></div>';
   if(open.length){
     h+='<div class="list">'+open.map(s=>{const on=ui.ssel.includes(s.id);
@@ -1297,12 +1298,12 @@ function sessionsView(p){
     if(!p.closed)h+='<div class="acts"><button class="btn" data-act="sall" data-pid="'+p.id+'">'+(chosen.length===open.length?'برداشتن انتخاب':'انتخاب همه')+'</button><button class="btn pri" data-act="issue" data-pid="'+p.id+'"'+(chosen.length?'':' disabled')+'>صدور فاکتور'+(chosen.length?' ('+fa(chosen.length)+' جلسه · '+money(cs,false)+')':'')+'</button></div><p class="mut">جلسه‌هایی که می‌خواهید در یک فاکتور بیایند را لمس کنید تا انتخاب شوند. جلسه‌های فاکتورنشده جزو طلب حساب نمی‌شوند.</p>';
   }else h+=empty('جلسه‌ی فاکتورنشده‌ای نیست.');
   h+='<div class="sec-title"><span>فاکتورشده‌ها</span></div>';
-  const jobs=S.jobs.filter(j=>j.pid===p.id&&j.sessIds&&j.sessIds.length).sort((a,b)=>a.invoiceDate<b.invoiceDate?1:-1);
+  const jobs=S.jobs.filter(j=>j.pid===p.id&&((j.sessIds&&j.sessIds.length)||j.fromPro)).sort((a,b)=>a.invoiceDate<b.invoiceDate?1:-1);
   if(jobs.length){
     const its=itemsOf(p);
     h+=jobs.map(j=>{const it=its.find(i=>i.kind==='job'&&i.key===j.id),ss=done.filter(s=>s.invId===j.id);
       return '<section class="card inv"><button class="item st-'+(it?it.st.c:'green')+'" data-act="item" data-k="job" data-pid="'+p.id+'" data-key="'+j.id+'"><span><span class="t">'+(it?esc(it.label):'')+'</span><br><span class="s">'+fmtJ(j.invoiceDate,false)+' · '+esc(it?it.st.text:'')+'</span></span><span class="a num">'+money(j.amount,false)+'<small>'+unit()+'</small></span></button>'+
-        '<ul class="sl">'+ss.map(s=>'<li><span>'+fmtJ(s.date,false)+' — '+esc(s.title)+'</span><b class="num">'+money(s.amount,false)+'</b></li>').join('')+'</ul></section>'}).join('');
+        (ss.length?'<ul class="sl">'+ss.map(s=>'<li><span>'+fmtJ(s.date,false)+' — '+esc(s.title)+'</span><b class="num">'+money(s.amount,false)+'</b></li>').join('')+'</ul>':invLinesHTML(j))+'</section>'}).join('');
   }else h+=empty('هنوز فاکتوری از جلسه‌ها صادر نشده.');
   return h;
 }
@@ -1342,8 +1343,7 @@ function openSession(pid,id){
 }
 function nextNo(p,commit){
   const c=C(p.clientId);let code,seq;
-  if(c&&c.abbr){seq=(c.seq||0)+1;if(commit)c.seq=seq;return{code:c.abbr,seq,no:c.abbr+'-'+String(seq).padStart(3,'0')}}
-  if(c){code=c.code||Math.max(0,...S.clients.map(x=>x.code||0))+1;seq=(c.seq||0)+1;if(commit){c.code=code;c.seq=seq}}
+  if(c){const ab=c.abbr||autoAbbr(c.name,c.id);seq=(c.seq||0)+1;if(commit){c.abbr=ab;c.seq=seq}return{code:ab,seq,no:ab+'-'+String(seq).padStart(3,'0')}}
   else{code=0;seq=(S.settings.seq0||0)+1;if(commit)S.settings.seq0=seq}
   return{code,seq,no:pad(code)+'-'+String(seq).padStart(3,'0')};
 }
@@ -1365,7 +1365,8 @@ const bankWarn=b=>{const m=b?bankMiss(b):[];return m.length?'اطلاعات ای
 function invSync(){const d=ui.invDraft;if(!d||!$('#iv-date'))return;d.date=jdateVal('iv-date');d.note=val('iv-note');const bk=$('#iv-bank');if(bk)d.bank=bk.value;
   d.discType=val('iv-dt')||'pct';const v=num(val('iv-dv'));d.disc=d.discType==='pct'?v:Math.round(fromDisp(v));
   const g=id=>$('#'+id);if(g('iv-st'))d.sub=val('iv-st').trim();if(g('iv-cur'))d.cur=val('iv-cur');if(g('iv-oid'))d.oId=g('iv-oid').checked;if(g('iv-abbr'))d.abbr=val('iv-abbr');
-  if(g('iv-paper'))d.paper=val('iv-paper');if(g('iv-dig'))d.digits=val('iv-dig');if(g('iv-prof'))d.profId=val('iv-prof');if(g('iv-sign'))d.signId=val('iv-sign');if(g('iv-stamp'))d.stampId=val('iv-stamp');if(g('iv-spos'))d.stampPos=val('iv-spos');
+  if(g('iv-paper'))d.paper=val('iv-paper');if(g('iv-dig'))d.digits=val('iv-dig');if(g('iv-prof'))d.profId=val('iv-prof');if(g('iv-sign'))d.signId=val('iv-sign');if(g('iv-stamp'))d.stampId=val('iv-stamp');if(g('iv-spos'))d.stampPos=val('iv-spos');if(g('iv-sname'))d.sname=g('iv-sname').checked;
+  if(g('pq-valid'))d.valid=Math.max(1,Math.round(num(val('pq-valid')))||15);if(g('pq-pre-t')){d.preT=val('pq-pre-t');const pv=num(val('pq-pre-v'));d.preV=d.preT==='pct'?pv:Math.round(fromDisp(pv))}if(g('pq-act'))d.pid=val('pq-act');
   if(g('iv-tsvc')&&d.tTouched){d.tSvc=g('iv-tsvc').checked;d.tGoods=g('iv-tgoods').checked}}
 function invSess(d){return unbilled(d.pid).filter(x=>d.ids.includes(x.id)).sort((x,y)=>x.date<y.date?-1:1)}
 function updInv(){const d=ui.invDraft;if(!d||!$('#iv-pay'))return;invSync();const c=invCalc(d,invSess(d));$('#iv-sub').textContent=money(c.sub);$('#iv-da').textContent=c.da?money(-c.da):'—';$('#iv-pay').textContent=money(c.pay)}
@@ -1380,7 +1381,7 @@ function optsHTML(o,rows){const s=S.settings,bks=s.banks||[],f=titleFlags(rows||
    fld('زیرعنوان فاکتور (اختیاری)',inp('iv-st',o.sub||'','placeholder="مثلاً کارکرد نیمه دوم شهریور"'),'iv-st')+
    (bks.length?fld('حساب بانکی چاپ‌شده',sel('iv-bank',[['','— بدون اطلاعات بانکی —']].concat(bks.map(b=>[b.id,bankLabel(b)+(bankMiss(b).length?' (ناقص)':'')])),o.bank),'iv-bank')+'<div class="hint warn" id="iv-bw">'+esc(bankWarn(bsel))+'</div>':'')+
    (pf.length?fld('مشخصات فروشنده',sel('iv-prof',none.concat(pf.map(x=>[x.id,x.label||x.name])),o.profId||''),'iv-prof'):'<p class="mut">مشخصات خودتان را در «تنظیمات ← مشخصات من» بنویسید تا در کادر فروشنده بیاید.</p>')+
-   (sg.length?fld('امضا',sel('iv-sign',none.concat(sg.map(x=>[x.id,x.label])),o.signId||''),'iv-sign'):'')+
+   (sg.length?fld('امضا',sel('iv-sign',none.concat(sg.map(x=>[x.id,x.label])),o.signId||''),'iv-sign')+'<div class="chks">'+chk('iv-sname','نوشتن نام زیر امضا (اگر امضا انتخاب شده و در مشخصات نام نوشته‌اید)',o.sname!==false)+'</div>':'')+
    (sm.length?fld('مهر',sel('iv-stamp',none.concat(sm.map(x=>[x.id,x.label])),o.stampId||''),'iv-stamp')+fld('جای مهر نسبت به امضا',sel('iv-spos',[['','طبق تنظیم همان مهر'],['r','مهر سمت راست'],['l','مهر سمت چپ'],['over','روی امضا']],o.stampPos||''),'iv-spos'):'')+
    (s.idcard?'<div class="chks">'+chk('iv-oid','کارت ملی',o.oId)+'</div>':'')+
    ((!sg.length&&!sm.length&&!s.idcard)?'<p class="mut">امضا، مهر و کارت ملی را از «تنظیمات ← امضا، مهر و کارت ملی» اضافه کنید.</p>':'');
@@ -1398,7 +1399,6 @@ function openInvoice(pid,keep){
   const rowH=c.rows.map((r,i)=>'<div class="ph ivr"><span class="ivn num">'+fa(i+1)+'</span><span class="ivd">'+esc(r.desc)+(lineSub(r)?'<br><small class="mut num">'+lineSub(r)+'</small>':'')+'</span><b class="num">'+money(r.total,false)+'</b>'+(r.sess?'':'<button class="btn sm" data-act="ivEdit" data-i="'+r.idx+'">ویرایش</button>')+'</div>').join('');
   const dv=d.discType==='pct'?d.disc:toDisp(d.disc);
   const body='<dl class="kv num"><dt>شماره‌ی فاکتور</dt><dd>'+fa(nn.no)+'</dd><dt>کارفرما</dt><dd>'+esc(clientName(p.clientId))+'</dd></dl>'+
-    (cl&&!cl.abbr?fld('حروف اختصاری انگلیسی کارفرما برای شماره‌ی فاکتور (مثلاً ARM) '+ib('abbr'),inp('iv-abbr',d.abbr||'','dir="ltr" maxlength="6" autocapitalize="characters" placeholder="ARM"'),'iv-abbr'):'')+
     '<p class="lbl">ردیف‌های فاکتور</p><div class="list">'+rowH+'</div>'+
     '<div class="acts"><button class="btn sm" data-act="ivAdd" data-k="item">+ افزودن ردیف</button></div><p class="mut">هر ردیف شرح و قیمت دارد؛ تعداد و واحد اختیاری است. اگر در هیچ ردیفی تعداد ننویسید، ستون‌های تعداد و واحد چاپ نمی‌شود. جمع همه‌ی ردیف‌ها پایین فاکتور می‌آید.</p>'+
     '<div class="g2">'+fld('نوع تخفیف',sel('iv-dt',[['pct','درصد'],['amt','مبلغ ثابت ('+unit()+')']],d.discType),'iv-dt')+fld('مقدار تخفیف','<input type="text" inputmode="decimal" id="iv-dv" data-money value="'+(dv?fmtNum(dv):'')+'" autocomplete="off">','iv-dv')+'</div>'+
@@ -1407,8 +1407,6 @@ function openInvoice(pid,keep){
     '<p class="mut">بعد از صدور، جلسه‌ها از حالت فاکتورنشده بیرون می‌آیند و «مبلغ قابل پرداخت» به مطالبات اضافه می‌شود. رنگ معوق از تاریخ صدور حساب می‌شود.</p>';
   openSheet('صدور فاکتور — '+p.name,body,[{label:'صدور فاکتور',cls:'pri',fn:()=>{
     invSync();const c2=invCalc(d,invSess(d));if(c2.pay<=0){toast('مبلغ قابل پرداخت صفر است');return false}
-    if(cl&&!cl.abbr){const ab=(d.abbr||'').toUpperCase().replace(/[^A-Z]/g,'');if(!ab){toast('حروف اختصاری انگلیسی کارفرما را بنویسید');return false}
-      if(S.clients.some(x=>x.abbr===ab)){toast('این حروف برای کارفرمای دیگری است');return false}cl.abbr=ab}
     const n2=nextNo(p,true),sess=invSess(d),tf=titleFlags(c2.rows,d.tSvc,d.tGoods);
     const lines=c2.rows.map(r=>({k:r.sess?(r.k||'svc'):(r.qty>0?'item':'svc'),desc:r.desc,unit:r.unit||'',qty:r.qty||0,price:r.price||0,total:r.total,sess:!!r.sess}));
     const j={id:uid(),pid,title:'فاکتور '+n2.no,no:n2.no,date:d.date,invoiceDate:d.date,amount:c2.pay,subtotal:c2.sub,discType:d.discType,disc:d.disc,discAmt:c2.da,lines,when:'',note:d.note.trim(),sessIds:sess.map(x=>x.id),bankId:d.bank||'',cur:d.cur,sub:d.sub||'',oId:!!d.oId,
@@ -1423,7 +1421,7 @@ function openLine(kind,idx){
     fld('قیمت ('+unit()+') — اگر تعداد نوشتید، قیمت هر واحد',moneyIn('ln-price',l.qty>0?l.price:l.total),'ln-price')+
     '<dl class="kv num"><dt>جمع این ردیف</dt><dd id="ln-tot">'+money(l.total)+'</dd></dl>';
   const calc=()=>{const q=num(val('ln-qty')),pr=Math.round(fromDisp(num(val('ln-price'))));return{q,pr,total:q>0?Math.round(q*pr):pr}};
-  const back=()=>{setTimeout(()=>openInvoice(d.pid,true),0);return false};
+  const back=()=>{setTimeout(()=>d.pro?openProforma(d.pid,true):openInvoice(d.pid,true),0);return false};
   const acts=[{label:'ذخیره',cls:'pri',fn:()=>{const desc=val('ln-desc').trim();if(!desc){toast('شرح را بنویسید');return false}
     const c=calc();if(c.total<=0){toast('قیمت را وارد کنید');return false}
     const o=c.q>0?{k:'item',desc,unit:val('ln-unit'),qty:c.q,price:c.pr,total:c.total}:{k:'svc',desc,unit:'',qty:0,price:0,total:c.total};
@@ -1465,11 +1463,12 @@ async function drawInvoice(j){
   const wrap=(s,m,sz,wt,max)=>{const ws=String(s).split(' '),out=[];let cur='';ws.forEach(w=>{const t=cur?cur+' '+w:w;if(mw(t,sz,wt)<=m||!cur)cur=t;else{out.push(cur);cur=w}});if(cur)out.push(cur);return out.slice(0,max||3)};
   const rpath=(x,yy,w,h,r)=>{cx.beginPath();cx.moveTo(x+r,yy);cx.arcTo(x+w,yy,x+w,yy+h,r);cx.arcTo(x+w,yy+h,x,yy+h,r);cx.arcTo(x,yy+h,x,yy,r);cx.arcTo(x,yy,x+w,yy,r);cx.closePath()};
   const box=(x,yy,w,h,lw)=>{cx.strokeStyle='#222';cx.lineWidth=lw||2;rpath(x,yy,w,h,14);cx.stroke()};
-  const newPage=()=>{cv=document.createElement('canvas');cv.width=Wp;cv.height=Hp;cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,Wp,Hp);cx.setTransform(k,0,0,k,0,0);cx.textBaseline='middle';pages.push(cv);y=M};
-  const head=first=>{T(titleOf(tf),DW/2,y+28,{align:'center',wt:800,sz:first?46:36});
+  const newPage=()=>{cv=document.createElement('canvas');cv.width=Wp;cv.height=Hp;cx=cv.getContext('2d');cx.fillStyle=(j.pro&&j.status!=='accepted'&&j.status!=='converted')?'#fdeff2':'#fff';cx.fillRect(0,0,Wp,Hp);cx.setTransform(k,0,0,k,0,0);cx.textBaseline='middle';pages.push(cv);y=M};
+  const head=first=>{T(j.pro?titleOf(tf).replace('فاکتور','پیش‌فاکتور'):titleOf(tf),DW/2,y+28,{align:'center',wt:800,sz:first?46:36});
     if(j.sub)T(j.sub,DW/2,y+82,{align:'center',sz:30,wt:600});
     T('تاریخ:  '+fmtJs(j.invoiceDate),M,y+28,{align:'left',sz:28});T('شماره:  '+(j.no||''),M,y+72,{align:'left',sz:28});
-    y+=first?(j.sub?122:100):112};
+    if(j.pro&&j.until)T('اعتبار تا:  '+fmtJs(j.until),M,y+116,{align:'left',sz:28});
+    y+=first?(j.pro?(j.sub?150:132):(j.sub?122:100)):(j.pro?136:112)};
   const bw=(DW-2*M-30)/2;
   const party=(x,title,name,phone,addr)=>{box(x,y,bw,150);const sx=x+bw-46;cx.strokeStyle='#222';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(sx,y);cx.lineTo(sx,y+150);cx.moveTo(x,y+50);cx.lineTo(sx,y+50);cx.moveTo(x,y+100);cx.lineTo(sx,y+100);cx.stroke();
     cx.save();cx.translate(sx+23,y+75);cx.rotate(-Math.PI/2);T(title,0,0,{align:'center',wt:800,sz:26});cx.restore();
@@ -1482,7 +1481,7 @@ async function drawInvoice(j){
       if(i===1&&!hd&&lines){lines.forEach((t,kk)=>T(t,xr-14,y+h/2+(kk-(lines.length-1)/2)*36,{sz:26}))}
       else if(cells[i]!=null&&cells[i]!==''){T(cells[i],x0+w/2,y+h/2,{align:'center',sz:hd?25:26,wt:hd?800:400})}
       xr=x0}y+=h};
-  const F=440;
+  const F=440+(j.pro&&j.preAmt>0?48:0);
   newPage();head(true);
   party(DW-M-bw,'فروشنده',sl.name,sl.phone,sl.addr);party(M,'خریدار',cl.name,cl.phone,cl.addr);y+=176;
   rowDraw(heads,56,true);
@@ -1491,7 +1490,7 @@ async function drawInvoice(j){
   rows.forEach((r,i)=>{const need=(i===rows.length-1)?F:60;if(y+r.h+need>DH-M){newPage();head(false);rowDraw(heads,56,true)}rowDraw(r.cells,r.h,false,r.lines)});
   if(y+F>DH-M){newPage();head(false)}
   y+=22;
-  const tw=560,rh=48,tr=[['جمع کل:',mv(sub)+' '+U,'#111',400]];if(da>0)tr.push(['تخفیف:',mv(da)+' '+U,'#c00000',700]);tr.push(['قابل پرداخت:',mv(j.amount)+' '+U,'#111',800]);
+  const tw=560,rh=48,tr=[['جمع کل:',mv(sub)+' '+U,'#111',400]];if(da>0)tr.push(['تخفیف:',mv(da)+' '+U,'#c00000',700]);tr.push(['قابل پرداخت:',mv(j.amount)+' '+U,'#111',800]);if(j.pro&&j.preAmt>0)tr.push(['پیش‌پرداخت:',mv(j.preAmt)+' '+U,'#1a56a0',800]);
   box(M,y,tw,tr.length*rh,1.5);cx.strokeStyle='#222';cx.lineWidth=1.5;for(let i=1;i<tr.length;i++){cx.beginPath();cx.moveTo(M,y+i*rh);cx.lineTo(M+tw,y+i*rh);cx.stroke()}
   tr.forEach((r,i)=>{const yy=y+i*rh;T(r[0],M+tw-14,yy+rh/2,{wt:800,sz:26,color:r[2]});T(r[1],M+14,yy+rh/2,{align:'left',wt:r[3],sz:i===tr.length-1?30:26,color:r[2]})});
   const words=numWords(rial?j.amount:j.amount/10)+' '+U;
@@ -1500,19 +1499,18 @@ async function drawInvoice(j){
   const by=y+tr.length*rh+30;
   if(bk){const bx=M,bwid=560,bh=200;box(bx,by,bwid,bh,2);T('اطلاعات بانکی:',bx+bwid-16,by+28,{wt:800,sz:26});
     [['بانک '+bk.bank+(bk.branch?' — شعبه '+bk.branch:'')],bk.holder?['به نام '+bk.holder]:null,bk.card?['شماره کارت:',fa(grp4(bk.card))]:null,bk.sheba?['شماره شبا:','IR'+fa(bk.sheba)]:null].filter(Boolean).forEach((r,kk)=>{const yy=by+66+kk*36,xr=bx+bwid-16;T(r[0],xr,yy,{sz:25});if(r[1]){const lw=mw(r[0],25,400);T(r[1],xr-lw-12,yy,{sz:25,dir:'ltr'})}})}
-  /* marked place for stamp and signature, full name under it */
+  /* stamp and signature (no frame); the name only under a signature */
   const sw=440,sh=190,sx=DW-M-sw;
-  cx.save();cx.setLineDash([10,8]);cx.strokeStyle='#8a8a8a';cx.lineWidth=2;rpath(sx,by,sw,sh,14);cx.stroke();cx.restore();
-  T('محل مهر و امضا',sx+sw-14,by+20,{sz:20,color:'#8a8a8a'});
   const fitImg=(im,bx2,by2,mwid,mh,al)=>{const kk=Math.min(mwid/im.width,mh/im.height),w2=im.width*kk,h2=im.height*kk;cx.save();if(al!=null)cx.globalAlpha=al;cx.drawImage(im,bx2+(mwid-w2)/2,by2+(mh-h2)/2,w2,h2);cx.restore()};
-  const pos=j.stampPos||(stO&&stO.pos)||'r',iy=by+34,ih=sh-42;
+  const pos=j.stampPos||(stO&&stO.pos)||'r',iy=by+6,ih=sh-26;
   if(imSign&&imStamp){
     if(pos==='over'){fitImg(imSign,sx+sw*0.08,iy,sw*0.7,ih);fitImg(imStamp,sx+sw*0.42,iy-4,sw*0.5,ih+4,0.92)}
     else{const rx=sx+sw*0.5,lx=sx+8,hw=sw*0.46;fitImg(imStamp,pos==='l'?lx:rx,iy,hw,ih);fitImg(imSign,pos==='l'?rx:lx,iy,hw,ih)}}
   else if(imSign)fitImg(imSign,sx+sw*0.1,iy,sw*0.8,ih);
   else if(imStamp)fitImg(imStamp,sx+sw*0.2,iy,sw*0.6,ih);
-  if(sl.signName||sl.name)T(sl.signName||sl.name,sx+sw/2,by+sh+30,{align:'center',wt:700,sz:26});
+  if(imSign&&j.sname!==false&&(sl.signName||sl.name))T(sl.signName||sl.name,sx+sw/2,by+sh+6,{align:'center',wt:700,sz:26});
   if(imId){const x1=M+590,x2=sx-24;fitImg(imId,x1,by,x2-x1,sh+50)}
+  if(j.pro)pages.forEach(pg=>{const c2=pg.getContext('2d');c2.direction='rtl';c2.textBaseline='middle';c2.font='400 19px '+FN;c2.fillStyle='#a23a52';c2.textAlign='left';c2.fillText('این برگه فاکتور نیست و مطالبه‌ای ایجاد نمی‌کند.',M,DH-26)});
   if(pages.length>1)pages.forEach((pg,i)=>{const c2=pg.getContext('2d');c2.direction='rtl';c2.textBaseline='middle';c2.font='400 20px '+FN;c2.fillStyle='#888';c2.textAlign='center';c2.fillText('صفحه '+fa(i+1)+' از '+fa(pages.length),DW/2,DH-24)});
   {const c3=pages[pages.length-1].getContext('2d');c3.save();c3.direction='rtl';c3.textBaseline='middle';c3.globalAlpha=0.5;const tx='ساخته‌شده با کارمالی';c3.font='400 19px '+FN;const tw3=c3.measureText(tx).width,lh=30,lw3=imLogo?lh*430/275:0,tot=tw3+(imLogo?lw3+10:0),x0=DW-M-tot;
     c3.fillStyle='#6b7480';c3.textAlign='right';c3.fillText(tx,x0+tot,DH-26);if(imLogo)c3.drawImage(imLogo,x0,DH-26-lh/2,lw3,lh);c3.restore()}
@@ -1530,16 +1528,16 @@ function openInvOpts(jid){
   const j=S.jobs.find(x=>x.id===jid);if(!j)return;const st=S.settings,L=invLines(j).map(l=>Object.assign({},l));
   const sgO=pickOf(st.signs,j.signId,j.oSign),stO=pickOf(st.stamps,j.stampId,j.oStamp),pf=j.profId===undefined?(st.profiles||[])[0]:(st.profiles||[]).find(x=>x.id===j.profId);
   const tf=titleFlags(L,j.tSvc,j.tGoods);
-  const o={cur:j.cur||'rial',digits:j.digits||'',paper:j.paper||'auto',sub:j.sub||'',bank:j.bankId||'',profId:pf?pf.id:'',signId:sgO?sgO.id:'',stampId:stO?stO.id:'',stampPos:j.stampPos||'',tSvc:tf.tS,tGoods:tf.tG,oId:!!j.oId};
+  const o={cur:j.cur||'rial',digits:j.digits||'',paper:j.paper||'auto',sub:j.sub||'',bank:j.bankId||'',profId:pf?pf.id:'',signId:sgO?sgO.id:'',stampId:stO?stO.id:'',stampPos:j.stampPos||'',tSvc:tf.tS,tGoods:tf.tG,oId:!!j.oId,sname:j.sname!==false};
   openSheet('گزینه‌های چاپ فاکتور',optsHTML(o,L),[{label:'ذخیره و نمایش',cls:'pri',fn:()=>{const g=id=>$('#'+id);
     j.cur=val('iv-cur')||'rial';j.digits=val('iv-dig');j.paper=val('iv-paper')||'auto';j.sub=val('iv-st').trim();j.bankId=g('iv-bank')?val('iv-bank'):j.bankId;
-    j.tSvc=g('iv-tsvc').checked;j.tGoods=g('iv-tgoods').checked;j.profId=g('iv-prof')?val('iv-prof'):'';j.signId=g('iv-sign')?val('iv-sign'):'';j.stampId=g('iv-stamp')?val('iv-stamp'):'';j.stampPos=g('iv-spos')?val('iv-spos'):'';j.oId=g('iv-oid')?g('iv-oid').checked:false;
+    j.tSvc=g('iv-tsvc').checked;j.tGoods=g('iv-tgoods').checked;j.profId=g('iv-prof')?val('iv-prof'):'';j.signId=g('iv-sign')?val('iv-sign'):'';j.stampId=g('iv-stamp')?val('iv-stamp'):'';j.stampPos=g('iv-spos')?val('iv-spos'):'';j.oId=g('iv-oid')?g('iv-oid').checked:false;j.sname=g('iv-sname')?g('iv-sname').checked:true;
     saveS();setTimeout(()=>openInvoiceView(jid),0);return false}},{label:'بازگشت',fn:()=>{setTimeout(()=>openInvoiceView(jid),0);return false}}]);
 }
 async function exportInvPdf(jid){
-  const j=S.jobs.find(x=>x.id===jid);if(!j)return;toast('در حال ساخت PDF…');
+  const j=S.jobs.find(x=>x.id===jid)||PQ().find(x=>x.id===jid);if(!j)return;toast('در حال ساخت PDF…');
   try{const d=await drawInvoice(j);const jp=d.pages.map(cv=>{const b=atob(cv.toDataURL('image/jpeg',0.92).split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u});
-    await saveFile('فاکتور-'+(j.no||j.id)+'.pdf',buildPdf(jp,d.W,d.HT,d.paper==='A5'?595:842,d.paper==='A5'?420:595))}catch(e){console.error(e);toast('ساخت PDF انجام نشد')}
+    await saveFile((j.pro?'پیش‌فاکتور-':'فاکتور-')+(j.no||j.id)+'.pdf',buildPdf(jp,d.W,d.HT,d.paper==='A5'?595:842,d.paper==='A5'?420:595))}catch(e){console.error(e);toast('ساخت PDF انجام نشد')}
 }
 function invReport(j){
   const p=P(j.pid)||{name:'',clientId:''},bk=(S.settings.banks||[]).find(x=>x.id===j.bankId);
@@ -1560,8 +1558,8 @@ function invLinesHTML(j){
 function cancelInvoice(jid){
   const j=S.jobs.find(x=>x.id===jid);if(!j)return;
   {const np=S.pays.filter(x=>x.tt==='job'&&x.tk===jid).length;if(np){openSheet('ابطال فاکتور','<p>برای این فاکتور '+fa(np)+' واریزی ثبت شده است. اول واریزی‌ها را حذف کنید. در صفحه‌ی فاکتور هر واریزی را لمس کنید تا ویرایش و حذفش باز شود.</p>',[{label:'رفتن به واریزی‌ها',cls:'pri',fn:()=>{setTimeout(()=>openItem('job',j.pid,jid),0);return false}}]);return}}
-  confirmSheet('فاکتور «'+esc(j.title)+'» باطل شود؟ جلسه‌هایش به حالت فاکتورنشده برمی‌گردند.','باطل شود',()=>{
-    SS().forEach(s=>{if(s.invId===jid)s.invId=null});S.jobs=S.jobs.filter(x=>x!==j);saveS();render();toast('فاکتور '+fa(j.no||'')+' باطل شد');return true});
+  confirmSheet('فاکتور «'+esc(j.title)+'» باطل شود؟ '+(j.fromPro?'پیش‌فاکتور '+esc(j.proNo||'')+' به حالت «پذیرفته‌شده» برمی‌گردد.':'جلسه‌هایش به حالت فاکتورنشده برمی‌گردند.'),'باطل شود',()=>{
+    SS().forEach(s=>{if(s.invId===jid)s.invId=null});PQ().forEach(q=>{if(q.convertedTo===jid){q.status='accepted';q.convertedTo=null}});S.jobs=S.jobs.filter(x=>x!==j);saveS();render();toast('فاکتور '+fa(j.no||'')+' باطل شد');return true});
 }
 
 /* ---- 1.5: banks ---- */
@@ -1610,14 +1608,15 @@ function clientFull(n,k,tt){const f=n.split(/\s+/)[0];if(k==='company')return f=
 function openClient(id){
   const c=id?C(id):{name:'',phone:'',kind:'company'};
   const acts=[{label:'ذخیره',cls:'pri',fn:()=>{let n=val('cf-name').trim();if(!n){toast('نام را بنویسید');return false}
-    const k=val('cf-kind')||'company',tt=k==='person'?val('cf-title'):'';n=clientFull(n,k,tt);ph=val('cf-phone').trim(),ab=val('cf-abbr').toUpperCase().replace(/[^A-Z]/g,''),ad=val('cf-addr').trim();
+    const k=val('cf-kind')||'company',tt=k==='person'?val('cf-title'):'';n=clientFull(n,k,tt);ph=val('cf-phone').trim(),ab=val('cf-abbr').toUpperCase().replace(/[^A-Z0-9]/g,''),ad=val('cf-addr').trim();
     if(ab&&S.clients.some(x=>x.id!==id&&x.abbr===ab)){toast('این حروف اختصاری برای کارفرمای دیگری است');return false}
+    if(!ab)ab=(id&&c.abbr)||autoAbbr(n,id);
     if(id){Object.assign(c,{name:n,phone:ph,kind:k,abbr:ab,addr:ad,title:tt})}else S.clients.push({id:uid(),name:n,phone:ph,kind:k,abbr:ab,addr:ad,title:tt});
     saveS();render();toast(n+(id?' ویرایش شد':' افزوده شد'))}}];
   if(id)acts.push({label:'حذف',cls:'danger',fn:()=>{
     if(S.projects.some(p=>p.clientId===id)){toast('اول فعالیت‌های '+clientWord(c)+' '+c.name+' را به کارفرمای دیگر منتقل کنید');return false}
     S.clients=S.clients.filter(x=>x.id!==id);saveS();render();toast(clientWord(c)+' '+c.name+' حذف شد')}});
-  openSheet(id?'ویرایش کارفرما':'کارفرمای جدید',fld('نوع',sel('cf-kind',[['company','شرکت'],['person','شخص']],c.kind||'company'),'cf-kind')+'<div id="cf-tw">'+fld('عنوان شخص',sel('cf-title',[['مهندس','مهندس'],['دکتر','دکتر'],['آقای','آقای'],['خانم','خانم'],['','بدون عنوان']],c.title==null?'مهندس':c.title),'cf-title')+'</div>'+fld('نام',inp('cf-name',c.name,'placeholder="سازه بنا داران"'),'cf-name')+fld('تلفن (اختیاری)',inp('cf-phone',c.phone||'','inputmode="tel"'),'cf-phone')+fld('آدرس (اختیاری)',inp('cf-addr',c.addr||''),'cf-addr')+fld('حروف اختصاری انگلیسی برای شماره‌ی فاکتور (مثلاً ARM) '+ib('abbr'),inp('cf-abbr',c.abbr||'','dir="ltr" maxlength="6" autocapitalize="characters" placeholder="ARM"'),'cf-abbr'),acts);
+  openSheet(id?'ویرایش کارفرما':'کارفرمای جدید',fld('نوع',sel('cf-kind',[['company','شرکت'],['person','شخص']],c.kind||'company'),'cf-kind')+'<div id="cf-tw">'+fld('عنوان شخص',sel('cf-title',[['مهندس','مهندس'],['دکتر','دکتر'],['آقای','آقای'],['خانم','خانم'],['','بدون عنوان']],c.title==null?'مهندس':c.title),'cf-title')+'</div>'+fld('نام',inp('cf-name',c.name,'placeholder="سازه بنا داران"'),'cf-name')+fld('تلفن (اختیاری)',inp('cf-phone',c.phone||'','inputmode="tel"'),'cf-phone')+fld('آدرس (اختیاری)',inp('cf-addr',c.addr||''),'cf-addr')+fld('حروف اختصاری شماره‌ی فاکتور (اختیاری) '+ib('abbr'),inp('cf-abbr',c.abbr||'','dir="ltr" maxlength="8" autocapitalize="characters" placeholder="خودکار از روی نام"'),'cf-abbr'),acts);
   {const sy=()=>{const w=$('#cf-tw');if(w)w.hidden=val('cf-kind')!=='person'};sy();$('#cf-kind').onchange=sy}
 }
 
@@ -1656,8 +1655,8 @@ function rangeBar(){
 }
 
 /* ---- 1.4: finance tabs ---- */
-function mtabsHTML(){return '<div class="seg" role="group" aria-label="بخش مالی">'+[['status','وضعیت'],['report','گزارش']].map(x=>'<button data-act="mtab" data-v="'+x[0]+'" aria-pressed="'+((ui.mtab||'status')===x[0])+'">'+x[1]+'</button>').join('')+'</div>'}
-function moneyTab(){return mtabsHTML()+((ui.mtab||'status')==='report'?reportView():moneyView())}
+function mtabsHTML(){return '<div class="seg" role="group" aria-label="بخش مالی">'+[['status','وضعیت'],['docs','فاکتورها'],['report','گزارش']].map(x=>'<button data-act="mtab" data-v="'+x[0]+'" aria-pressed="'+((ui.mtab||'status')===x[0])+'">'+x[1]+'</button>').join('')+'</div>'}
+function moneyTab(){const m=ui.mtab||'status';return mtabsHTML()+(m==='report'?reportView():m==='docs'?docsView():moneyView())}
 
 /* ---- 1.4: compact day sheet ---- */
 const CHIP_IC={
@@ -1859,8 +1858,12 @@ function projectsView(){
   return h;
 }
 /* ---- version + what is new ---- */
-const APP_VER='1.15.0';
+const APP_VER='1.16.0';
 const VERS=[
+ {v:'1.16.0',t:'پیش‌فاکتور، اختصار خودکار و جست‌وجوی فاکتورها',items:[
+  'پیش‌فاکتور تازه: ردیف‌های آزاد مثل فاکتور، تخفیف، پیش‌پرداخت درخواستی (اختیاری)، تاریخ اعتبار، شماره‌ی جدا (مثل ARM-P-001) و PDF. کاغذ آن تا پذیرفته شدن صورتی کمرنگ است و با پذیرفته شدن سفید می‌شود؛ ردشده و منقضی به بایگانی می‌روند و یک‌جا پاک می‌شوند. تا تبدیل به فاکتور جزو مطالبات نیست و با یک دکمه فاکتور می‌شود.',
+  'حروف اختصاری کارفرما خودکار از روی نام ساخته می‌شود و تکراری نمی‌شود (قابل تغییر در ویرایش کارفرما). در بخش «مالی» زبانه‌ی تازه‌ی «فاکتورها» با جست‌وجوی شماره، کارفرما، مبلغ و تاریخ هست.',
+  'فونت پیش‌فرض یکان و رقم پیش‌فرض انگلیسی برای نصب تازه (انتخاب قبلی کاربران نمی‌ماند عوض شود). روی فاکتور و پیش‌فاکتور کادر «محل مهر و امضا» حذف شد؛ نام زیر امضا فقط وقتی می‌آید که امضا انتخاب شده و نامش در مشخصات نوشته شده باشد (با کلید روشن و خاموش).']},
  {v:'1.15.0',t:'راه‌اندازی اولیه با سه مسیر',items:[
   'اولین بار که برنامه باز می‌شود، خوشامد و توانایی‌ها و بعد انتخاب مسیر می‌آید: الف (پروژه‌ای و فاکتوری)، ب (حقوق ماهیانه ثابت یا ساعتی توافقی و قانون کار) و ج (هر دو، پشت سر هم).',
   'بالای هر مرحله شماره‌ی مرحله، زمان تقریبی باقی‌مانده و نوار پیشرفت دیده می‌شود؛ هر مرحله «قبلی»، «رد شدن» و «ادامه بعداً» دارد و هر صفحه نمونه‌ی ساختگی برای فهمیدن پرسش دارد.',
@@ -2402,7 +2405,7 @@ function openProject(id){
     if(!ex){S.projects.push(q);ui.pid=type==='invoice'?ui.pid:q.id}
     saveS();render();toast('فعالیت ذخیره شد');geoSt.on=false;startGeo()}}];
   if(ex)acts.push({label:'حذف فعالیت',cls:'danger',fn:()=>{confirmSheet('فعالیت «'+esc(ex.name)+'» با همه‌ی کارکردها، کارها و واریزی‌هایش برای همیشه پاک شود؟','پاک شود',()=>{
-    S.projects=S.projects.filter(x=>x.id!==ex.id);['days','jobs','pays','claims','sessions'].forEach(k=>{S[k]=(S[k]||[]).filter(x=>x.pid!==ex.id)});saveS();render()});return false}});
+    S.projects=S.projects.filter(x=>x.id!==ex.id);['days','jobs','pays','claims','sessions','proformas'].forEach(k=>{S[k]=(S[k]||[]).filter(x=>x.pid!==ex.id)});saveS();render()});return false}});
   openSheet(ex?'ویرایش فعالیت':'فعالیت جدید',body,acts);
   const sync=()=>{const t=ex?ex.type:val('pf-type');document.querySelectorAll('#sheetBody [data-for]').forEach(d=>{d.hidden=!d.dataset.for.split(' ').includes(t)});
     const mt=t==='hourly'?val('pf-meth'):'';document.querySelectorAll('#sheetBody [data-meth]').forEach(d=>{d.hidden=d.dataset.meth!==mt});
@@ -2594,7 +2597,7 @@ function seedDemo(){
   S.pays.push({id:uid(),pid:'dp2',date:addDays(t,-40),amount:60000000,title:'بابت فاکتور',acct:'حساب اصلی',tt:'job',tk:'dj3'});
 }
 function clearDemo(){
-  const ids=S.demoPids||[];S.projects=S.projects.filter(p=>!ids.includes(p.id));['days','jobs','pays','claims','sessions'].forEach(k=>{S[k]=(S[k]||[]).filter(x=>!ids.includes(x.pid))});
+  const ids=S.demoPids||[];S.projects=S.projects.filter(p=>!ids.includes(p.id));['days','jobs','pays','claims','sessions','proformas'].forEach(k=>{S[k]=(S[k]||[]).filter(x=>!ids.includes(x.pid))});
   S.clients=S.clients.filter(c=>c.id!=='dc1');S.demo=false;S.demoPids=[];saveS();render();toast('داده‌ی نمونه پاک شد');
 }
 /* export */
@@ -2876,6 +2879,115 @@ document.addEventListener('change',async e=>{if(e.target.id==='iv-dt')updInv();
 setInterval(()=>{if(ui.tab==='today'&&$('#sheet').hidden&&S.days.some(d=>d.in&&!d.out))render()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#sheet').hidden)render()});
 
+/* ---- 1.16: اختصار خودکار، فهرست و جست‌وجوی فاکتورها، پیش‌فاکتور ---- */
+const FA_L={'ا':'A','آ':'A','أ':'A','إ':'A','ء':'A','ع':'A','ب':'B','پ':'P','ت':'T','ط':'T','ث':'S','س':'S','ش':'S','ص':'S','ج':'J','ژ':'J','چ':'C','ح':'H','ه':'H','ة':'H','خ':'K','ک':'K','ك':'K','د':'D','ذ':'Z','ز':'Z','ض':'Z','ظ':'Z','ر':'R','غ':'G','گ':'G','ف':'F','ق':'Q','ل':'L','م':'M','ن':'N','و':'V','ؤ':'V','ی':'Y','ي':'Y','ئ':'Y'};
+const ABBR_SKIP=['شرکت','مهندس','دکتر','آقای','خانم','جناب','سرکار','استاد','موسسه','مؤسسه','سازمان','گروه','فروشگاه','و','با','به','در','از'];
+const latinOf=w=>[...w].map(c=>FA_L[c]||(/[A-Za-z]/.test(c)?c.toUpperCase():'')).join('');
+function autoAbbr(name,exId){
+  const words=String(name||'').replace(/‌/g,' ').split(/\s+/).filter(Boolean);
+  let ws=words.filter(w=>!ABBR_SKIP.includes(w));if(!ws.length)ws=words;
+  let base;
+  if(ws.length>=3)base=ws.slice(0,3).map(w=>latinOf(w)[0]||'').join('');
+  else if(ws.length===2)base=latinOf(ws[0]).slice(0,2)+(latinOf(ws[1])[0]||'');
+  else base=latinOf(ws[0]||'').slice(0,3);
+  while(base.length<3)base+='X';
+  const taken=new Set(S.clients.filter(c=>c.id!==exId&&c.abbr).map(c=>c.abbr));
+  let cand=base,n=2;while(taken.has(cand)){cand=base+n;n++}
+  return cand;
+}
+const PRO_ST={draft:'پیش‌نویس',sent:'ارسال‌شده',accepted:'پذیرفته‌شده',rejected:'ردشده',expired:'منقضی',converted:'تبدیل‌شده به فاکتور'};
+const PQ=()=>S.proformas||(S.proformas=[]);
+const proStat=q=>(q.status==='draft'||q.status==='sent')&&q.until&&todayISO()>q.until?'expired':q.status;
+const proArch=q=>{const s=proStat(q);return s==='rejected'||s==='expired'};
+const invActs=()=>S.projects.filter(p=>p.type==='invoice'&&!p.closed);
+function proNoNext(p,commit){
+  const c=C(p.clientId);let ab,seq;
+  if(c){ab=c.abbr||autoAbbr(c.name,c.id);seq=(c.pseq||0)+1;if(commit){c.abbr=ab;c.pseq=seq}}
+  else{ab='P';seq=(S.settings.pseq0||0)+1;if(commit)S.settings.pseq0=seq}
+  return ab+'-P-'+String(seq).padStart(3,'0');
+}
+const proPreAmt=(amount,t,v)=>!(v>0)?0:t==='pct'?Math.round(amount*Math.min(100,v)/100):Math.min(amount,Math.round(v));
+function openProforma(pid,keep,editId){
+  const st=S.settings;
+  if(!keep||!ui.invDraft||!ui.invDraft.pro){
+    const ex=editId?PQ().find(x=>x.id===editId):null;
+    const ok=(L,id)=>(L||[]).some(x=>x.id===id)?id:'',first=L=>((L||[])[0]||{}).id||'',p0=P(ex?ex.pid:pid)||{};
+    ui.invDraft=ex?{pro:true,editId:ex.id,pid:ex.pid,ids:[],lines:ex.lines.map(l=>Object.assign({},l)),discType:ex.discType||'pct',disc:ex.disc||0,date:ex.date,bank:ex.bankId||'',note:ex.note||'',cur:ex.cur||'rial',sub:ex.sub||'',oId:!!ex.oId,abbr:'',paper:ex.paper||'auto',digits:ex.digits||'',profId:ex.profId||'',signId:ex.signId||'',stampId:ex.stampId||'',stampPos:ex.stampPos||'',sname:ex.sname!==false,tSvc:ex.tSvc,tGoods:ex.tGoods,tTouched:true,valid:ex.valid||15,preT:ex.preT||'pct',preV:ex.preV||0}
+      :{pro:true,pid,ids:[],lines:[],discType:'pct',disc:0,date:todayISO(),bank:st.lastBank||'',note:'',cur:'rial',sub:'',oId:false,abbr:'',paper:'auto',digits:'',sname:true,
+        profId:p0.profId?ok(st.profiles,p0.profId):first(st.profiles),signId:p0.signId?ok(st.signs,p0.signId):first(st.signs),stampId:p0.stampId?ok((st.stamps||[]).filter(x=>x.img),p0.stampId):first((st.stamps||[]).filter(x=>x.img)),stampPos:'',valid:st.proValid||15,preT:'pct',preV:0};
+  }
+  const d=ui.invDraft,p=P(d.pid);if(!guard(p))return;const c=invCalc(d,[]),acts=invActs();
+  const rowH=c.rows.map((r,i)=>'<div class="ph ivr"><span class="ivn num">'+fa(i+1)+'</span><span class="ivd">'+esc(r.desc)+(lineSub(r)?'<br><small class="mut num">'+lineSub(r)+'</small>':'')+'</span><b class="num">'+money(r.total,false)+'</b><button class="btn sm" data-act="ivEdit" data-i="'+r.idx+'">ویرایش</button></div>').join('');
+  const dv=d.discType==='pct'?d.disc:toDisp(d.disc),pv=d.preT==='pct'?d.preV:toDisp(d.preV);
+  const body=(acts.length>1&&!d.editId?fld('فعالیت (کارفرما)',sel('pq-act',acts.map(x=>[x.id,x.name+' — '+clientName(x.clientId)]),d.pid),'pq-act'):'<dl class="kv num"><dt>فعالیت</dt><dd>'+esc(p.name)+'</dd><dt>کارفرما</dt><dd>'+esc(clientName(p.clientId))+'</dd></dl>')+
+    '<p class="lbl">ردیف‌های پیش‌فاکتور</p><div class="list">'+rowH+'</div>'+
+    '<div class="acts"><button class="btn sm" data-act="ivAdd" data-k="item">+ افزودن ردیف</button></div><p class="mut">مثل فاکتور: هر ردیف شرح و قیمت دارد و تعداد و واحد اختیاری است.</p>'+
+    '<div class="g2">'+fld('نوع تخفیف',sel('iv-dt',[['pct','درصد'],['amt','مبلغ ثابت ('+unit()+')']],d.discType),'iv-dt')+fld('مقدار تخفیف','<input type="text" inputmode="decimal" id="iv-dv" data-money value="'+(dv?fmtNum(dv):'')+'" autocomplete="off">','iv-dv')+'</div>'+
+    '<dl class="kv num"><dt>جمع ردیف‌ها</dt><dd id="iv-sub">'+money(c.sub)+'</dd><dt>تخفیف</dt><dd id="iv-da">'+(c.da?money(-c.da):'—')+'</dd><dt class="tot">مبلغ پیش‌فاکتور</dt><dd class="tot" id="iv-pay">'+money(c.pay)+'</dd></dl>'+
+    '<p class="lbl">پیش‌پرداخت درخواستی (اختیاری)</p><div class="g2">'+fld('نوع',sel('pq-pre-t',[['pct','درصد'],['amt','مبلغ ثابت ('+unit()+')']],d.preT),'pq-pre-t')+fld('مقدار','<input type="text" inputmode="decimal" id="pq-pre-v" data-money value="'+(pv?fmtNum(pv):'')+'" autocomplete="off">','pq-pre-v')+'</div><p class="mut">اگر خالی بماند، در پیش‌فاکتور چاپ نمی‌شود.</p>'+
+    '<div class="g2">'+fld('تاریخ پیش‌فاکتور',jdateField('iv-date',d.date))+fld('اعتبار (روز)',inp('pq-valid',fa(d.valid),'inputmode="numeric"'),'pq-valid')+'</div>'+
+    optsHTML(d,c.rows)+fld('یادداشت داخلی (روی پیش‌فاکتور نمی‌آید)',inp('iv-note',d.note),'iv-note')+
+    '<p class="mut">پیش‌فاکتور جزو مطالبات و گزارش مالی حساب نمی‌شود. بعد از پذیرفته شدن، با یک دکمه به فاکتور تبدیل می‌شود.</p>';
+  openSheet((d.editId?'ویرایش':'ساخت')+' پیش‌فاکتور',body,[{label:'ذخیره',cls:'pri',fn:()=>{
+    invSync();const c2=invCalc(d,[]);if(!c2.rows.length||c2.pay<=0){toast('حداقل یک ردیف با قیمت بنویسید');return false}
+    const pp=P(d.pid),tf=titleFlags(c2.rows,d.tSvc,d.tGoods);
+    const lines=c2.rows.map(r=>({k:r.qty>0?'item':'svc',desc:r.desc,unit:r.unit||'',qty:r.qty||0,price:r.price||0,total:r.total}));
+    const until=addDays(d.date,Math.max(1,d.valid||15)),preAmt=proPreAmt(c2.pay,d.preT,d.preV);
+    const fields={pid:d.pid,date:d.date,invoiceDate:d.date,valid:d.valid,until,lines,subtotal:c2.sub,discType:d.discType,disc:d.disc,discAmt:c2.da,amount:c2.pay,preT:d.preT,preV:d.preV,preAmt,note:d.note.trim(),bankId:d.bank||'',cur:d.cur,sub:d.sub||'',oId:!!d.oId,paper:d.paper||'auto',digits:d.digits||'',profId:d.profId||'',signId:d.signId||'',stampId:d.stampId||'',stampPos:d.stampPos||'',sname:d.sname!==false,tSvc:tf.tS,tGoods:tf.tG};
+    let q;
+    if(d.editId){q=PQ().find(x=>x.id===d.editId);Object.assign(q,fields)}
+    else{q=Object.assign({id:uid(),pro:true,status:'draft',no:proNoNext(pp,true),created:todayISO()},fields);PQ().push(q)}
+    st.proValid=d.valid;if(q.bankId)st.lastBank=q.bankId;ui.invDraft=null;saveS();render();toast('پیش‌فاکتور '+fa(q.no)+' ذخیره شد');setTimeout(()=>openProView(q.id),400)}}]);
+}
+async function openProView(id){
+  const q=PQ().find(x=>x.id===id);if(!q)return;
+  toast('در حال ساخت پیش‌نمایش…');
+  let d;try{d=await drawInvoice(q)}catch(e){console.error(e);toast('ساخت پیش‌فاکتور انجام نشد');return}
+  const s=proStat(q),body=d.pages.map(cv=>'<img class="invimg" alt="پیش‌فاکتور" src="'+cv.toDataURL('image/jpeg',0.9)+'">').join('')+'<p class="mut">وضعیت: <b>'+PRO_ST[s]+'</b> · '+(s==='accepted'||s==='converted'?'کاغذ سفید است چون پذیرفته شده.':'تا پذیرفته نشود کاغذ صورتی کمرنگ است.')+(q.convertedTo?' · فاکتور شماره‌ی '+fa((S.jobs.find(j=>j.id===q.convertedTo)||{}).no||'')+' از آن صادر شده.':'')+'</p>';
+  const acts=[{label:'PDF',cls:'pri',fn:()=>{exportInvPdf(id);return false}}];
+  if(q.status!=='converted'){acts.push({label:'ویرایش',fn:()=>{ui.invDraft=null;setTimeout(()=>openProforma(q.pid,false,id),0);return false}});acts.push({label:'وضعیت',fn:()=>{setTimeout(()=>openProStatus(id),0);return false}});acts.push({label:'تبدیل به فاکتور',fn:()=>{setTimeout(()=>proConvert(id),0);return false}})}
+  else acts.push({label:'دیدن فاکتور',fn:()=>{const j=S.jobs.find(x=>x.id===q.convertedTo);if(j)setTimeout(()=>openInvoiceView(j.id),0);return false}});
+  openSheet('پیش‌فاکتور '+(q.no||''),body,acts);
+}
+function openProStatus(id){
+  const q=PQ().find(x=>x.id===id);if(!q)return;
+  const set=k=>()=>{q.status=k;saveS();render();toast('وضعیت: '+PRO_ST[k]);setTimeout(()=>openProView(id),0);return false};
+  openSheet('وضعیت پیش‌فاکتور '+q.no,'<p>وضعیت فعلی: <b>'+PRO_ST[proStat(q)]+'</b></p><p class="mut">پذیرفته‌شده: کاغذ سفید می‌شود. ردشده و منقضی: به بایگانی می‌روند (در بخش «فاکتورها») و می‌توانید همه را یک‌جا پاک کنید. پیش‌فاکتور تا تبدیل به فاکتور هیچ‌وقت جزو مطالبات نیست.</p>',
+    [{label:'پیش‌نویس',fn:set('draft')},{label:'ارسال‌شده',fn:set('sent')},{label:'پذیرفته‌شده',cls:'pri',fn:set('accepted')},{label:'ردشده',fn:set('rejected')},
+     {label:'حذف',cls:'danger',fn:()=>{confirmSheet('پیش‌فاکتور «'+esc(q.no)+'» برای همیشه پاک شود؟','پاک شود',()=>{S.proformas=PQ().filter(x=>x!==q);saveS();render();toast('پیش‌فاکتور '+fa(q.no)+' حذف شد');return true});return false}}]);
+}
+function proConvert(id){
+  const q=PQ().find(x=>x.id===id);if(!q)return;const p=P(q.pid);if(!guard(p))return;
+  confirmSheet('پیش‌فاکتور «'+esc(q.no)+'» به فاکتور تبدیل شود؟ فاکتور با شماره‌ی بعدی و تاریخ امروز صادر می‌شود و مبلغ آن به مطالبات اضافه می‌شود.','تبدیل شود',()=>{
+    const n2=nextNo(p,true),j={id:uid(),pid:q.pid,title:'فاکتور '+n2.no,no:n2.no,date:todayISO(),invoiceDate:todayISO(),amount:q.amount,subtotal:q.subtotal,discType:q.discType,disc:q.disc,discAmt:q.discAmt,lines:q.lines.map(l=>Object.assign({},l)),when:'',note:q.note||'',sessIds:[],fromPro:q.id,proNo:q.no,
+      bankId:q.bankId||'',cur:q.cur,sub:q.sub||'',oId:!!q.oId,paper:q.paper||'auto',digits:q.digits||'',profId:q.profId||'',signId:q.signId||'',stampId:q.stampId||'',stampPos:q.stampPos||'',sname:q.sname!==false,tSvc:q.tSvc,tGoods:q.tGoods};
+    S.jobs.push(j);q.status='converted';q.convertedTo=j.id;saveS();render();toast('فاکتور '+fa(j.no)+' صادر شد');setTimeout(()=>openInvoiceView(j.id),400);return true});
+}
+const normD=s=>String(s==null?'':s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).toLowerCase();
+function docsList(){
+  const nq=normD(ui.dq||'').trim(),q2=nq.replace(/[٬,]/g,''),CAP=60;
+  const hit=(o,extra)=>{if(!nq)return true;const p=P(o.pid)||{},h=normD([o.no,clientName(p.clientId),p.name,o.sub,fmtJs(o.invoiceDate||o.date),String(Math.round(toDisp(o.amount||0))),extra].join(' | '));return h.includes(nq)||h.includes(q2)};
+  const itc={};S.projects.forEach(p=>{if(p.type==='invoice')itemsOf(p).forEach(i=>{if(i.kind==='job')itc[i.key]=i})});
+  const inv=S.jobs.filter(j=>j.no).filter(j=>hit(j)).sort((a,b)=>(b.invoiceDate||'')<(a.invoiceDate||'')?-1:1);
+  const pq=PQ().filter(q=>hit(q,PRO_ST[proStat(q)])),act=pq.filter(q=>!proArch(q)).sort((a,b)=>(b.date||'')<(a.date||'')?-1:1),arch=pq.filter(proArch).sort((a,b)=>(b.date||'')<(a.date||'')?-1:1);
+  const cap=(L,fn)=>L.slice(0,CAP).map(fn).join('')+(L.length>CAP?'<p class="mut">'+fa(L.length-CAP)+' مورد دیگر هم هست؛ برای پیدا کردن، جست‌وجو را دقیق‌تر کنید.</p>':'');
+  const invRow=j=>{const it=itc[j.id],p=P(j.pid)||{};return '<button class="item st-'+(it?it.st.c:'green')+'" data-act="openInvDoc" data-id="'+j.id+'"><span><span class="t num">'+esc(j.no)+' · '+esc(clientName(p.clientId))+'</span><br><span class="s">'+fmtJ(j.invoiceDate,false)+(it?' · '+esc(it.st.text):'')+'</span></span><span class="a num">'+money(j.amount,false)+'<small>'+unit()+'</small></span></button>'};
+  const proRow=q=>{const p=P(q.pid)||{},s=proStat(q);return '<button class="item st-pink" data-act="openProDoc" data-id="'+q.id+'"><span><span class="t num">'+esc(q.no)+' · '+esc(clientName(p.clientId))+'</span><br><span class="s">'+fmtJ(q.date,false)+' · '+PRO_ST[s]+(s==='draft'||s==='sent'?' · اعتبار تا '+fmtJ(q.until,false):'')+'</span></span><span class="a num">'+money(q.amount,false)+'<small>'+unit()+'</small></span></button>'};
+  let h='<div class="sec-title"><span>فاکتورها</span><span class="mut num">'+fa(inv.length)+' مورد</span></div>'+(inv.length?'<div class="list">'+cap(inv,invRow)+'</div>':empty(nq?'فاکتوری با این جست‌وجو پیدا نشد.':'هنوز فاکتوری صادر نشده.'));
+  h+='<div class="sec-title"><span>پیش‌فاکتورها</span><span class="mut num">'+fa(act.length)+' مورد</span></div>'+(act.length?'<div class="list">'+cap(act,proRow)+'</div>':empty(nq?'پیش‌فاکتور فعالی نیست.':'پیش‌فاکتوری با این جست‌وجو پیدا نشد.'));
+  if(arch.length)h+='<details class="faq"><summary>بایگانی پیش‌فاکتورها (ردشده و منقضی) — '+fa(arch.length)+' مورد</summary><div class="list">'+cap(arch,proRow)+'</div><div class="acts"><button class="btn danger sm" data-act="proPurge">پاک‌کردن همه‌ی بایگانی</button></div></details>';
+  return h;
+}
+function docsView(){
+  return '<div class="card"><div class="acts"><button class="btn pri" data-act="newPro">پیش‌فاکتور جدید</button></div>'+fld('جست‌وجو (شماره‌ی فاکتور، کارفرما، مبلغ یا تاریخ)','<input type="text" inputmode="search" id="dq" value="'+esc(ui.dq||'')+'" autocomplete="off" placeholder="مثلاً SBD-017 یا نام کارفرما">','dq')+'</div><div id="dq-list">'+docsList()+'</div>';
+}
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='dq'){ui.dq=e.target.value;const l=$('#dq-list');if(l)l.innerHTML=docsList()}});
+Object.assign(H,{
+  newPro:d=>{const a=invActs();if(!a.length){toast('اول یک فعالیت فاکتوری بسازید');return}ui.invDraft=null;openProforma(d&&d.pid&&a.some(x=>x.id===d.pid)?d.pid:(a.find(x=>x.id===ui.pid)||a[0]).id)},
+  openInvDoc:d=>openInvoiceView(d.id),openProDoc:d=>openProView(d.id),
+  proPurge:()=>confirmSheet('همه‌ی پیش‌فاکتورهای ردشده و منقضی برای همیشه پاک شوند؟','پاک شوند',()=>{const n=PQ().filter(proArch).length;S.proformas=PQ().filter(q=>!proArch(q));saveS();render();toast(fa(n)+' پیش‌فاکتور پاک شد');return true})
+});
+
 /* ---- onboarding: راه‌اندازی اولیه (نسخه‌ی ۱٫۱۵٫۰) ---- */
 const OB_SEC={cur:15,prof:45,sign:60,first:45,kind:10,fx1:40,fx2:30,hk:10,ag1:45,ag2:30,ag3:30,lw1:45,lw2:30,lw3:30};
 const OB_NAME={cur:'واحد پول',prof:'مشخصات من',sign:'امضا و مهر',first:'اولین فعالیت',kind:'نوع حقوق',hk:'شیوه‌ی ساعتی',fx1:'حقوق ثابت',fx2:'روز پرداخت و تعطیلی',ag1:'مبلغ ساعتی توافقی',ag2:'ساعت کاری',ag3:'ضرایب',lw1:'مزد قانون کار',lw2:'خانواده',lw3:'بیمه و مالیات'};
@@ -3036,7 +3148,7 @@ document.documentElement.lang='fa';document.documentElement.dir='rtl';
 S=loadS();
 let freshInstall=false;
 if(!S){S=emptyState();saveS();freshInstall=true}
-S.settings=Object.assign(defaultSettings(),S.settings||{});['clients','projects','days','jobs','pays','claims','sessions'].forEach(k=>{if(!S[k])S[k]=[]});
+S.settings=Object.assign(defaultSettings(),S.settings||{});['clients','projects','days','jobs','pays','claims','sessions','proformas'].forEach(k=>{if(!S[k])S[k]=[]});
 {const j=toJ(todayISO());ui.jy=ui.rjy=j.jy;ui.jm=ui.rjm=j.jm}
 {const st=S.settings;
   if((st.holVer||0)<2){st.holidays=st.holidays.filter(h=>!h.approx);LUNAR_1405.forEach(x=>{if(!st.holidays.some(h=>h.date===x[0]))st.holidays.push({id:uid(),date:x[0],title:x[1],kind:'official'})});st.holVer=2;saveS()}}
