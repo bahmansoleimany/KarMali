@@ -215,6 +215,40 @@ textarea{min-height:84px;resize:vertical}
 .ib{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--muted);background:transparent;color:var(--muted);font:italic 700 12px/1 Tahoma,sans-serif;cursor:pointer;padding:0;vertical-align:middle;margin-inline:4px}
 .ib:hover{color:var(--ink);border-color:var(--ink)}
 .hsheet{z-index:65}
+/* onboarding */
+body.ob-on{overflow:hidden}
+#ob[hidden]{display:none}
+#ob{position:fixed;inset:0;z-index:48;background:var(--bg);display:flex;justify-content:center}
+.ob-in{width:100%;max-width:560px;display:flex;flex-direction:column;min-height:0;padding:env(safe-area-inset-top,0px) 16px 0}
+.ob-top{display:flex;justify-content:flex-start;padding:10px 0 4px}
+.ob-later{border:0;background:transparent;color:var(--muted);font:inherit;font-size:calc(14px*var(--fs,1));cursor:pointer;padding:6px 4px;text-decoration:underline}
+.ob-prog{padding:2px 0 10px}
+.ob-pt{display:flex;justify-content:space-between;gap:8px;font-size:calc(13px*var(--fs,1));color:var(--muted);margin-bottom:6px}
+.ob-pt b{color:var(--ink)}
+.ob-bar{height:5px;border-radius:5px;background:var(--soft);overflow:hidden}
+.ob-bar i{display:block;height:100%;border-radius:5px;background:hsl(var(--h),var(--s),var(--bll));transition:width .45s var(--ease,ease)}
+.ob-body{flex:1;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:6px 0 16px;min-height:0}
+.ob-h{font-family:var(--display);font-weight:800;font-size:calc(24px*var(--fs,1));margin:4px 0 0}
+.ob-foot{display:flex;gap:8px;padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.ob-foot .btn{flex:1}
+.ob-cards{display:flex;flex-direction:column;gap:10px}
+.ob-card{display:flex;flex-direction:column;gap:4px;text-align:right;width:100%;padding:14px 16px;border-radius:20px;border:1px solid var(--glass-b);background:var(--glass);box-shadow:var(--shadow);color:var(--ink);font:inherit;cursor:pointer;transition:transform .2s}
+.ob-card:active{transform:scale(.98)}
+.ob-card b{font-size:calc(17px*var(--fs,1))}
+.ob-card span{color:var(--muted);font-size:calc(14px*var(--fs,1));line-height:1.7}
+.ob-card em{font-style:normal;font-size:calc(13px*var(--fs,1));color:hsl(var(--h),var(--s),var(--bll));font-weight:700}
+.ob-ex{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:14px;border:1px dashed var(--line);background:var(--soft);font-size:calc(13px*var(--fs,1));line-height:1.8;color:var(--muted)}
+.ob-ex b{flex:none;padding:1px 8px;border-radius:10px;background:var(--paper);color:var(--ink)}
+.ob-or{text-align:center;color:var(--muted);font-size:13px}
+.ob-ths{display:flex;flex-wrap:wrap;gap:8px}
+.ob-th{display:flex;flex-direction:column;align-items:center;gap:2px;width:88px}
+.ob-th img{width:88px;height:56px;object-fit:contain;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.ob-th small{font-size:11px;color:var(--muted)}
+.ob-sum{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ob-sum li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--soft)}
+.ob-sum li>span{font-weight:800}
+.ob-sum li.no{opacity:.7}
+.ob-sum small{display:block;color:var(--muted)}
 #hBody{overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px 0 12px;min-height:0}
 #hFoot{display:flex;padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 #hFoot .btn{flex:1}
@@ -1033,6 +1067,9 @@ function elapsedH(rec){const t=todayISO();return(diffDays(t,rec.date)*1440+nowMi
 function alertsHTML(){
   let h='';const t=todayISO(),j=toJ(t);
   if(S.demo)h+='<div class="banner info"><b>داده‌ی نمونه</b><span>فعالیت‌ها و واریزی‌های نمونه برای دیدن رنگ‌ها و محاسبه‌ها گذاشته شده. هر وقت خواستید با یک دکمه پاک می‌شوند.</span><div class="acts"><button class="btn sm" data-act="clearDemo">پاک‌کردن نمونه‌ها</button></div></div>';
+  {const ob=S.settings.ob;if(ob&&!obOpen()){
+    if(!ob.done&&ob.paused)h+='<div class="banner info"><b>راه‌اندازی نیمه‌کاره ماند</b><span>از همان‌جا که رسیده بودید ادامه می‌دهیم.</span><div class="acts"><button class="btn pri sm" data-act="obResume">ادامه</button></div></div>';
+    else if(ob.done&&ob.skipped&&ob.skipped.length&&!ob.noBanner)h+='<div class="banner info"><b>تکمیل مشخصات</b><span>'+fa(ob.skipped.length)+' مرحله را رد کرده‌اید: '+esc(ob.skipped.map(k=>OB_NAME[k]||k).join('، '))+'.</span><div class="acts"><button class="btn pri sm" data-act="obResume">تکمیل</button><button class="btn sm" data-act="obHideBanner">نمی‌خواهم</button></div></div>'}}
   if(memOnly)h+='<div class="banner bad"><b>ذخیره روی این دستگاه کار نمی‌کند</b><span>مرورگر اجازه‌ی ذخیره نمی‌دهد. اطلاعات تا بستن صفحه می‌ماند؛ از تنظیمات نسخه‌ی پشتیبان بگیرید.</span></div>';
   ui.prompts.forEach((pr,i)=>{const p=P(pr.pid);if(!p)return;
     h+='<div class="banner info"><b>'+(pr.k==='enter'?'وارد محدوده‌ی «'+esc(p.name)+'» شدید':'از محدوده‌ی «'+esc(p.name)+'» خارج شدید')+'</b><div class="acts"><button class="btn pri sm" data-act="pgo" data-i="'+i+'">'+(pr.k==='enter'?'ثبت ورود':'ثبت خروج')+'</button><button class="btn sm" data-act="pno" data-i="'+i+'">بیخیال</button></div></div>'});
@@ -1807,7 +1844,7 @@ function reportView(){
 }
 
 function projectsView(){
-  let h='<div class="acts"><button class="btn pri" data-act="newProject">فعالیت جدید</button><button class="btn" data-act="newClient">کارفرمای جدید</button></div>';
+  let h='<div class="acts"><button class="btn pri" data-act="newProject">فعالیت جدید</button><button class="btn" data-act="newClient">کارفرمای جدید</button>'+(obAOnly()?'<button class="btn" data-act="obSalaried">افزودن فعالیت حقوق‌بگیری</button>':'')+'</div>';
   const ordered=S.projects.slice().sort((a,b)=>(a.closed?1:0)-(b.closed?1:0));
   if(!ordered.length)h+=empty('هنوز فعالیتی ندارید.');
   ordered.forEach(p=>{
@@ -1822,8 +1859,13 @@ function projectsView(){
   return h;
 }
 /* ---- version + what is new ---- */
-const APP_VER='1.14.0';
+const APP_VER='1.15.0';
 const VERS=[
+ {v:'1.15.0',t:'راه‌اندازی اولیه با سه مسیر',items:[
+  'اولین بار که برنامه باز می‌شود، خوشامد و توانایی‌ها و بعد انتخاب مسیر می‌آید: الف (پروژه‌ای و فاکتوری)، ب (حقوق ماهیانه ثابت یا ساعتی توافقی و قانون کار) و ج (هر دو، پشت سر هم).',
+  'بالای هر مرحله شماره‌ی مرحله، زمان تقریبی باقی‌مانده و نوار پیشرفت دیده می‌شود؛ هر مرحله «قبلی»، «رد شدن» و «ادامه بعداً» دارد و هر صفحه نمونه‌ی ساختگی برای فهمیدن پرسش دارد.',
+  'مسیر الف: واحد پول، مشخصات، امضا و مهر و اولین فعالیت یا «اطلاعات نمونه» (با برچسب نمونه و پاک‌کردن با یک دکمه). این کاربر گزینه‌های حقوق‌بگیری را نمی‌بیند مگر با «افزودن فعالیت حقوق‌بگیری» در صفحه‌ی فعالیت‌ها.',
+  'مرحله‌های ردشده در صفحه‌ی اصلی یادآوری «تکمیل مشخصات» دارند؛ اگر وسط راه بیرون بروید دفعه‌ی بعد از همان‌جا ادامه می‌دهد. کاربران فعلی راه‌اندازی نمی‌بینند و «راهنمای شروع» در تنظیمات، راهنما است.']},
  {v:'1.14.0',t:'ساعتی قانون کار از نو، سنوات و عیدی سه‌حالته، کلیدهای دوتکه',items:[
   'ساعتی قانون کار از نو ساخته شد: حالت «ساده» (مزد پایه و چند پرسش بله و خیر) و «پیشرفته» (همه‌ی آیتم‌ها قابل ویرایش) با نوار خلاصه‌ی ثابت (نرخ ساعت، ناخالص، کسورات، خالص). مخرج پیش‌فرض ۲۲۰ شد.',
   'بن، مسکن، حق تأهل و حق اولاد جزو مبنای اضافه‌کار، عیدی و سنوات نیستند (قابل تغییر). حق اولاد هر فرزند سه برابر حداقل مزد روزانه است (اشتباه قبلی اصلاح شد)؛ لیست فرزندان با تاریخ تولد و محصلی و تیک ۷۲۰ روز بیمه. پایه‌ی سنوات بعد از یک سال خودکار.',
@@ -2071,7 +2113,7 @@ const FAQ=[
  ['رنگ‌ها چه معنی دارند؟','در بخش «مالی» زیر جدول رنگ‌ها، آیکن «i» معنی هر رنگ را می‌گوید.']
 ];
 function spHelp(){
-  return '<section class="card"><h2>راهنما</h2><div class="acts"><button class="btn pri" data-act="tourA">دیدن تور راهنما</button><button class="btn" data-act="welcomeA">نمایش خوش‌آمد</button></div></section>'+
+  return '<section class="card"><h2>راهنما</h2><div class="acts"><button class="btn pri" data-act="tourA">دیدن تور راهنما</button><button class="btn" data-act="welcomeA">راهنمای شروع (راه‌اندازی از اول)</button></div></section>'+
   '<section class="card"><h2>پرسش‌های رایج</h2>'+FAQ.map(q=>'<details class="faq"><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>').join('')+'</section>'+
   '<section class="card"><h2>افزودن به صفحه‌ی اصلی</h2>'+HOME_HELP+'</section>';
 }
@@ -2223,6 +2265,7 @@ function render(){
   const app=$('#app');app.innerHTML=header()+v+nav();
   if(lastTab!==ui.tab){lastTab=ui.tab;app.classList.add('enter');clearTimeout(render.et);render.et=setTimeout(()=>app.classList.remove('enter'),1400)}
   window.scrollTo(0,y);bulkSync();
+  if(typeof obOpen==='function'&&obOpen()){const a=document.activeElement;if(!(a&&a.closest&&a.closest('#ob')&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&a.type!=='file'))obDraw(true)}
 }
 
 /* ---- actions ---- */
@@ -2311,7 +2354,7 @@ function openProject(id){
     confirmSheet('این تغییرها اعمال می‌شود:<ul>'+notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul><p class="mut">اطلاعات ثبت‌شده‌ی کارکرد تغییر نمی‌کند، اما حقوق ماه‌های گذشته با قواعد جدید دوباره محاسبه می‌شود.</p>','به‌روزرسانی شود',()=>{old.law2=L;delete old.lawItems;old.lawDiv=L.div;old.lawIns=L.insOn;old.insPct=L.insPct;old.lawTax=L.taxOn;old.amount=lawTotal(old);saveS();render();toast('فعالیت با قواعد جدید به‌روز شد')})};
   const body=fld('نام فعالیت',inp('pf-name',p.name,'placeholder="مثلاً برج باغ‌ها"'),'pf-name')+
   fld('کارفرما',sel('pf-client',[['','— بدون کارفرما —']].concat(S.clients.map(c=>[c.id,c.name])),p.clientId),'pf-client')+fld('یا کارفرمای جدید',inp('pf-newc','','placeholder="نام کارفرمای جدید"'),'pf-newc')+
-  fld('مدل محاسبه '+ib('model'),sel('pf-type',[['fixed',TYPEL.fixed],['hourly',TYPEL.hourly],['invoice',TYPEL.invoice]],p.type,ex?'disabled':''),'pf-type')+
+  fld('مدل محاسبه '+ib('model'),sel('pf-type',obAOnly()&&!ex?[['invoice',TYPEL.invoice]]:[['fixed',TYPEL.fixed],['hourly',TYPEL.hourly],['invoice',TYPEL.invoice]],p.type,ex?'disabled':''),'pf-type')+
   fld('تاریخ شروع',jdateField('pf-start',p.startDate))+
   '<div data-for="fixed hourly"><div id="pf-amtw">'+fld('<span id="pf-amt-l">مبلغ</span> ('+unit()+')',moneyIn('pf-amount',p.amount),'pf-amount')+'</div>'+fld('روز موعد واریز (روز ماه بعد؛ رنگ نارنجی تا این روز) '+ib('due'),inp('pf-due',p.dueDay,'inputmode="numeric"'),'pf-due')+
    '<div class="g2">'+fld('ساعت شروع کار',  timeField('pf-in',p.stdIn),'pf-in')+fld('ساعت پایان کار',timeField('pf-out',p.stdOut),'pf-out')+'</div>'+
@@ -2733,9 +2776,8 @@ const H={
   gotoMoney:d=>{ui.tab='money';ui.mtab='status';ui.mpid=d.pid;render();window.scrollTo(0,0)},
   qleave:d=>{const p=P(d.pid);if(!guard(p))return;const t=todayISO(),q=stdDaily(p);let r=dayOf(p.id,t);if(!r){r={id:uid(),pid:p.id,date:t};S.days.push(r)}Object.assign(r,{in:null,out:null,leaveH:q,leaveType:'paid',src:'manual'});saveS();render();toast('مرخصی امروز ثبت شد')},
   qreport:d=>{ui.tab='money';ui.mtab='report';ui.rpid=d.pid;ui.rmode='month';render();window.scrollTo(0,0)},
-  wcur:d=>{S.settings.currency=d.v;saveS();render();wizard(1)},
   wdemo:d=>{if(d.v==='0'){if(S.demo)clearDemo()}else if(!S.demo&&!S.clients.some(c=>c.id==='dc1')){seedDemo();saveS();render()}wizard(1)},
-  tourA:()=>startTour(0),welcomeA:()=>wizard(0),
+  tourA:()=>startTour(0),welcomeA:()=>H.obRestart(),
   tourNext:()=>tourGo(tourI+1),tourPrev:()=>tourGo(tourI-1),tourEnd:()=>tourEnd(),
   tab:d=>{ui.sel=null;
     if(d.tab==='prefs'){if(ui.tab!=='prefs'){ui.tab='prefs';ui.sp='';hpush('s-hub')}}
@@ -2834,6 +2876,161 @@ document.addEventListener('change',async e=>{if(e.target.id==='iv-dt')updInv();
 setInterval(()=>{if(ui.tab==='today'&&$('#sheet').hidden&&S.days.some(d=>d.in&&!d.out))render()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#sheet').hidden)render()});
 
+/* ---- onboarding: راه‌اندازی اولیه (نسخه‌ی ۱٫۱۵٫۰) ---- */
+const OB_SEC={cur:15,prof:45,sign:60,first:45,kind:10,fx1:40,fx2:30,hk:10,ag1:45,ag2:30,ag3:30,lw1:45,lw2:30,lw3:30};
+const OB_NAME={cur:'واحد پول',prof:'مشخصات من',sign:'امضا و مهر',first:'اولین فعالیت',kind:'نوع حقوق',hk:'شیوه‌ی ساعتی',fx1:'حقوق ثابت',fx2:'روز پرداخت و تعطیلی',ag1:'مبلغ ساعتی توافقی',ag2:'ساعت کاری',ag3:'ضرایب',lw1:'مزد قانون کار',lw2:'خانواده',lw3:'بیمه و مالیات'};
+function obPlanFor(path,kind,hk,noCur){
+  const A=['cur','prof','sign','first'];let B=['kind'];
+  if(kind==='fixed')B=B.concat(['fx1','fx2']);
+  else{B.push('hk');B=B.concat(hk==='agree'?['ag1','ag2','ag3']:['lw1','lw2','lw3'])}
+  if(path==='A')return A;
+  if(path==='B')return noCur?B:['cur'].concat(B);
+  return A.concat(B);
+}
+const obEst=ids=>ids.reduce((a,k)=>a+(OB_SEC[k]||0),0);
+const obMinTxt=s=>s<60?'کمتر از یک دقیقه':'حدود '+fa(Math.ceil(s/60))+' دقیقه';
+function obRange(path){
+  const v=path==='A'?[obPlanFor('A')]:[obPlanFor(path,'fixed'),obPlanFor(path,'hourly','agree'),obPlanFor(path,'hourly','law')];
+  const n=v.map(x=>x.length),s=v.map(x=>Math.ceil(obEst(x)/60)),mn=Math.min.apply(0,n),mx=Math.max.apply(0,n),a=Math.min.apply(0,s),b=Math.max.apply(0,s);
+  return (mn===mx?fa(mn):fa(mn)+' تا '+fa(mx))+' مرحله · '+(a===b?'حدود '+fa(a):fa(a)+' تا '+fa(b))+' دقیقه';
+}
+const obState=()=>S.settings.ob;
+function obPlan(ob){return ob.only&&ob.only.length?ob.only.slice():obPlanFor(ob.path,ob.data.kind,ob.data.hk,ob.noCur)}
+const obAOnly=()=>{const o=S.settings.ob;return !!(o&&o.path==='A'&&!o.salaried&&!S.projects.some(p=>p.type!=='invoice'))};
+const obSeg=(k,items,cur)=>'<div class="seg" role="group">'+items.map(x=>'<button type="button" data-act="obSet" data-k="'+k+'" data-v="'+x[0]+'" aria-pressed="'+(String(cur)===String(x[0]))+'">'+x[1]+'</button>').join('')+'</div>';
+const obEx=t=>'<div class="ob-ex"><b>نمونه</b><span>'+t+'</span></div>';
+const obG=(d,k,def)=>d[k]!==undefined&&d[k]!==null?d[k]:def;
+function obClient(name){name=(name||'').trim();if(!name)return '';let c=S.clients.find(x=>x.name===name);if(!c){c={id:uid(),name};S.clients.push(c)}return c.id}
+function obUpsert(key,type,fields){
+  const ob=S.settings.ob;let p=ob.ids[key]&&S.projects.find(x=>x.id===ob.ids[key]);
+  if(!p){p=newProject(type);p.geo.mode=S.settings.geoMode||p.geo.mode;S.projects.push(p);ob.ids[key]=p.id;if(type!=='invoice')ui.pid=p.id}
+  Object.assign(p,fields);return p;
+}
+function obCollect(){
+  const ob=S.settings.ob;if(!ob||!$('#ob'))return;const d=ob.data,has=id=>!!$('#'+id),t=id=>val(id).trim(),m=id=>Math.round(fromDisp(num(val(id)))),f=id=>{const v=num(val(id));return v>0?v:0};
+  switch(ob.step){
+    case 'prof':if(has('ob-pn')){d.pn=t('ob-pn');d.pp=t('ob-pp');d.pa=t('ob-pa')}break;
+    case 'first':if(has('ob-fn')){d.fn=t('ob-fn');d.fc=t('ob-fc')}break;
+    case 'fx1':if(has('ob-n')){d.fxName=t('ob-n');d.fxEmp=t('ob-e');d.fxAmt=m('ob-a');d.fxStart=jdateVal('ob-s')}break;
+    case 'fx2':if(has('ob-due')){d.fxDue=Math.min(31,Math.max(1,Math.round(num(val('ob-due')))||10));d.fxWk=val('ob-wk').split(',').map(Number);d.fxHp=$('#ob-hp').checked;d.fxLy=Math.round(f('ob-ly'))||30}break;
+    case 'ag1':if(has('ob-n')){d.agName=t('ob-n');d.agEmp=t('ob-e');d.agAmt=m('ob-a');d.agStd=f('ob-std')||220;d.agStart=jdateVal('ob-s')}break;
+    case 'ag2':if(has('ob-in')){d.agIn=val('ob-in')||'08:00';d.agOut=val('ob-out')||'17:00';d.agLunch=Math.round(num(val('ob-lunch')));d.agDue=Math.min(31,Math.max(1,Math.round(num(val('ob-due')))||10))}break;
+    case 'ag3':if(has('ob-mo')){d.agMo=f('ob-mo')||1;d.agMw=f('ob-mw')||1;d.agMh=f('ob-mh')||1;d.agMn=f('ob-mn')||1;d.agWk=val('ob-wk').split(',').map(Number)}break;
+    case 'lw1':if(has('ob-n')){d.lwName=t('ob-n');d.lwEmp=t('ob-e');d.lwAmt=m('ob-a');d.lwStart=jdateVal('ob-s')}break;
+    case 'lw2':if(has('ob-mar')){d.lwMar=$('#ob-mar').checked;d.lwKids=Math.max(0,Math.min(20,Math.round(num(val('ob-kn')))));d.lw720=has('ob-720')?$('#ob-720').checked:false}break;
+    case 'lw3':if(has('ob-ins')){d.lwIns=$('#ob-ins').checked;d.lwTax=$('#ob-tax').checked}break;
+  }
+}
+function obApply(){
+  const ob=S.settings.ob,d=ob.data;
+  switch(ob.step){
+    case 'prof':{const L=S.settings.profiles||(S.settings.profiles=[]);let x=ob.ids.prof&&L.find(z=>z.id===ob.ids.prof);if(!x){x={id:uid()};L.push(x);ob.ids.prof=x.id}Object.assign(x,{label:d.pn,name:d.pn,signName:'',phone:d.pp||'',addr:d.pa||''});break}
+    case 'first':if(d.fn&&!d.sample)obUpsert('inv','invoice',{name:d.fn,clientId:obClient(d.fc),startDate:todayISO()});break;
+    case 'fx1':case 'fx2':if(d.fxAmt>0)obUpsert('fx','fixed',{name:d.fxName||'حقوق ماهانه',clientId:obClient(d.fxEmp),startDate:d.fxStart||todayISO(),amount:d.fxAmt,dueDay:d.fxDue||10,weekend:d.fxWk||[6],holidayPaid:d.fxHp!==false,leaveYear:d.fxLy||30});break;
+    case 'ag1':case 'ag2':case 'ag3':if(d.agAmt>0)obUpsert('ag','hourly',{name:d.agName||'حقوق ساعتی',clientId:obClient(d.agEmp),startDate:d.agStart||todayISO(),amount:d.agAmt,method:'agree',stdHours:d.agStd||220,stdIn:d.agIn||'08:00',stdOut:d.agOut||'17:00',lunch:obG(d,'agLunch',60),dueDay:d.agDue||10,weekend:d.agWk||[6],rateBase:0,flexOn:true,mult:{ot:d.agMo||1.4,weekend:d.agMw||1.4,holiday:d.agMh||1.4,night:d.agMn||1.35}});break;
+    case 'lw1':case 'lw2':case 'lw3':if(d.lwAmt>0){
+      const L=LAW2_DEF();L.amtType=d.lwAmtType||'base';L.base=d.lwAmt;L.mode='simple';L.married=!!d.lwMar;L.ins720=!!d.lw720;L.kids=[];for(let i=0;i<(d.lwKids||0);i++)L.kids.push({bd:null,student:false,end:null});
+      L.insOn=d.lwIns!==false;L.taxOn=d.lwTax!==false;const sd=d.lwStart||todayISO(),j=todayJ();
+      const amount=lawTotal({law2:L,startDate:sd,lawIns:L.insOn,lawTax:L.taxOn,insPct:L.insPct,lawDiv:L.div},j.jy,j.jm);
+      const p=obUpsert('lw','hourly',{name:d.lwName||'حقوق ساعتی قانون کار',clientId:obClient(d.lwEmp),startDate:sd,amount,method:'law',law2:L,lawDiv:L.div,lawIns:L.insOn,insPct:L.insPct,lawTax:L.taxOn,stdHours:L.div,rateBase:0,flexOn:false,leaveYear:26,weekend:[6]});delete p.lawItems}break;
+  }
+}
+function obSample(){
+  if(!S.demo&&!S.clients.some(c=>c.id==='dc1')){seedDemo();
+    S.projects=S.projects.filter(p=>p.id!=='dp1');['days','pays'].forEach(k=>{S[k]=(S[k]||[]).filter(x=>x.pid!=='dp1')});S.demoPids=['dp2']}
+  S.settings.ob.data.sample=true;saveS();
+}
+const obPick=(title,desc,act,v,extra)=>'<button type="button" class="ob-card" data-act="'+act+'" data-v="'+v+'"><b>'+title+'</b><span>'+desc+'</span>'+(extra?'<em>'+extra+'</em>':'')+'</button>';
+const OBP={
+  welcome:()=>({t:'به کارمالی خوش آمدید',b:'<div class="hero">'+MARK+'</div><p>دفتر ورود و خروج، حقوق و فاکتور شما. همه‌ی اطلاعات فقط روی همین دستگاه می‌ماند.</p><ul class="tick"><li>ثبت ورود و خروج و محاسبه‌ی خودکار حقوق (ثابت، ساعتی توافقی و ساعتی قانون کار)</li><li>فاکتور با مشخصات، امضا و مهر و خروجی PDF</li><li>رنگ هر مطالبه نشان می‌دهد پرداخت شده، جاری یا معوق است</li><li>گزارش ماهانه و کامل با خروجی اکسل و PDF؛ بدون اینترنت هم کار می‌کند</li></ul><p class="mut">با چند پرسش کوتاه برنامه را برای کار شما آماده می‌کنیم. هر مرحله را می‌توانید رد کنید و بعداً انجام دهید.</p>'+TEMP_NOTE}),
+  choose:()=>({t:'کار شما کدام است؟',b:'<p class="mut">یکی را انتخاب کنید؛ زیر هر گزینه تعداد مرحله و زمان لازم نوشته شده. بعداً هم می‌توانید مسیر دیگر را اضافه کنید.</p><div class="ob-cards">'+
+    obPick('الف · پروژه‌ای (فاکتوری)','کار آزاد یا پروژه‌ای می‌کنم و برای کارهایم فاکتور صادر می‌کنم.','obPickPath','A',obRange('A'))+
+    obPick('ب · حقوق ماهیانه','حقوق ثابت یا ساعتی می‌گیرم و می‌خواهم کارکرد و حقوقم حساب شود.','obPickPath','B',obRange('B'))+
+    obPick('ج · هر دو','هم پروژه‌ای کار می‌کنم و هم حقوق ماهیانه می‌گیرم. اول الف و بعد ب پرسیده می‌شود.','obPickPath','C',obRange('C'))+'</div>'}),
+  cur:()=>{const d=obState().data,c=S.settings.currency;return{t:'واحد پول',b:'<p>مبلغ‌ها با کدام واحد نوشته و نمایش داده شوند؟</p>'+obSeg('cur',[['toman','تومان'],['rial','ریال']],c)+obEx('۲۵۰٬۰۰۰ تومان همان ۲٬۵۰۰٬۰۰۰ ریال است. در محاسبه فرقی نمی‌کند، فقط نمایش عوض می‌شود و بعداً هم قابل تغییر است.')}},
+  prof:()=>{const d=obState().data;return{t:'مشخصات من',b:'<p>نام و تماس شما بالای فاکتورها چاپ می‌شود.</p>'+fld('نام یا عنوان کار',inp('ob-pn',d.pn||'','placeholder="مثلاً: علی رضایی"'),'ob-pn')+fld('تلفن و موبایل',inp('ob-pp',d.pp||'','inputmode="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹"'),'ob-pp')+fld('نشانی (اختیاری)',inp('ob-pa',d.pa||'','placeholder="تهران، خیابان نمونه، پلاک ۱۲"'),'ob-pa')+obEx('بالای فاکتور: «علی رضایی · ۰۹۱۲۳۴۵۶۷۸۹ · تهران، خیابان نمونه، پلاک ۱۲»')}},
+  sign:()=>{const s=S.settings,SG=s.signs||[],SM=s.stamps||[],th=(x,l)=>'<div class="ob-th"><img src="'+x.img+'" alt=""><small>'+esc(l)+'</small></div>';
+    return{t:'امضا و مهر',b:'<p>اگر امضا و مهر دارید، روی فاکتورها می‌آید. این مرحله اختیاری است.</p>'+
+    (SG.length||SM.length?'<div class="ob-ths">'+SG.map(x=>th(x,x.label)).join('')+SM.map(x=>th(x,x.label||x.l1)).join('')+'</div>':'')+
+    '<div class="acts"><label class="btn pri filebtn">افزودن امضا از روی عکس<input type="file" id="sg-file" accept="image/*" hidden></label><button type="button" class="btn" data-act="obStamp">ساخت مهر</button><label class="btn filebtn">مهر از روی عکس<input type="file" id="stp-file" accept="image/*" hidden></label></div><div class="hint" id="sg-msg"></div>'+
+    obEx('روی کاغذ سفید با خودکار آبی امضا کنید و در نور خوب عکس بگیرید. برنامه پس‌زمینه‌ی کاغذ را پاک می‌کند و فقط امضا می‌ماند.')}},
+  first:()=>{const d=obState().data;return{t:'اولین فعالیت',b:'<p>هر پروژه یا کارفرما یک «فعالیت» است و کارها و فاکتورهایش زیر همان جمع می‌شود.</p>'+fld('نام فعالیت',inp('ob-fn',d.fn||'','placeholder="مثلاً: نقشه‌برداری پروژه‌ی باغ"'),'ob-fn')+fld('نام کارفرما (اختیاری)',inp('ob-fc',d.fc||'','placeholder="مثلاً: شرکت نمونه"'),'ob-fc')+
+    '<div class="ob-or"><span>یا</span></div><button type="button" class="ob-card" data-act="obSampleGo"><b>با اطلاعات نمونه امتحان کن</b><span>چند کار، فاکتور و واریزی ساختگی گذاشته می‌شود تا برنامه را ببینید. برچسب «نمونه» دارد، در گزارش‌های واقعی نمی‌آید و با یک دکمه پاک می‌شود.</span>'+(d.sample?'<em>نمونه گذاشته شد ✓</em>':'')+'</button>'+
+    obEx('فعالیت: «نقشه‌برداری پروژه‌ی باغ» · کارفرما: «شرکت نمونه». کارهای انجام‌شده را اضافه می‌کنید و از آن‌ها فاکتور می‌گیرید.')}},
+  kind:()=>({t:'حقوق شما چطور محاسبه می‌شود؟',b:'<div class="ob-cards">'+obPick('ثابت','هر ماه یک مبلغ مشخص می‌گیرم.','obKind','fixed')+obPick('ساعتی','حقوقم به ساعت کارکرد و اضافه‌کار بستگی دارد.','obKind','hourly')+'</div>'+obEx('ثابت: «ماهی ۲۰٬۰۰۰٬۰۰۰ تومان». ساعتی: «ساعتی ۹۰٬۰۰۰ تومان، اضافه‌کار ۱٫۴ برابر».')}),
+  hk:()=>({t:'ساعتی چگونه؟',b:'<div class="ob-cards">'+obPick('توافقی','مبلغ و ضریب‌ها را با کارفرما توافق کرده‌ایم.','obHk','agree')+obPick('قانون کار','مزد و مزایا، بیمه و مالیات طبق قانون کار حساب شود.','obHk','law')+'</div>'}),
+  fx1:()=>{const d=obState().data;return{t:'حقوق ثابت',b:fld('نام فعالیت',inp('ob-n',obG(d,'fxName','حقوق ماهانه')),'ob-n')+fld('نام کارفرما (اختیاری)',inp('ob-e',d.fxEmp||'','placeholder="مثلاً: شرکت نمونه"'),'ob-e')+fld('حقوق ماهانه ('+unit()+')',moneyIn('ob-a',d.fxAmt||0),'ob-a')+fld('تاریخ شروع کار',jdateField('ob-s',d.fxStart||todayISO()))+obEx('«حقوق ماهانه» · «شرکت نمونه» · ۲۰٬۰۰۰٬۰۰۰ '+unit()+' · از ابتدای ماه جاری')}},
+  fx2:()=>{const d=obState().data;return{t:'روز پرداخت و تعطیلی',b:fld('حقوق هر ماه چندم پرداخت می‌شود؟',inp('ob-due',fa(obG(d,'fxDue',10)),'inputmode="numeric"'),'ob-due')+fld('تعطیل آخر هفته',sel('ob-wk',[['6','جمعه'],['5,6','پنجشنبه و جمعه'],['0,6','شنبه و جمعه']],(d.fxWk||[6]).join(',')),'ob-wk')+'<div class="chks">'+chk('ob-hp','تعطیلات رسمی با حقوق',d.fxHp!==false)+'</div>'+fld('مرخصی سالانه (روز)',inp('ob-ly',fa(obG(d,'fxLy',30)),'inputmode="numeric"'),'ob-ly')+obEx('پرداخت روز ۱۰ هر ماه · جمعه تعطیل · ۳۰ روز مرخصی در سال')}},
+  ag1:()=>{const d=obState().data;return{t:'ساعتی توافقی',b:fld('نام فعالیت',inp('ob-n',obG(d,'agName','حقوق ساعتی')),'ob-n')+fld('نام کارفرما (اختیاری)',inp('ob-e',d.agEmp||'','placeholder="مثلاً: شرکت نمونه"'),'ob-e')+fld('مبلغ ماهانه‌ی توافقی ('+unit()+')',moneyIn('ob-a',d.agAmt||0),'ob-a')+fld('ساعت قراردادی در ماه',inp('ob-std',fa(obG(d,'agStd',220)),'inputmode="decimal"'),'ob-std')+fld('تاریخ شروع کار',jdateField('ob-s',d.agStart||todayISO()))+obEx('مبلغ ماهانه ۲۰٬۰۰۰٬۰۰۰ '+unit()+' و ۲۲۰ ساعت در ماه، یعنی نرخ هر ساعت حدود ۹۰٬۹۰۹ '+unit()+'. اضافه‌کار با ضریب روی همین نرخ حساب می‌شود.')}},
+  ag2:()=>{const d=obState().data;return{t:'ساعت کاری',b:'<div class="g2">'+fld('ساعت شروع',timeField('ob-in',obG(d,'agIn','08:00')))+fld('ساعت پایان',timeField('ob-out',obG(d,'agOut','17:00')))+'</div>'+fld('نهار و استراحت (دقیقه)',inp('ob-lunch',fa(obG(d,'agLunch',60)),'inputmode="numeric"'),'ob-lunch')+fld('حقوق هر ماه چندم پرداخت می‌شود؟',inp('ob-due',fa(obG(d,'agDue',10)),'inputmode="numeric"'),'ob-due')+obEx('۰۸:۰۰ تا ۱۷:۰۰ با ۶۰ دقیقه نهار، یعنی ۸ ساعت کار مفید در روز. بعد از ساعت پایان اضافه‌کار حساب می‌شود.')}},
+  ag3:()=>{const d=obState().data;return{t:'ضریب‌ها',b:'<p class="mut">مقدارهای پیش‌فرض را می‌توانید همین‌طور بگذارید یا با توافق خودتان عوض کنید.</p><div class="g2">'+fld('اضافه‌کار',inp('ob-mo',fa(obG(d,'agMo',1.4)).replace('.','٫'),'inputmode="decimal"'),'ob-mo')+fld('کار در جمعه',inp('ob-mw',fa(obG(d,'agMw',1.4)).replace('.','٫'),'inputmode="decimal"'),'ob-mw')+fld('کار در تعطیل رسمی',inp('ob-mh',fa(obG(d,'agMh',1.4)).replace('.','٫'),'inputmode="decimal"'),'ob-mh')+fld('شب‌کاری',inp('ob-mn',fa(obG(d,'agMn',1.35)).replace('.','٫'),'inputmode="decimal"'),'ob-mn')+'</div>'+fld('تعطیل آخر هفته',sel('ob-wk',[['6','جمعه'],['5,6','پنجشنبه و جمعه'],['0,6','شنبه و جمعه']],(d.agWk||[6]).join(',')),'ob-wk')+obEx('ضریب ۱٫۴ یعنی هر ساعت اضافه‌کار ۱٫۴ برابر نرخ عادی ساعت. جزئیات بیشتر (مثل وعده‌ی شیفت شبانه) بعداً در ویرایش فعالیت است.')}},
+  lw1:()=>{const d=obState().data;return{t:'مزد قانون کار',b:fld('نام فعالیت',inp('ob-n',obG(d,'lwName','حقوق ساعتی قانون کار')),'ob-n')+fld('نام کارفرما (اختیاری)',inp('ob-e',d.lwEmp||'','placeholder="مثلاً: شرکت نمونه"'),'ob-e')+'<div class="fld"><span class="lbl">مبلغی که می‌نویسید کدام است؟</span>'+obSeg('lwAmtType',[['base','مزد پایه'],['gross','ناخالص'],['net','خالص دریافتی']],obG(d,'lwAmtType','base'))+'</div>'+fld('مبلغ ماهانه ('+unit()+')',moneyIn('ob-a',d.lwAmt||0),'ob-a')+fld('تاریخ شروع کار',jdateField('ob-s',d.lwStart||todayISO()))+obEx('«مزد پایه» همان رقم پایه‌ی فیش است و بن و مسکن جدا اضافه می‌شود. «ناخالص» جمع همه پیش از کسر بیمه و مالیات و «خالص» مبلغی است که به حساب می‌نشیند.')}},
+  lw2:()=>{const d=obState().data,kn=obG(d,'lwKids',0);return{t:'خانواده',b:'<p class="mut">حق تأهل و حق اولاد با همین اطلاعات حساب می‌شود.</p><div class="chks">'+chk('ob-mar','متأهل هستم',!!d.lwMar)+'</div>'+fld('تعداد فرزند',inp('ob-kn',fa(kn),'inputmode="numeric"'),'ob-kn')+'<div class="chks">'+chk('ob-720','بیش از ۷۲۰ روز سابقه‌ی بیمه دارم (شرط حق اولاد)',!!d.lw720)+'</div>'+obEx('متأهل با دو فرزند و بیمه‌ی بیش از ۷۲۰ روز: حق تأهل و حق اولاد هر دو اضافه می‌شود. تاریخ تولد فرزندان را بعداً در ویرایش فعالیت می‌توانید بنویسید.')}},
+  lw3:()=>{const d=obState().data;return{t:'بیمه و مالیات',b:'<div class="chks">'+chk('ob-ins','بیمه‌ی سهم کارگر کسر شود',d.lwIns!==false)+chk('ob-tax','مالیات حقوق کسر شود',d.lwTax!==false)+'</div><p class="mut">حالت «ساده» فعال است و همه‌ی آیتم‌ها طبق جدول قانونی سال جاری پر می‌شود. اگر بخواهید هر آیتم را خودتان ویرایش کنید، بعداً در ویرایش فعالیت «پیشرفته» را باز کنید.</p>'+obEx('بیمه ۷ درصد از مبلغ مشمول و مالیات به‌صورت پله‌ای بعد از معافیت سالانه؛ بن و مسکن از مالیات معاف است.')}},
+  done:()=>{const ob=obState(),d=ob.data,P=id=>ob.ids[id]&&S.projects.find(x=>x.id===ob.ids[id]),li=(ok,t,s)=>'<li class="'+(ok?'ok':'no')+'"><span>'+(ok?'✓':'○')+'</span><div><b>'+t+'</b>'+(s?'<small>'+s+'</small>':'')+'</div></li>',L=[];
+    const path=ob.path,wantA=path==='A'||path==='C',wantB=path==='B'||path==='C'||ob.salaried;
+    if(!ob.only||ob.only.some(k=>['prof','sign','first'].includes(k))||wantA){
+      if(wantA&&!ob.addon){L.push(li(!!ob.ids.prof,'مشخصات من',ob.ids.prof?esc(d.pn):'رد شد'));L.push(li((S.settings.signs||[]).length||(S.settings.stamps||[]).length,'امضا و مهر',(S.settings.signs||[]).length||(S.settings.stamps||[]).length?'ثبت شد':'رد شد'));
+        const iv=P('inv');L.push(li(!!iv||d.sample,'اولین فعالیت',iv?esc(iv.name):d.sample?'اطلاعات نمونه':'رد شد'))}}
+    if(wantB){['fx','ag','lw'].forEach(k=>{const p=P(k);if(p)L.push(li(true,esc(p.name),TYPE[p.type]))});if(!['fx','ag','lw'].some(k=>P(k)))L.push(li(false,'فعالیت حقوق‌بگیری','ساخته نشد'))}
+    return{t:'آماده‌اید',b:'<ul class="ob-sum">'+L.join('')+'</ul>'+(ob.skipped.length?'<p class="mut">مرحله‌های ردشده را از صفحه‌ی اصلی («تکمیل مشخصات») یا از تنظیمات، «راهنما» می‌توانید دوباره انجام دهید.</p>':'<p class="mut">هر چیزی را بعداً از تنظیمات و تب «فعالیت‌ها» می‌توانید عوض کنید.</p>')+'<details class="faq"><summary>افزودن به صفحه‌ی اصلی گوشی</summary>'+HOME_HELP+'</details>'}}
+};
+function obOpen(){const e=document.getElementById('ob');return !!(e&&!e.hidden)}
+function obShow(){let e=document.getElementById('ob');if(!e){e=document.createElement('div');e.id='ob';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');document.body.appendChild(e)}e.hidden=false;document.body.classList.add('ob-on');obDraw()}
+function obHide(){const e=document.getElementById('ob');if(e)e.hidden=true;document.body.classList.remove('ob-on')}
+function obDraw(re){
+  const ob=S.settings.ob,el=document.getElementById('ob');if(!ob||!el)return;if(re)obCollect();
+  const pl=obPlan(ob),i=pl.indexOf(ob.step),n=pl.length,counted=i>=0&&!['welcome','choose','done'].includes(ob.step);
+  const pg=OBP[ob.step]();let head='',foot='';
+  if(counted){head='<div class="ob-prog"><div class="ob-pt"><b>مرحله‌ی '+fa(i+1)+' از '+fa(n)+'</b><span>'+obMinTxt(obEst(pl.slice(i)))+' مانده</span></div><div class="ob-bar"><i style="width:'+Math.round((i+1)/n*100)+'%"></i></div></div>'}
+  const btn=(l,a,c)=>'<button type="button" class="btn'+(c?' '+c:'')+'" data-act="'+a+'">'+l+'</button>';
+  if(ob.step==='welcome')foot=btn('شروع','obStart','pri big');
+  else if(ob.step==='choose')foot='';
+  else if(ob.step==='done')foot=btn('دیدن تور','obTour')+btn('رفتن به برنامه','obFinish','pri');
+  else if(ob.step==='kind'||ob.step==='hk')foot=btn('قبلی','obBack');
+  else foot=btn('قبلی','obBack')+btn('رد شدن','obSkip')+btn(i===n-1?'پایان':'بعدی','obNext','pri');
+  el.innerHTML='<div class="ob-in"><div class="ob-top">'+(ob.step==='done'?'<span></span>':'<button type="button" class="ob-later" data-act="obPause">ادامه بعداً</button>')+'</div>'+head+'<div class="ob-body" id="ob-body"><h2 class="ob-h">'+pg.t+'</h2>'+pg.b+'</div>'+(foot?'<div class="ob-foot">'+foot+'</div>':'')+'</div>';
+  const b=document.getElementById('ob-body');if(b&&!re)b.scrollTop=0;
+}
+function obGo(step){const ob=S.settings.ob;ob.step=step;saveS();obDraw()}
+function obNextOf(ob,cur){const pl=obPlan(ob),i=pl.indexOf(cur);return i>=0&&i<pl.length-1?pl[i+1]:'done'}
+function obStartFresh(keep){
+  const old=S.settings.ob;
+  S.settings.ob={path:'',step:'welcome',data:keep&&old?old.data:{},ids:keep&&old?old.ids:{},skipped:[],done:false,paused:false};
+  saveS();obShow();
+}
+function obMaybeStart(){
+  const ob=S.settings.ob;if(ob&&!ob.done&&!ob.paused){obShow();return true}return false;
+}
+Object.assign(H,{
+  obStart:()=>obGo('choose'),
+  obPickPath:d=>{const ob=S.settings.ob;ob.path=d.v;ob.only=null;ob.addon=false;ob.noCur=false;obGo(obPlan(ob)[0])},
+  obSet:d=>{obCollect();const ob=S.settings.ob;if(d.k==='cur'){S.settings.currency=d.v;ob.data.cur=d.v}else ob.data[d.k]=d.v;saveS();obDraw(false)},
+  obKind:d=>{const ob=S.settings.ob;ob.data.kind=d.v;obGo(obNextOf(ob,'kind'))},
+  obHk:d=>{const ob=S.settings.ob;ob.data.hk=d.v;obGo(obNextOf(ob,'hk'))},
+  obNext:()=>{const ob=S.settings.ob,d=ob.data;obCollect();
+    if(ob.step==='prof'&&!d.pn){toast('نام را بنویسید یا «رد شدن» را بزنید');return}
+    if(ob.step==='first'&&!d.fn&&!d.sample){toast('نام فعالیت را بنویسید، نمونه را انتخاب کنید یا «رد شدن» را بزنید');return}
+    if(ob.step==='fx1'&&!(d.fxAmt>0)){toast('حقوق ماهانه را وارد کنید');return}
+    if(ob.step==='ag1'&&!(d.agAmt>0)){toast('مبلغ ماهانه را وارد کنید');return}
+    if(ob.step==='lw1'&&!(d.lwAmt>0)){toast('مبلغ را وارد کنید');return}
+    obApply();ob.skipped=ob.skipped.filter(k=>k!==ob.step);saveS();obGo(obNextOf(ob,ob.step))},
+  obSkip:()=>{const ob=S.settings.ob;if(!ob.skipped.includes(ob.step))ob.skipped.push(ob.step);saveS();obGo(obNextOf(ob,ob.step))},
+  obBack:()=>{const ob=S.settings.ob,pl=obPlan(ob),i=pl.indexOf(ob.step);obCollect();
+    if(i>0)obGo(pl[i-1]);else if(ob.only||ob.addon)H.obPause();else obGo('choose')},
+  obPause:()=>{const ob=S.settings.ob;obCollect();ob.paused=true;saveS();obHide();render()},
+  obResume:()=>{const ob=S.settings.ob;if(!ob)return;
+    if(!ob.done){ob.paused=false;saveS();obShow();return}
+    const sk=ob.skipped.slice();if(!sk.length)return;ob.only=sk;ob.done=false;ob.paused=false;ob.step=sk[0];saveS();obShow()},
+  obHideBanner:()=>{S.settings.ob.noBanner=true;saveS();render()},
+  obFinish:()=>{const ob=S.settings.ob;ob.done=true;ob.paused=false;ob.only=null;ob.addon=false;saveS();obHide();ui.tab='today';render();toast('راه‌اندازی تمام شد')},
+  obTour:()=>{H.obFinish();setTimeout(()=>startTour(0),300)},
+  obSampleGo:()=>{obCollect();obSample();obDraw(false);toast('اطلاعات نمونه گذاشته شد')},
+  obStamp:()=>{obCollect();openStamp()},
+  obSalaried:()=>{const ob=S.settings.ob||(S.settings.ob={path:'B',data:{},ids:{},skipped:[]});ob.salaried=true;ob.addon=true;ob.noCur=true;ob.only=null;ob.path='B';ob.done=false;ob.paused=false;delete ob.data.kind;delete ob.data.hk;ob.step='kind';saveS();obShow()},
+  obRestart:()=>confirmSheet('پرسش‌های راه‌اندازی از اول پرسیده شود؟ چیزی که تا حالا ساخته‌اید پاک نمی‌شود؛ پاسخ‌های قبلی پر می‌ماند و همان فعالیت‌ها به‌روز می‌شوند.','شروع از اول',()=>{setTimeout(()=>obStartFresh(true),200);return true})
+});
+
 /* ---- boot ---- */
 document.documentElement.lang='fa';document.documentElement.dir='rtl';
 S=loadS();
@@ -2855,7 +3052,10 @@ S.settings=Object.assign(defaultSettings(),S.settings||{});['clients','projects'
 {const st=S.settings;if((st.brandVer||0)<1){if(!st.accent||st.accent==='survey')st.accent='karmali';st.brandVer=1;saveS()}}
 applyLook();render();startGeo();
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.claude)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch(e){}
-setTimeout(()=>{const st=S.settings;if(freshInstall&&!st.onboarded){st.onboarded=true;st.seenVer=APP_VER;saveS();wizard(0)}else if(st.seenVer!==APP_VER)showNew()},400);
+{const st=S.settings;
+  if(freshInstall&&!st.onboarded){st.onboarded=true;st.seenVer=APP_VER;obStartFresh(false)}
+  else{if(!st.ob){st.ob={path:'',step:'welcome',data:{},ids:{},skipped:[],done:true,legacy:true};saveS()}
+    if(!obMaybeStart())setTimeout(()=>{if(st.seenVer!==APP_VER)showNew()},400)}}
 /*UI-END*/
 </script>
 </body></html>
