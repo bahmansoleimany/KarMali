@@ -824,6 +824,7 @@ function monthCalc(p,jy,jm,today){
     pay={frac:fr,std,X,base,extra,deduct,rate,total:Math.max(0,base+extra-deduct),full:p.amount};
   }
   if(T.sickD>0){const dly=p.type==='fixed'?p.amount/30:law?lawTotal(p,jy,jm)/30:q*(rateBase(p)/(p.stdHours||220));pay.sickIns=(T.insAmtSet||0)+(T.insEstDays||0)*dly*2/3;pay.sickD=T.sickD;pay.sickSet=T.insAmtSet>0}
+  if(p.type!=='invoice'){const idd=insDedFor(p,jy,jm);if(idd>0){pay.insp=idd;pay.total=Math.max(0,pay.total-idd)}}
   return{rows,T,done,pay,q,len,effEnd,mEnd};
 }
 function leaveUsed(p,jy){
@@ -1271,7 +1272,7 @@ function openItemMenu(el){
     acts.push({label:'ویرایش واریزی',cls:'pri',fn:()=>{setTimeout(()=>openPay({id:x.id}),0);return false}});
     if(x.tt!=='advance'&&p&&itemsOf(p).some(i=>i.kind===x.tt&&String(i.key)===String(x.tk)))acts.push({label:'دیدن مطالبه‌ی مربوط',fn:()=>{setTimeout(()=>openItem(x.tt,x.pid,x.tk),0);return false}});
     acts.push({label:'کپی مبلغ',fn:()=>{copyText(String(toDisp(x.amount)).replace(/[^0-9.]/g,''))}});
-    if(p&&!p.closed)acts.push({label:'حذف واریزی',cls:'danger',fn:()=>{setTimeout(()=>confirmSheet('واریزی «'+esc(x.title)+'» به مبلغ '+money(x.amount)+' حذف شود؟','حذف شود',()=>{S.pays=S.pays.filter(q=>q!==x);saveS();render();toast('واریزی حذف شد');return true}),0);return false}});
+    if(p&&!p.closed)acts.push({label:'حذف واریزی',cls:'danger',fn:()=>{setTimeout(()=>confirmSheet('واریزی «'+esc(x.title)+'» به مبلغ '+money(x.amount)+' حذف شود؟','حذف شود',()=>{S.pays=S.pays.filter(q=>q!==x);plSkip(x);saveS();render();toast('واریزی حذف شد');return true}),0);return false}});
     openSheet(title,'<p class="mut">یک گزینه را انتخاب کنید.</p>',acts);return}
   if(d.act==='ssel'){const s=SS().find(x=>x.id===d.id);if(!s)return;const p=P(s.pid);title=s.title;
     acts.push({label:'ویرایش جلسه',cls:'pri',fn:()=>{setTimeout(()=>openSession(s.pid,s.id),0);return false}});
@@ -1771,7 +1772,7 @@ function daysView(){
       its.map(i=>'<dt>'+esc(i.name)+(i.k==='child'&&(i.n||1)>1?' ('+fa(i.n)+' فرزند)':'')+'</dt><dd>'+money(lawAmt(i)*fr)+'</dd>').join('')+
       '<dt>اضافه‌کار، شب‌کاری، جمعه و تعطیل ('+fmtD(pay.X)+' ساعت معادل)</dt><dd>'+money(pay.X*pay.rate)+'</dd>'+
       (pay.shiftMoney?'<dt>فوق‌العاده‌ی نوبت‌کاری</dt><dd>'+money(pay.shiftMoney)+'</dd>':'')+(pay.absMoney?'<dt>− غیبت (روزهای کاری)</dt><dd>'+money(pay.absMoney)+'</dd>':'')+
-      (pay.ins||pay.tax||pay.ded?'<dt>جمع ناخالص</dt><dd>'+money(pay.gross)+'</dd>':'')+(pay.ins?'<dt>− بیمه‌ی سهم کارگر ('+fa(p.insPct>0?p.insPct:7)+'٪)</dt><dd>'+money(pay.ins)+'</dd>':'')+(pay.tax?'<dt>− مالیات حقوق</dt><dd>'+money(pay.tax)+'</dd>':'')+(pay.ded?'<dt>− سایر کسورات (قسط، مساعده…)</dt><dd>'+money(pay.ded)+'</dd>':'')+
+      (pay.ins||pay.tax||pay.ded?'<dt>جمع ناخالص</dt><dd>'+money(pay.gross)+'</dd>':'')+(pay.ins?'<dt>− بیمه‌ی سهم کارگر ('+fa(p.insPct>0?p.insPct:7)+'٪)</dt><dd>'+money(pay.ins)+'</dd>':'')+(pay.tax?'<dt>− مالیات حقوق</dt><dd>'+money(pay.tax)+'</dd>':'')+(pay.ded?'<dt>− سایر کسورات (قسط، مساعده…)</dt><dd>'+money(pay.ded)+'</dd>':'')+(pay.insp?'<dt>− بیمه‌ی تکمیلی</dt><dd>'+money(pay.insp)+'</dd>':'')+
       (T.warnOT?'<dt style="color:var(--bad)">روزهای با اضافه‌کار بیش از ۴ ساعت</dt><dd>'+fa(T.warnOT)+'</dd>':'')+(pay.emp?'<dt class="mut">هزینه‌ی بیمه‌ای کارفرما (۲۰٪ + ۳٪ بیکاری؛ فقط اطلاع)</dt><dd class="mut">'+money(pay.emp)+'</dd>':'')+(pay.prov?'<dt style="color:var(--bad)">هشدار: پارامترهای قانونی این سال ثبت نشده؛ برآورد موقت با مقادیر '+fa(pay.prov)+'</dt><dd></dd>':'')+
       '<dt class="tot">'+(mc.done?(pay.ins||pay.tax||pay.ded?'خالص حقوق ماه':'حقوق ماه'):'حقوق تا امروز')+'</dt><dd class="tot">'+money(pay.total)+'</dd>';
   }else{
@@ -1793,7 +1794,7 @@ function moneyView(){
   const pays=S.pays.filter(x=>ui.mpid==='all'||x.pid===ui.mpid).sort((a,b)=>b.date<a.date?-1:1);
   let h='<div class="card"><div class="fld"><label for="selM">فعالیت</label><select id="selM" data-sel="mpid"><option value="all">همه‌ی فعالیت‌ها</option>'+ps.map(x=>'<option value="'+x.id+'"'+(ui.mpid===x.id?' selected':'')+'>'+esc(x.name)+(x.closed?' (بسته)':'')+'</option>').join('')+'</select></div>'+
     '<dl class="kv num"><dt>جمع مطالبات</dt><dd>'+money(E)+'</dd><dt>تخصیص‌یافته به مطالبات (دریافتی)</dt><dd>'+money(Pd)+'</dd><dt class="tot">مانده‌ی طلب '+ib('balance')+'</dt><dd class="tot">'+money(Math.max(0,E-Pd))+'</dd>'+(Cr>1?'<dt style="color:var(--credit)">مساعده‌ی مصرف‌نشده '+ib('adv')+'</dt><dd style="color:var(--credit)">'+money(Cr)+'</dd>':'')+'</dl>'+LEG+
-    '<div class="acts"><button class="btn pri" data-act="newPay" data-pid="'+(ui.mpid==='all'?'':ui.mpid)+'">ثبت واریزی</button><button class="btn" data-act="newClaim" data-pid="'+(ui.mpid==='all'?'':ui.mpid)+'">مطالبه (سنوات، عیدی، پاداش…)</button>'+(sel.some(isLaw)?'<button class="btn" data-act="lawCalc" data-pid="'+(sel.find(isLaw).id)+'">محاسبه‌گر عیدی و سنوات</button>':'')+
+    '<div class="acts"><button class="btn pri" data-act="newPay" data-pid="'+(ui.mpid==='all'?'':ui.mpid)+'">ثبت واریزی</button><button class="btn" data-act="newClaim" data-pid="'+(ui.mpid==='all'?'':ui.mpid)+'">مطالبه (سنوات، عیدی، پاداش…)</button>'+(sel.some(p=>p.type!=='invoice')?'<button class="btn" data-act="plans" data-pid="'+(sel.find(p=>p.type!=='invoice').id)+'">کسورات و بازپرداخت</button>':'')+(sel.some(isLaw)?'<button class="btn" data-act="lawCalc" data-pid="'+(sel.find(isLaw).id)+'">محاسبه‌گر عیدی و سنوات</button>':'')+
     (sel.some(p=>p.type==='invoice')?'<button class="btn" data-act="newJob" data-pid="'+(sel.find(p=>p.type==='invoice')||{}).id+'">فاکتور دستی</button>':'')+'</div></div>';
   const offs=sel.filter(p=>!p.closed).reduce((a,p)=>a.concat(offerList(p,items.filter(i=>i.pid===p.id))),[]);
   if(offs.length)h+=offs.map((o,i)=>'<div class="banner info"><span>مازاد «'+esc(o.fromLabel)+'» هست و «'+esc(o.toLabel)+'» کسری دارد. '+money(o.amount)+' از مازاد برای کسری حساب شود؟</span><button class="btn pri" data-act="offApply" data-i="'+i+'">بله، تهاتر شود</button></div>').join('');
@@ -1881,8 +1882,14 @@ function projectsView(){
   return h;
 }
 /* ---- version + what is new ---- */
-const APP_VER='1.17.0';
+const APP_VER='1.18.0';
 const VERS=[
+ {v:'1.18.0',t:'کسورات و بازپرداخت',items:[
+  'دکمه‌ی تازه‌ی «کسورات و بازپرداخت» در بخش مالی (برای فعالیت‌های ثابت، توافقی و قانون کار).',
+  'مساعده: بعد از ثبت، می‌توانید کسر کامل از اولین حقوق یا تقسیط در چند ماه (حتی از ماه دوم) را انتخاب کنید. قسط هر ماه خودکار ثبت می‌شود و از اعتبار مساعده کم می‌شود.',
+  'وام: مبلغ کل، تعداد قسط، مبلغ قسط و ماه شروع؛ واریز وام هم خودکار ثبت می‌شود.',
+  'بیمه‌ی تکمیلی: یا کارفرما می‌پردازد (فقط یادداشت) یا خودتان (مبلغ هر نفر × تعداد نفرات، هر ماه از حقوق کم می‌شود).',
+  'سقف کسورات هر ماه (پیش‌فرض یک‌سوم خالص، قابل تغییر): اگر قسط‌ها بیشتر شود، بقیه به ماه بعد می‌رود.']},
  {v:'1.17.0',t:'مالیات تجمعی، سنوات و عیدی دقیق‌تر',items:[
   'مالیات حقوق در روش «قانون کار» دو حالت دارد: «تجمعی سالانه» (روش رسمی؛ پیش‌فرض فعالیت‌های جدید) و «ماهانه‌ی معادل» (ساده). فعالیت‌های قبلی همان ماهانه‌ی معادل را نگه می‌دارند و در پنجره‌ی ویرایش فعالیت (بخش کسورات) می‌توانید عوضش کنید.',
   'سنوات برای یک سال کامل دقیقاً یک ماه حقوق شد (قبلاً به‌خاطر شمردن روز اول و آخر کمی بیشتر درمی‌آمد) و کمتر از یک سال به نسبت روز حساب می‌شود.',
@@ -2287,6 +2294,7 @@ document.addEventListener('input',e=>{if(e.target&&e.target.id==='sp-q'){ui.spq=
 let lastScroll=0,lastTab=null;
 function render(){
   const y=window.scrollY;
+  try{syncPlans()}catch(e){console.error(e)}
   let v='';
   try{
     if(ui.tab==='report'){ui.tab='money';ui.mtab='report'}
@@ -2433,7 +2441,7 @@ function openProject(id){
     if(!ex){S.projects.push(q);ui.pid=type==='invoice'?ui.pid:q.id}
     saveS();render();toast('فعالیت ذخیره شد');geoSt.on=false;startGeo()}}];
   if(ex)acts.push({label:'حذف فعالیت',cls:'danger',fn:()=>{confirmSheet('فعالیت «'+esc(ex.name)+'» با همه‌ی کارکردها، کارها و واریزی‌هایش برای همیشه پاک شود؟','پاک شود',()=>{
-    S.projects=S.projects.filter(x=>x.id!==ex.id);['days','jobs','pays','claims','sessions','proformas'].forEach(k=>{S[k]=(S[k]||[]).filter(x=>x.pid!==ex.id)});saveS();render()});return false}});
+    S.projects=S.projects.filter(x=>x.id!==ex.id);['days','jobs','pays','claims','sessions','proformas','plans'].forEach(k=>{S[k]=(S[k]||[]).filter(x=>x.pid!==ex.id)});saveS();render()});return false}});
   openSheet(ex?'ویرایش فعالیت':'فعالیت جدید',body,acts);
   const sync=()=>{const t=ex?ex.type:val('pf-type');document.querySelectorAll('#sheetBody [data-for]').forEach(d=>{d.hidden=!d.dataset.for.split(' ').includes(t)});
     const mt=t==='hourly'?val('pf-meth'):'';document.querySelectorAll('#sheetBody [data-meth]').forEach(d=>{d.hidden=d.dataset.meth!==mt});
@@ -2528,8 +2536,8 @@ function openPay(o){
     if(acct==='__new'){const bk=val('pp-bank').trim(),br=val('pp-branch').trim();if(!bk){toast('نام بانک را بنویسید');return false}
       acct=bk+(br?' — شعبه '+br:'');if(!(S.settings.banks||[]).map(bankLabel).includes(acct)){(S.settings.banks||(S.settings.banks=[])).push({id:uid(),bank:bk,branch:br,holder:'',acc:'',card:'',sheba:''});syncAccts()}}
     S.settings.lastAcct=acct;
-    Object.assign(r,{pid:pp,amount,date:jdateVal('pp-date'),title:val('pp-title').trim()||'واریزی',acct,tt:tg[0],tk:tg[1],note:val('pp-note')});if(!ex)S.pays.push(r);saveS();render();toast('واریزی ثبت شد')}}];
-  if(ex)acts.push({label:'حذف',cls:'danger',fn:()=>{S.pays=S.pays.filter(x=>x!==ex);saveS();render()}});
+    Object.assign(r,{pid:pp,amount,date:jdateVal('pp-date'),title:val('pp-title').trim()||'واریزی',acct,tt:tg[0],tk:tg[1],note:val('pp-note')});if(ex)r.auto=false;if(!ex)S.pays.push(r);saveS();render();toast('واریزی ثبت شد');if(!ex&&r.tt==='advance'&&(P(pp)||{}).type!=='invoice')setTimeout(()=>askPlan(r.id),150)}}];
+  if(ex)acts.push({label:'حذف',cls:'danger',fn:()=>{S.pays=S.pays.filter(x=>x!==ex);plSkip(ex);saveS();render()}});
   openSheet(ex?'ویرایش واریزی':'ثبت واریزی',body,acts);
   const fill=first=>{
     const p=P(ex?ex.pid:val('pp-pid'));const its=itemsOf(p).slice().reverse();
@@ -2559,7 +2567,7 @@ function openItem(kind,pid,key){
   let body='<div class="item st-'+st.c+'" style="cursor:default"><span><span class="t">'+esc(it.label)+'</span><br><span class="s">'+esc(st.text)+(st.dtext?' · '+st.dtext:'')+'</span></span><span class="a num">'+money(it.earned,false)+'<small>'+unit()+'</small></span></div>'+
    '<dl class="kv num"><dt>مطالبه</dt><dd>'+money(it.earned)+'</dd><dt>دریافتی</dt><dd>'+money(it.paid)+'</dd><dt class="tot">مانده</dt><dd class="tot">'+money(rem)+'</dd></dl>';
   if(it.rng)body+='<p class="mut">بازه‌ی محاسبه: از '+money(it.rng[0])+' تا '+money(it.rng[1])+'. مبلغ مطالبه برابر کمترین مقدار است.</p>';
-  if(kind==='month'){const mc=it.mc,pay=mc.pay;body+='<p class="mut">'+(p.type==='fixed'?'حقوق ثابت ماهانه':'پایه '+money(pay.base)+(pay.extra?' + اضافه‌کار '+money(pay.extra):'')+(pay.deduct?' − کسر کار '+money(pay.deduct):''))+'</p>'}
+  if(kind==='month'){const mc=it.mc,pay=mc.pay;body+='<p class="mut">'+(p.type==='fixed'?'حقوق ثابت ماهانه':'پایه '+money(pay.base)+(pay.extra?' + اضافه‌کار '+money(pay.extra):'')+(pay.deduct?' − کسر کار '+money(pay.deduct):''))+(pay.insp?' − بیمه‌ی تکمیلی '+money(pay.insp):'')+'</p>'}
   if(kind==='job'&&it.job.sessIds){body+='<p class="mut">تاریخ صدور: '+fmtJ(it.invoiceDate)+(it.job.bankId&&(S.settings.banks||[]).find(b=>b.id===it.job.bankId)?' · حساب: '+esc(bankLabel(S.settings.banks.find(b=>b.id===it.job.bankId))):'')+'</p>'+invLinesHTML(it.job)}
   else if(kind==='job'){body+='<p class="mut">انجام: '+fmtJ(it.job.date)+' · '+esc(it.job.when||'')+(it.invoiceDate?' · فاکتور: '+fmtJ(it.invoiceDate):' · فاکتور نشده')+'</p>'}
   if(pays.length)body+='<h3>واریزی‌ها</h3><div class="list">'+pays.map(x=>'<'+(p.closed?'div':'button type="button" data-act="editPay" data-id="'+x.id+'"')+' class="ph" style="align-items:center;width:100%"><span>'+fmtJ(x.date,false)+' · '+esc(x.title)+(x.acct?' · '+esc(x.acct):'')+(x.fromAdv?' (از مساعده)':'')+'</span><b class="num">'+money(x.amount,false)+'</b></'+(p.closed?'div':'button')+'>').join('')+'</div>'+(p.closed?'':'<p class="mut">برای ویرایش یا حذف هر واریزی، روی همان بزنید.</p>');
@@ -2625,7 +2633,7 @@ function seedDemo(){
   S.pays.push({id:uid(),pid:'dp2',date:addDays(t,-40),amount:60000000,title:'بابت فاکتور',acct:'حساب اصلی',tt:'job',tk:'dj3'});
 }
 function clearDemo(){
-  const ids=S.demoPids||[];S.projects=S.projects.filter(p=>!ids.includes(p.id));['days','jobs','pays','claims','sessions','proformas'].forEach(k=>{S[k]=(S[k]||[]).filter(x=>!ids.includes(x.pid))});
+  const ids=S.demoPids||[];S.projects=S.projects.filter(p=>!ids.includes(p.id));['days','jobs','pays','claims','sessions','proformas','plans'].forEach(k=>{S[k]=(S[k]||[]).filter(x=>!ids.includes(x.pid))});
   S.clients=S.clients.filter(c=>c.id!=='dc1');S.demo=false;S.demoPids=[];saveS();render();toast('داده‌ی نمونه پاک شد');
 }
 /* export */
@@ -2847,7 +2855,7 @@ const H={
   rmode:d=>{ui.rmode=d.m;render()},
   gotoDays:d=>{ui.tab='days';ui.pid=d.pid;ui.jy=+d.jy;ui.jm=+d.jm;render();window.scrollTo(0,0)},
   item:d=>{if(Date.now()-(ui.supClick||0)<700)return;openItem(d.k,d.pid,d.key)},
-  newPay:d=>openPay({pid:d.pid||null}),
+  newPay:d=>openPay({pid:d.pid||null}),plans:d=>openPlans(d.pid),plEdit:d=>{const pl=PLN().find(x=>x.id===d.id);if(pl)openPlanForm(pl.pid,pl.kind,pl.id)},
   offApply:d=>{const o=(ui.offs||[])[+d.i];if(!o)return;confirmSheet('مبلغ '+money(o.amount)+' از مازاد «'+esc(o.fromLabel)+'» برای «'+esc(o.toLabel)+'» حساب شود؟ بعد از آن، «'+esc(o.toLabel)+'» پرداخت‌شده می‌شود و مازاد «'+esc(o.fromLabel)+'» همان‌قدر کم می‌شود. هر وقت خواستید می‌توانید برگردانید.','تهاتر شود',()=>{OFF().push({id:uid(),pid:o.pid,from:o.from,to:o.to,amount:o.amount,date:todayISO()});saveS();render();toast('تهاتر ثبت شد');return true})},
   offDel:d=>{const o=OFF().find(x=>x.id===d.id);if(!o)return;confirmSheet('این تهاتر برگردانده شود؟','برگردانده شود',()=>{S.offsets=OFF().filter(x=>x!==o);saveS();render();toast('تهاتر برگشت');return true})},lawCalc:d=>openLawCalc(d.pid),editPay:d=>{if(Date.now()-(ui.supClick||0)<700)return;openPay({id:d.id})},
   newClaim:d=>openClaim(d.pid||null),newJob:d=>openJob(d.pid),
@@ -2924,6 +2932,113 @@ function autoAbbr(name,exId){
   return cand;
 }
 const PRO_ST={draft:'پیش‌نویس',sent:'ارسال‌شده',accepted:'پذیرفته‌شده',rejected:'ردشده',expired:'منقضی',converted:'تبدیل‌شده به فاکتور'};
+/* ---- ۱٫۱۸: کسورات و بازپرداخت ---- */
+const PLN=()=>S.plans||(S.plans=[]);
+const pkey=(jy,jm)=>jy+'-'+pad(jm);
+const pkNum=k=>{const a=String(k).split('-');return(+a[0])*12+(+a[1])-1};
+const pkFrom=n=>pkey(Math.floor(n/12),n%12+1);
+const pkLabel=k=>{const a=String(k).split('-');return JM[(+a[1])-1]+' '+fa(+a[0])};
+const pkOf=iso=>{const j=toJ(iso);return pkey(j.jy,j.jm)};
+const plTaken=pl=>S.pays.filter(x=>x.plan===pl.id).reduce((a,b)=>a+b.amount,0);
+function plSkip(x){if(x&&x.plan){const pl=PLN().find(q=>q.id===x.plan);if(pl)(pl.skip||(pl.skip={}))[x.pm]=1}}
+function insDedFor(p,jy,jm){
+  const k=pkNum(pkey(jy,jm));let s=0;
+  (S.plans||[]).forEach(x=>{if(x.pid===p.id&&x.kind==='ins'&&x.mode==='self'&&pkNum(x.start)<=k&&(!x.end||pkNum(x.end)>=k))s+=(x.per||0)*(x.persons||1)});
+  return s}
+function syncPlans(){
+  const pls=(S.plans||[]).filter(x=>x.kind==='adv'||x.kind==='loan');if(!pls.length||syncPlans._r)return;
+  syncPlans._r=1;let ch=false;
+  try{pls.forEach(pl=>{
+    const p=P(pl.pid);if(!p||p.type==='invoice'||p.closed)return;
+    const cap=(p.dedCap>0?p.dedCap:33)/100,s0=pkNum(pl.start);pl.skip=pl.skip||{};
+    const ms=itemsOf(p).filter(i=>i.kind==='month'&&i.done&&pkNum(i.key)>=s0).sort((a,b)=>a.sort<b.sort?-1:1);
+    let taken=0;
+    ms.forEach(m=>{
+      const n=pkNum(m.key)-s0,pay=m.mc.pay,ip=pay.insp||0,pre=pay.total+ip;
+      const others=S.pays.filter(x=>x.pid===p.id&&x.plan&&x.plan!==pl.id&&x.pm===m.key).reduce((a,b)=>a+b.amount,0);
+      const ex=S.pays.find(x=>x.plan===pl.id&&x.pm===m.key);
+      const owed=Math.max(0,(n>=pl.count-1?pl.total:Math.min(pl.total,pl.amt*(n+1)))-taken);
+      let take=pl.skip[m.key]?0:Math.min(owed,Math.max(0,cap*pre-ip-others));
+      if(ex){
+        if(ex.auto){take=Math.min(take,advPool(p.id)+ex.amount);
+          if(take<=.5){S.pays=S.pays.filter(x=>x!==ex);ch=true;return}
+          if(Math.abs(ex.amount-take)>1){ex.amount=Math.round(take);ch=true}}
+        taken+=ex.amount;return}
+      take=Math.min(take,Math.max(0,advPool(p.id)));
+      if(take>.5){S.pays.push({id:uid(),pid:p.id,date:m.sort,amount:Math.round(take),title:(pl.kind==='loan'?'قسط وام':'قسط مساعده')+(pl.name?' «'+pl.name+'»':'')+(n<pl.count?' ('+fa(n+1)+' از '+fa(pl.count)+')':' (انتقالی)'),acct:'',tt:'month',tk:m.key,fromAdv:true,plan:pl.id,pm:m.key,auto:true});ch=true;taken+=Math.round(take)}
+    });
+    pl.taken=taken;
+  })}finally{syncPlans._r=0}
+  if(ch)saveS();
+}
+function planRow(pl){
+  const t=pl.kind==='ins'?'بیمه‌ی تکمیلی':pl.kind==='loan'?'وام':'مساعده';
+  let sub;
+  if(pl.kind==='ins')sub=pl.mode==='self'?'از حقوق: '+money(pl.per*pl.persons)+' در ماه ('+fa(pl.persons)+' نفر × '+money(pl.per,false)+') · از '+pkLabel(pl.start):'کارفرما می‌پردازد (بدون کسر)';
+  else{const tk=plTaken(pl);sub='کل '+money(pl.total)+' · '+(pl.count>1?fa(pl.count)+' قسط '+money(pl.amt,false):'یک‌جا')+' · از '+pkLabel(pl.start)+' · کسرشده '+money(tk,false)+' · مانده '+money(Math.max(0,pl.total-tk))}
+  return'<button type="button" class="item st-blue" data-act="plEdit" data-id="'+pl.id+'"><span><span class="t">'+esc(t+(pl.name?' «'+pl.name+'»':''))+'</span><br><span class="s">'+sub+'</span></span></button>'}
+function openPlans(pid){
+  const cand=S.projects.filter(p=>p.type!=='invoice'&&(!p.closed));
+  const p=P(pid)&&P(pid).type!=='invoice'?P(pid):cand[0];
+  if(!p){toast('یک فعالیت حقوقی بسازید');return}
+  const ps=PLN().filter(x=>x.pid===p.id);
+  const body=(cand.length>1?fld('فعالیت',sel('pl-pid',cand.map(c=>[c.id,c.name]),p.id),'pl-pid'):'')+
+   (ps.length?'<div class="list">'+ps.map(planRow).join('')+'</div>':'<p class="mut">هنوز برنامه‌ای ثبت نشده. مساعده را تقسیط کنید، وام ثبت کنید یا بیمه‌ی تکمیلی را اضافه کنید.</p>')+
+   fld('سقف مجموع کسورات هر ماه (٪ از خالص حقوق)',inp('pl-cap',fa(p.dedCap>0?p.dedCap:33),'inputmode="numeric"'),'pl-cap')+
+   '<p class="mut">اگر مجموع قسط‌های یک ماه از این سقف بیشتر شود، فقط تا سقف کسر می‌شود و بقیه به ماه بعد می‌رود. معمولاً یک‌سوم و نهایتاً ۴۰٪ است. اقساط به ماه محاسبه وصل‌اند، نه تاریخ پرداخت. قسط وقتی ثبت می‌شود که حقوق آن ماه تمام شده باشد و از اعتبار مساعده کم می‌شود.</p>';
+  const cur=()=>{const e=$('#pl-pid');return e?e.value:p.id};
+  openSheet('کسورات و بازپرداخت',body,[
+   {label:'تقسیط مساعده',cls:'pri',fn:()=>{const q=cur();setTimeout(()=>openPlanForm(q,'adv'),0);return false}},
+   {label:'ثبت وام',fn:()=>{const q=cur();setTimeout(()=>openPlanForm(q,'loan'),0);return false}},
+   {label:'بیمه‌ی تکمیلی',fn:()=>{const q=cur();setTimeout(()=>openPlanForm(q,'ins'),0);return false}},
+   {label:'ذخیره‌ی سقف',fn:()=>{const v=Math.round(num(val('pl-cap')));if(v<5||v>100){toast('عددی بین ۵ تا ۱۰۰ بنویسید');return false}P(cur()).dedCap=v;saveS();render();toast('سقف '+fa(v)+'٪ ذخیره شد')}}]);
+  const pe=$('#pl-pid');if(pe)pe.onchange=()=>openPlans(pe.value);
+}
+function askPlan(payId){
+  const x=S.pays.find(q=>q.id===payId);if(!x)return;
+  openSheet('بازپرداخت مساعده','<p>مساعده‌ی '+money(x.amount)+' ثبت شد. می‌خواهید روش بازپرداخت را تعیین کنید؟ مثلاً کسر کامل از اولین حقوق، یا چند قسط.</p>',[
+   {label:'تعیین روش',cls:'pri',fn:()=>{setTimeout(()=>openPlanForm(x.pid,'adv',null,payId),0);return false}},{label:'بعداً'}])}
+function openPlanForm(pid,kind,id,src){
+  const ex=id?PLN().find(q=>q.id===id):null;if(id&&!ex)return;
+  const nowK=pkNum(pkey(todayJ().jy,todayJ().jm));
+  const mopts=(a,b)=>{const o=[];for(let i=a;i<=b;i++){const k=pkFrom(nowK+i);o.push([k,pkLabel(k)+(i===0?' (همین ماه)':'')])}return o};
+  let body='';
+  if(kind==='adv'){
+    const used=PLN().filter(q=>q.src&&q!==ex).map(q=>q.src);
+    const cands=S.pays.filter(x=>x.pid===pid&&x.tt==='advance'&&!used.includes(x.id)).sort((a,b)=>a.date<b.date?1:-1);
+    if(!cands.length){toast('اول مساعده را در «ثبت واریزی» ثبت کنید');return}
+    body+=fld('کدام مساعده؟',sel('pf-src',cands.map(x=>[x.id,fmtJs(x.date)+' · '+x.title+' · '+money(x.amount,false)]),ex?ex.src:(src||cands[0].id)),'pf-src');
+  }
+  if(kind==='loan')body+=fld('عنوان (اختیاری)',inp('pf-name',ex?ex.name||'':'','placeholder="مثلاً وام ضروری"'),'pf-name')+'<div class="g2">'+fld('مبلغ وام ('+unit()+')',moneyIn('pf-total',ex?ex.total:0),'pf-total')+fld('تاریخ دریافت',jdateField('pf-date',todayISO()))+'</div>';
+  if(kind==='ins')body+=fld('بیمه‌ی تکمیلی را چه کسی می‌پردازد؟',sel('pf-mode',[['emp','کارفرما (از حقوق کم نمی‌شود)'],['self','خودم (هر ماه از حقوق کم شود)']],ex?ex.mode:'emp'),'pf-mode')+
+    '<div id="pf-insb"><div class="g2">'+fld('مبلغ هر نفر در ماه ('+unit()+')',moneyIn('pf-per',ex?ex.per:0),'pf-per')+fld('تعداد نفرات',inp('pf-n',fa(ex?ex.persons:1),'inputmode="numeric"'),'pf-n')+'</div>'+fld('شروع از',sel('pf-st',mopts(-6,6),ex?ex.start:pkFrom(nowK)),'pf-st')+'<p class="mut" id="pf-tot"></p></div>';
+  else body+=fld('روش بازپرداخت',sel('pf-how',[['full','کسر کامل از اولین حقوق'],['inst','تقسیط در چند ماه']],ex&&ex.count>1?'inst':(kind==='loan'?'inst':'full')),'pf-how')+
+    '<div id="pf-instb"><div class="g2">'+fld('تعداد قسط',inp('pf-cnt',fa(ex?ex.count:(kind==='loan'?6:2)),'inputmode="numeric"'),'pf-cnt')+fld('مبلغ هر قسط ('+unit()+')',moneyIn('pf-amt',ex&&ex.count>1?ex.amt:0),'pf-amt')+'</div><p class="mut">مبلغ هر قسط را خالی بگذارید تا برنامه مبلغ کل را بین قسط‌ها تقسیم کند.</p></div>'+
+    fld('شروع کسر از ماه',sel('pf-st',mopts(-3,4),ex?ex.start:pkFrom(nowK+(kind==='loan'?1:0))),'pf-st');
+  const acts=[{label:'ذخیره',cls:'pri',fn:()=>{
+    const r=ex||{id:uid(),pid,kind,skip:{}};
+    if(kind==='ins'){const per=Math.round(fromDisp(num(val('pf-per')))),n=Math.max(1,Math.round(num(val('pf-n'))));
+      if(val('pf-mode')==='self'&&per<=0){toast('مبلغ را وارد کنید');return false}
+      Object.assign(r,{mode:val('pf-mode'),per,persons:n,start:val('pf-st'),name:''})}
+    else{
+      let total,name='',srcId=null;
+      if(kind==='adv'){srcId=val('pf-src');const sp=S.pays.find(x=>x.id===srcId);total=sp?sp.amount:0;name=''}
+      else{total=Math.round(fromDisp(num(val('pf-total'))));name=val('pf-name').trim()}
+      if(total<=0){toast('مبلغ را وارد کنید');return false}
+      const full=val('pf-how')==='full',cnt=full?1:Math.max(1,Math.round(num(val('pf-cnt'))));
+      let amt=full?total:Math.round(fromDisp(num(val('pf-amt'))));if(!amt||amt<=0)amt=Math.ceil(total/cnt);
+      if(!full&&amt*cnt<total-1){toast('مبلغ قسط‌ها (جمع '+money(amt*cnt)+') از مبلغ کل کمتر است؛ تعداد یا مبلغ قسط را درست کنید');return false}
+      Object.assign(r,{total,count:cnt,amt:Math.min(amt,total),start:val('pf-st'),name,src:srcId||r.src});
+      if(kind==='loan'&&!ex){const dp={id:uid(),pid,date:jdateVal('pf-date'),amount:total,title:'وام'+(name?' «'+name+'»':''),acct:'',tt:'advance',tk:'',loanPlan:r.id};S.pays.push(dp);r.src=dp.id}
+      if(kind==='loan'&&ex){const dp=S.pays.find(x=>x.id===ex.src);if(dp)dp.amount=total}
+    }
+    if(!ex)PLN().push(r);saveS();render();toast('برنامه ذخیره شد');setTimeout(()=>openPlans(pid),150)}}];
+  if(ex)acts.push({label:'حذف',cls:'danger',fn:()=>{setTimeout(()=>confirmSheet(kind==='loan'?'برنامه‌ی وام، واریزی وام و قسط‌های خودکارش حذف شود؟':kind==='adv'?'برنامه‌ی بازپرداخت و قسط‌های خودکارش حذف شود؟ (خود مساعده می‌ماند)':'این بیمه‌ی تکمیلی حذف شود؟','حذف شود',()=>{
+    S.pays=S.pays.filter(x=>!(x.plan===ex.id&&x.auto)&&!(kind==='loan'&&x.id===ex.src));S.pays.forEach(x=>{if(x.plan===ex.id){delete x.plan;delete x.pm}});S.plans=PLN().filter(x=>x!==ex);saveS();render();toast('حذف شد');setTimeout(()=>openPlans(pid),150);return true}),0);return false}});
+  openSheet((ex?'ویرایش ':'')+(kind==='loan'?'وام':kind==='adv'?'تقسیط مساعده':'بیمه‌ی تکمیلی'),body,acts);
+  const sync=()=>{const h=$('#pf-how');if(h)$('#pf-instb').hidden=h.value==='full';const m=$('#pf-mode');if(m){$('#pf-insb').hidden=false;const per=Math.round(fromDisp(num(val('pf-per')))),n=Math.max(1,Math.round(num(val('pf-n'))));$('#pf-tot').textContent=m.value==='self'?'کسر ماهانه: '+money(per*n):'کارفرما می‌پردازد؛ فقط برای یادآوری ثبت می‌شود و از حقوق کم نمی‌شود.';$('#pf-insb').querySelector('.g2').hidden=m.value!=='self';$('#pf-st').closest('.fld').hidden=m.value!=='self'}};
+  ['pf-how','pf-mode'].forEach(i=>{const e=$('#'+i);if(e)e.onchange=sync});['pf-per','pf-n'].forEach(i=>{const e=$('#'+i);if(e)e.addEventListener('input',sync)});sync();
+}
 const PQ=()=>S.proformas||(S.proformas=[]);
 const proStat=q=>(q.status==='draft'||q.status==='sent')&&q.until&&todayISO()>q.until?'expired':q.status;
 const proArch=q=>{const s=proStat(q);return s==='rejected'||s==='expired'};
