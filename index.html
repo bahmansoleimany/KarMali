@@ -666,7 +666,7 @@ const LAWK={base:['حقوق پایه',1,1],sen:['پایه سنوات',1,1],food:
 const LAW1405=[['base',166255500],['sen',5000000],['food',22000000],['house',30000000],['marr',5000000],['child',16625550]];
 const LAW2_DEF=()=>({v:2,amtType:'base',base:0,mode:'simple',div:220,married:false,kids:[],ins720:false,sen:'auto',senManual:0,extras:[],
   food:{on:true,amt:0,inBase:false,ins:true},house:{on:true,amt:0,inBase:false,ins:true},marr:{on:true,amt:0,inBase:false,ins:true},child:{on:true,amt:0,inBase:false},
-  txOff:{},insOn:false,insPct:0,taxOn:false,ded:[],empBox:false});
+  txOff:{},insOn:false,insPct:0,taxOn:false,taxMode:'cum',ded:[],empBox:false});
 const LAWP_1405={minDay:5541850,senDay:166667,food:22000000,house:30000000,marr:5000000,childMult:3,insCap:7,insPct:7,eidCap:90,
   taxB:[[4800000000,0],[9600000000,.10],[12000000000,.15],[14400000000,.20],[16800000000,.25],[null,.30]],
   src:'حداقل مزد و مزایای ۱۴۰۵ طبق مصوبه‌ی شورای عالی کار؛ پله‌های مالیات: معافیت ۴۸۰ میلیون تومان در سال و پله‌های ۱۰ تا ۳۰ درصد (تاریخ و منبع را خودتان کنترل کنید).'};
@@ -705,6 +705,13 @@ const lawBase=(p,jy,jm)=>lawItems(p,jy,jm).filter(i=>i.inBase).reduce((a,i)=>a+l
 const lawDiv=p=>p.lawDiv>0?p.lawDiv:(p.law2?220:188.57);
 const TAXB=[[0,400e6,0],[400e6,800e6,.10],[800e6,1000e6,.15],[1000e6,1200e6,.20],[1200e6,1400e6,.25],[1400e6,Infinity,.30]];
 const lawTax=m=>TAXB.reduce((a,b)=>a+Math.max(0,Math.min(m,b[1])-b[0])*b[2],0);
+let _txDepth=0;
+const lawTaxAnnual=(x,P)=>{let prev=0,t=0;for(const b of P.taxB){const up=b[0]==null?Infinity:b[0];if(x>prev)t+=(Math.min(x,up)-prev)*b[1];prev=up;if(x<=up)break}return t};
+function lawTaxCum(p,jy,jm,tb,P,today){
+  const sj=toJ(p.startDate),m0=sj.jy===jy?sj.jm:1;let C=0;
+  _txDepth++;try{for(let m=m0;m<jm;m++){const r=monthCalc(p,jy,m,today);C+=(r.pay&&r.pay.txBase)||0}}finally{_txDepth--}
+  return lawTaxAnnual(C+tb,P)-lawTaxAnnual(C,P);
+}
 function lawTaxP(m,P){let prev=0,t=0;for(const x of P.taxB){const up=x[0]==null?Infinity:x[0]/12;if(m>prev)t+=(Math.min(m,up)-prev)*x[1];prev=up;if(m<=up)break}return t}
 const rateBase=p=>isLaw(p)?lawBase(p):p.rateBase>0?p.rateBase:p.amount*((p.basePct==null?65:p.basePct)/100);
 const stdDaily=p=>Math.max(0,(toM(p.stdOut)-toM(p.stdIn)-p.lunch)/60);
@@ -802,12 +809,13 @@ function monthCalc(p,jy,jm,today){
     const X=T.u1+T.u2+T.u3,extra=X*rate+shiftMoney,base=fixed*fr;
     const gross=Math.max(0,base+extra-absMoney);
     const insFix=its.filter(i=>i.ins).reduce((a,i)=>a+lawAmt(i),0),gg=fixed>0?fr-absMoney/fixed:fr,PP=lawParams(jy);
-    let ins=0,tax=0,ib1=0;
+    let ins=0,tax=0,ib1=0,txBase=0;
     if(p.lawIns||(p.law2&&p.law2.empBox)){const ib0=Math.max(0,insFix*gg+extra);ib1=p.law2?Math.min(ib0,PP.insCap*PP.minDay*len):ib0;if(p.lawIns)ins=ib1*(p.insPct>0?p.insPct:p.law2?PP.insPct:7)/100}
-    if(p.lawTax){if(p.law2){const txS=its.filter(i=>i.tx).reduce((a,i)=>a+lawAmt(i),0)*gg;tax=lawTaxP(Math.max(0,gross-txS),PP)}else tax=lawTax(Math.max(0,gross-ins))}
+    if(p.lawTax){if(p.law2){const txS=its.filter(i=>i.tx).reduce((a,i)=>a+lawAmt(i),0)*gg;txBase=Math.max(0,gross-txS);
+      if(_txDepth>0)tax=0;else if((p.law2.taxMode||'eq')==='cum'&&p.law2.amtType!=='net')tax=lawTaxCum(p,jy,jm,txBase,PP,today);else tax=lawTaxP(txBase,PP)}else tax=lawTax(Math.max(0,gross-ins))}
     const ded=p.law2?(p.law2.ded||[]).reduce((a,d)=>a+(d.amount||0),0):0,emp=p.law2&&p.law2.empBox?ib1*.23:0;
     T.weighted=std+X;
-    pay={frac:fr,std,X,base,extra,deduct:absMoney,rate,gross,ins,tax,ded,emp,total:Math.max(0,gross-ins-tax-ded),full:fixed,law:true,shiftMoney,absMoney,div,fixed,its,prov:PP.prov?PP.provFrom:0};
+    pay={frac:fr,std,X,base,extra,deduct:absMoney,rate,gross,ins,tax,txBase,ded,emp,total:Math.max(0,gross-ins-tax-ded),full:fixed,law:true,shiftMoney,absMoney,div,fixed,its,prov:PP.prov?PP.provFrom:0};
   }else{
     const fr=T.expAll>0?(done?T.expAct:T.expTo)/T.expAll:(done?1:0);
     const std=p.stdHours*fr,X=T.weighted-std;
@@ -866,6 +874,17 @@ function sanGaps(p,today){
   return out;
 }
 const modeOf=m=>m==='settle'?'settle':m==='monthly'?'monthly':'yearend';
+function yearsBetween(st,end){
+  const sj=toJ(st),ann=n=>{const y=sj.jy+n;return fromJ(y,sj.jm,Math.min(sj.jd,jmLen(y,sj.jm)))},ex=addDays(end,1);
+  let fy=0;while(fy<60&&ann(fy+1)<=ex)fy++;
+  return fy+Math.max(0,diffDays(end,ann(fy)))/365;
+}
+function mAddJ(iso,k){const a=toJ(iso),t=a.jm-1+k,y=a.jy+Math.floor(t/12),m=t%12+1;return fromJ(y,m,Math.min(a.jd,jmLen(y,m)))}
+function eidMonths(a,b){
+  const ex=addDays(b,1);let k=0;while(k<13&&mAddJ(a,k+1)<=ex)k++;
+  const an=mAddJ(a,k),left=Math.max(0,diffDays(ex,an)),ml=jmLen(toJ(an).jy,toJ(an).jm);
+  return Math.min(12,left>=ml*2/3?k+1:k+left/ml);
+}
 function sanCalc(p,today,months){
   const r={ok:false,asks:[],eid:[],sev:null};
   if(p.type==='invoice')return r;
@@ -878,18 +897,18 @@ function sanCalc(p,today,months){
   const closed=!!(p.closed||(p.endDate&&p.endDate<=today)),sm=modeOf(p.sanMode),em=modeOf(p.eidMode);
   const ejj=toJ(end),baseM=isLaw(p)?(p.law2?lawBase(p,ejj.jy,ejj.jm):lawTotal(p)):p.amount,ej=ejj.jy,md=minDayFor(ej);
   const earnIn=(a,b)=>months.filter(i=>i.kind==='month'&&i.sort>=a&&i.sort<=b).reduce((x,i)=>x+(i.earnedB!=null?i.earnedB:i.earned),0);
-  const yrs=days/365,avgM=earnIn(st,end)/(days/30);
+  const yrs=yearsBetween(st,end),avgM=earnIn(st,end)/(days/30);
   const lo=Math.max(baseM,30*md)*yrs,hi=Math.max(lo,avgM*yrs);
   r.sev={lo,hi,show:closed,mode:sm,perYear:[]};
   const sj=toJ(st).jy,cj=toJ(end).jy;
   for(let y=sj;y<=cj;y++){
     const a=st>fromJ(y,1,1)?st:fromJ(y,1,1),ye=fromJ(y,12,jmLen(y,12)),b=end<ye?end:ye,dd=diffDays(b,a)+1;
-    const m=Math.min(12,Math.floor((dd+1.5)/30.44));if(m<1)continue;
+    const m=eidMonths(a,b);if(m<1)continue;
     const mdy=minDayFor(y),cap=eidCapDays(y)*mdy*m/12,fl=60*mdy*m/12;
     const l=Math.min(cap,Math.max(2*baseM*m/12,fl)),av=earnIn(a,b)/(dd/30);
     const h=Math.min(cap,Math.max(l,2*av*m/12));
     const done=y<cj||(y===cj&&end>=ye);
-    const sh=Math.max(baseM,30*mdy)*(dd/365),shh=Math.max(sh,av*(dd/365));
+    const sh=Math.max(baseM,30*mdy)*yrs*(dd/days),shh=Math.max(sh,av*yrs*(dd/days));
     r.sev.perYear.push({y,lo:sh,hi:shh,due:b,done,m,l12:Math.max(baseM,30*mdy)/12});
     r.eid.push({y,lo:l,hi:h,m,due:b,show:em==='monthly'?false:(em==='settle'?closed:(closed||done)),l12:Math.min(cap,Math.max(2*baseM,60*mdy))/12,mode:em});
   }
@@ -1780,6 +1799,10 @@ function moneyView(){
   if(offs.length)h+=offs.map((o,i)=>'<div class="banner info"><span>مازاد «'+esc(o.fromLabel)+'» هست و «'+esc(o.toLabel)+'» کسری دارد. '+money(o.amount)+' از مازاد برای کسری حساب شود؟</span><button class="btn pri" data-act="offApply" data-i="'+i+'">بله، تهاتر شود</button></div>').join('');
   ui.offs=offs;
   sel.filter(p=>!p.closed).forEach(p=>{itemsOf(p);(p._san&&p._san.asks||[]).forEach(g=>{h+='<div class="banner info"><span>در فعالیت «'+esc(p.name)+'» بین '+fmtJ(g.from,false)+' و '+fmtJ(g.to,false)+' بیش از ۳۰ روز کار نبوده. شمارش سنوات و عیدی از روز اول ادامه پیدا کند یا از تاریخ جدید دوباره شروع شود؟</span><div class="acts"><button class="btn pri" data-act="sanAsk" data-pid="'+p.id+'" data-to="'+g.to+'" data-v="continue">ادامه از روز اول</button><button class="btn" data-act="sanAsk" data-pid="'+p.id+'" data-to="'+g.to+'" data-v="restart">شروع دوباره</button></div></div>'})});
+  sel.filter(p=>!p.closed&&p.type!=='invoice').forEach(p=>{itemsOf(p);const r=p._san;if(!r||!r.ok)return;const sm=modeOf(p.sanMode),em=modeOf(p.eidMode);if(sm!=='settle'&&em!=='settle')return;
+    const L=[];const rg=(lo,hi)=>Math.round(lo)===Math.round(hi)?money(hi):money(lo,false)+' تا '+money(hi);if(sm==='settle')L.push('سنوات: '+rg(r.sev.lo,r.sev.hi));
+    if(em==='settle'){const e=r.eid[r.eid.length-1];if(e)L.push('عیدی '+fa(e.y)+': '+rg(e.lo,e.hi))}
+    if(L.length)h+='<div class="banner"><span>برآورد در صورت تسویه‌ی امروز برای «'+esc(p.name)+'» (جزو مطالبات حساب نمی‌شود، فقط تخمین است): '+L.join(' · ')+'</span></div>'});
   h+='<div class="sec-title"><span>صورت مالی</span></div>';
   h+=items.length?'<div class="list">'+items.map(i=>itemRow(i,ui.mpid==='all')).join('')+'</div>':empty('هنوز مطالبه‌ای نیست.');
   h+='<div class="sec-title"><span>واریزی‌ها</span></div>';
@@ -1858,8 +1881,13 @@ function projectsView(){
   return h;
 }
 /* ---- version + what is new ---- */
-const APP_VER='1.16.0';
+const APP_VER='1.17.0';
 const VERS=[
+ {v:'1.17.0',t:'مالیات تجمعی، سنوات و عیدی دقیق‌تر',items:[
+  'مالیات حقوق در روش «قانون کار» دو حالت دارد: «تجمعی سالانه» (روش رسمی؛ پیش‌فرض فعالیت‌های جدید) و «ماهانه‌ی معادل» (ساده). فعالیت‌های قبلی همان ماهانه‌ی معادل را نگه می‌دارند و در پنجره‌ی ویرایش فعالیت (بخش کسورات) می‌توانید عوضش کنید.',
+  'سنوات برای یک سال کامل دقیقاً یک ماه حقوق شد (قبلاً به‌خاطر شمردن روز اول و آخر کمی بیشتر درمی‌آمد) و کمتر از یک سال به نسبت روز حساب می‌شود.',
+  'عیدی برای کمتر از یک سال: ماه‌های کامل و روزهای باقی‌مانده؛ اگر روزهای باقی‌مانده دو سوم ماه یا بیشتر باشد یک ماه کامل، وگرنه به نسبت روز.',
+  'برای فعالیت‌هایی که سنوات یا عیدی «فقط هنگام تسویه» است، در بخش مالی یک برآورد «اگر امروز تسویه شود» نشان داده می‌شود (جزو مطالبات نیست).']},
  {v:'1.16.0',t:'پیش‌فاکتور، اختصار خودکار و جست‌وجوی فاکتورها',items:[
   'پیش‌فاکتور تازه: ردیف‌های آزاد مثل فاکتور، تخفیف، پیش‌پرداخت درخواستی (اختیاری)، تاریخ اعتبار، شماره‌ی جدا (مثل ARM-P-001) و PDF. کاغذ آن تا پذیرفته شدن صورتی کمرنگ است و با پذیرفته شدن سفید می‌شود؛ ردشده و منقضی به بایگانی می‌روند و یک‌جا پاک می‌شوند. تا تبدیل به فاکتور جزو مطالبات نیست و با یک دکمه فاکتور می‌شود.',
   'حروف اختصاری کارفرما خودکار از روی نام ساخته می‌شود و تکراری نمی‌شود (قابل تغییر در ویرایش کارفرما). در بخش «مالی» زبانه‌ی تازه‌ی «فاکتورها» با جست‌وجوی شماره، کارفرما، مبلغ و تاریخ هست.',
@@ -2330,7 +2358,7 @@ function openProject(id){
       (L.married?lwPerk('marr','حق تأهل',P.marr,L.marr):'<p class="mut">حق تأهل: اگر متأهل هستید، پایین تیک بزنید.</p>')+lwPerk('child','حق اولاد',P.childMult*P.minDay,L.child,kids)+(L.child.on?'':kids)+
       '<p class="mut">طبق قانون، این مزایا جزو مزد ثابت نیستند و در اضافه‌کار، عیدی و سنوات نمی‌آیند؛ اگر در قرارداد شما جزو مبنا است، تیک «جزو مبنا» را بزنید. مزایا در ماه ناقص یا غیبت بدون حقوق به نسبت کم می‌شود.</p>';
     const ded=lwChk('lw-ins','بیمه‌ی سهم کارگر ('+fa(L.insPct>0?L.insPct:P.insPct)+'٪)',L.insOn)+(L.insOn?fld('درصد بیمه',inp('lw-ip',L.insPct>0?L.insPct:P.insPct,'inputmode="decimal"'),'lw-ip')+'<p class="mut">روی حقوق پایه، پایه‌ی سنوات، بن، مسکن، حق تأهل و اضافه‌کار؛ با سقف روزانه ('+fa(P.insCap)+' برابر حداقل مزد). حق اولاد، عیدی و سنوات معاف‌اند.</p>':'')+
-      lwChk('lw-tax','مالیات حقوق (پلکانی)',L.taxOn)+(L.taxOn?'<p class="mut">روش ماهانه‌ی معادل سالانه: پله‌ها بر ۱۲ تقسیم می‌شود و بیمه از پایه‌ی مالیات کم نمی‌شود. مزایای رفاهی معاف از مالیات‌اند. این روش برآورد است و محاسبه‌ی تجمعی سالانه نیست؛ برای ماه‌های ناقص یا حقوق متغیر ممکن است با فیش رسمی کمی فرق کند.</p>':'')+
+      lwChk('lw-tax','مالیات حقوق (پلکانی)',L.taxOn)+(L.taxOn?fld('روش محاسبه‌ی مالیات',sel('lw-tm',[['cum','تجمعی سالانه (روش رسمی)'],['eq','ماهانه‌ی معادل (ساده)']],L.taxMode||'eq'),'lw-tm')+'<p class="mut">'+((L.taxMode||'eq')==='cum'?'تجمعی: درآمد مشمول هر ماه به ماه‌های قبلِ همان سال اضافه می‌شود، مالیات کل با پله‌های سالانه حساب می‌شود و مالیات ماه‌های قبل از آن کم می‌شود؛ پس اضافه‌کاری سنگین یا شروع کار در میانه‌ی سال درست اثر می‌گذارد.':'ماهانه‌ی معادل: پله‌ها بر ۱۲ تقسیم می‌شود؛ ساده است ولی برای ماه‌های ناقص یا حقوق متغیر ممکن است با فیش رسمی کمی فرق کند.')+' بیمه از پایه‌ی مالیات کم نمی‌شود و مزایای رفاهی معاف‌اند.'+(L.amtType==='net'?' در حالت «خالص تضمینی» مالیات همیشه به روش ماهانه‌ی معادل حساب می‌شود.':'')+'</p>':'')+
       '<p class="lbl">سایر کسورات (بعد از کسورات قانونی)</p>'+(L.ded||[]).map((d,i)=>'<div class="ssr"><div class="ssr-h"><b>کسر '+fa(i+1)+'</b><button type="button" class="btn sm danger" data-lw="ddel" data-i="'+i+'">حذف</button></div>'+fld('عنوان (قسط وام، مساعده…)',inp('lw-dn'+i,d.name||''),'lw-dn'+i)+fld('مبلغ در هر ماه ('+unit()+')',moneyIn('lw-da'+i,d.amount||0),'lw-da'+i)+'</div>').join('')+'<div class="acts"><button type="button" class="btn sm" data-lw="dadd">+ افزودن کسر</button></div>'+
       lwChk('lw-emp','نمایش هزینه‌ی بیمه‌ای کارفرما (۲۰٪ + ۳٪ بیکاری)',L.empBox);
     return head+lwAcc('base','پایه',atl[L.amtType],base)+lwAcc('perk','مزایا','بن، مسکن، تأهل، اولاد',perk)+lwAcc('ded','کسورات',(L.insOn||L.taxOn||(L.ded||[]).length)?'فعال':'خاموش',ded)};
@@ -2342,7 +2370,7 @@ function openProject(id){
     if(has('lw-sen'))L.sen=val('lw-sen');if(has('lw-senm'))L.senManual=mny('lw-senm');
     (L.extras||[]).forEach((e,i)=>{if(has('lw-xn'+i)){e.name=val('lw-xn'+i).trim();e.amount=mny('lw-xa'+i);e.inFixed=chk('lw-xf'+i)}});
     [['food',P.food],['house',P.house],['marr',P.marr],['child',P.childMult*P.minDay]].forEach(a=>{const k=a[0];if(has('lw-'+k+'-on')){const o=L[k];o.on=chk('lw-'+k+'-on');if(has('lw-'+k+'-a')){const v=mny('lw-'+k+'-a');o.amt=v&&v!==a[1]?v:0;o.inBase=chk('lw-'+k+'-b');L.txOff=L.txOff||{};if(chk('lw-'+k+'-t'))delete L.txOff[k];else L.txOff[k]=1}}});
-    if(has('lw-ins'))L.insOn=chk('lw-ins');if(has('lw-ip')){const v=num(val('lw-ip'));L.insPct=v>0&&v!==P.insPct?v:0}if(has('lw-tax'))L.taxOn=chk('lw-tax');
+    if(has('lw-ins'))L.insOn=chk('lw-ins');if(has('lw-ip')){const v=num(val('lw-ip'));L.insPct=v>0&&v!==P.insPct?v:0}if(has('lw-tax'))L.taxOn=chk('lw-tax');if(has('lw-tm'))L.taxMode=val('lw-tm');
     (L.ded||[]).forEach((d,i)=>{if(has('lw-dn'+i)){d.name=val('lw-dn'+i).trim();d.amount=mny('lw-da'+i)}});if(has('lw-emp'))L.empBox=chk('lw-emp');
     return L};
   const lwRedraw=()=>{lwCollect();const b=$('#lw-box');if(b)b.innerHTML=lwHTML()};
