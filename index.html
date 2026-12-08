@@ -1176,7 +1176,7 @@ function quickView(){
   const tl=(ic,lab,sub,attr,cls)=>'<button class="qt '+(cls||'')+'" '+attr+'><span class="qi">'+ic+'</span><b>'+lab+'</b><small>'+sub+'</small></button>';
   const T=[];
   if(p.type!=='invoice'){
-    const man='data-act="day" data-pid="'+p.id+'" data-iso="'+t+'"';
+    const man='data-act="qtime" data-k="'+(run?'out':'in')+'" data-pid="'+p.id+'"';
     T.push('<div class="qt qsplit '+(run?'xo':'xi')+'" role="group" aria-label="'+(run?'ثبت خروج':'ثبت ورود')+'"><button class="qh a" '+(run?'data-act="out"':'data-act="in"')+' data-pid="'+p.id+'"><span class="qi">'+(run?QI.out:QI.in)+'</span><b>'+(run?'خروج':'ورود')+'</b><small>الان</small></button><button class="qh b" '+man+'><span class="qi">'+QI.edit+'</span><b>'+(run?'خروج':'ورود')+'</b><small>دستی</small></button></div>');
     T.push('<button class="qt" data-act="qleave" data-pid="'+p.id+'"><span class="qi qm">م</span><b>مرخصی امروز</b><small>با حقوق، کل روز</small></button>');
   }else T.push(tl(QI.job,'ثبت جلسه','تاریخ، عملیات و هزینه','data-act="newSess" data-pid="'+p.id+'"','pri'));
@@ -1367,6 +1367,9 @@ function nextNo(p,commit){
   else{code=0;seq=(S.settings.seq0||0)+1;if(commit)S.settings.seq0=seq}
   return{code,seq,no:pad(code)+'-'+String(seq).padStart(3,'0')};
 }
+function rndCalc(x,mode){mode=mode||S.settings.rnd||'near';const m=1000;let v=x;
+  if(mode==='near')v=Math.round(x/m)*m;else if(mode==='up')v=Math.ceil(x/m)*m;else if(mode==='down')v=Math.floor(x/m)*m;
+  return{v,adj:Math.round(v-x)}}
 function invCalc(d,ss){
   const rows=[];ss.forEach(x=>itemsOfSess(x).forEach(it=>rows.push({k:it.k||'svc',sess:true,desc:it.desc||x.title,qty:it.qty||0,unit:it.unit||'',price:it.price,total:it.total})));
   d.lines.forEach((l,i)=>rows.push(Object.assign({idx:i},l)));
@@ -1423,13 +1426,13 @@ function openInvoice(pid,keep){
     '<div class="acts"><button class="btn sm" data-act="ivAdd" data-k="item">+ افزودن ردیف</button></div><p class="mut">هر ردیف شرح و قیمت دارد؛ تعداد و واحد اختیاری است. اگر در هیچ ردیفی تعداد ننویسید، ستون‌های تعداد و واحد چاپ نمی‌شود. جمع همه‌ی ردیف‌ها پایین فاکتور می‌آید.</p>'+
     '<div class="g2">'+fld('نوع تخفیف',sel('iv-dt',[['pct','درصد'],['amt','مبلغ ثابت ('+unit()+')']],d.discType),'iv-dt')+fld('مقدار تخفیف','<input type="text" inputmode="decimal" id="iv-dv" data-money value="'+(dv?fmtNum(dv):'')+'" autocomplete="off">','iv-dv')+'</div>'+
     '<dl class="kv num"><dt>جمع ردیف‌ها</dt><dd id="iv-sub">'+money(c.sub)+'</dd><dt>تخفیف</dt><dd id="iv-da">'+(c.da?money(-c.da):'—')+'</dd><dt class="tot">مبلغ قابل پرداخت</dt><dd class="tot" id="iv-pay">'+money(c.pay)+'</dd></dl>'+
-    fld('تاریخ صدور فاکتور',jdateField('iv-date',d.date))+optsHTML(d,c.rows)+fld('یادداشت داخلی (روی فاکتور نمی‌آید)',inp('iv-note',d.note),'iv-note')+
+    fld('تاریخ صدور فاکتور',jdateField('iv-date',d.date))+fld('گرد کردن مبلغ نهایی',sel('iv-rnd',[['near','نزدیک‌ترین هزار ریال'],['up','به بالا'],['down','به پایین'],['off','بدون گرد کردن']],S.settings.rnd||'near'),'iv-rnd')+optsHTML(d,c.rows)+fld('یادداشت داخلی (روی فاکتور نمی‌آید)',inp('iv-note',d.note),'iv-note')+
     '<p class="mut">بعد از صدور، جلسه‌ها از حالت فاکتورنشده بیرون می‌آیند و «مبلغ قابل پرداخت» به مطالبات اضافه می‌شود. رنگ معوق از تاریخ صدور حساب می‌شود.</p>';
   openSheet('صدور فاکتور — '+p.name,body,[{label:'صدور فاکتور',cls:'pri',fn:()=>{
     invSync();const c2=invCalc(d,invSess(d));if(c2.pay<=0){toast('مبلغ قابل پرداخت صفر است');return false}
-    const n2=nextNo(p,true),sess=invSess(d),tf=titleFlags(c2.rows,d.tSvc,d.tGoods);
+    const RA=rndCalc(c2.pay,val('iv-rnd'));S.settings.rnd=val('iv-rnd')||'near';const n2=nextNo(p,true),sess=invSess(d),tf=titleFlags(c2.rows,d.tSvc,d.tGoods);
     const lines=c2.rows.map(r=>({k:r.sess?(r.k||'svc'):(r.qty>0?'item':'svc'),desc:r.desc,unit:r.unit||'',qty:r.qty||0,price:r.price||0,total:r.total,sess:!!r.sess}));
-    const j={id:uid(),pid,title:'فاکتور '+n2.no,no:n2.no,date:d.date,invoiceDate:d.date,amount:c2.pay,subtotal:c2.sub,discType:d.discType,disc:d.disc,discAmt:c2.da,lines,when:'',note:d.note.trim(),sessIds:sess.map(x=>x.id),bankId:d.bank||'',cur:d.cur,sub:d.sub||'',oId:!!d.oId,
+    const j={id:uid(),pid,title:'فاکتور '+n2.no,no:n2.no,date:d.date,invoiceDate:d.date,amount:RA.v,roundAdj:RA.adj,subtotal:c2.sub,discType:d.discType,disc:d.disc,discAmt:c2.da,lines,when:'',note:d.note.trim(),sessIds:sess.map(x=>x.id),bankId:d.bank||'',cur:d.cur,sub:d.sub||'',oId:!!d.oId,
       paper:d.paper||'auto',digits:d.digits||'',profId:d.profId||'',signId:d.signId||'',stampId:d.stampId||'',stampPos:d.stampPos||'',tSvc:tf.tS,tGoods:tf.tG};
     S.jobs.push(j);sess.forEach(x=>{x.invId=j.id});if(j.bankId)S.settings.lastBank=j.bankId;ui.ssel=[];ui.invDraft=null;saveS();render();toast('فاکتور '+fa(n2.no)+' صادر شد');setTimeout(()=>openInvoiceView(j.id),400)}}]);
 }
@@ -1464,14 +1467,14 @@ const famOf=k=>{const f=FONT_LIST.find(x=>x[0]===k);return f?f[2]:'Karmali'};
 const fontStackI=()=>'KarmaliNum, KarmaliLat, '+famOf(S.settings.font)+', Karmali, Tahoma, "Segoe UI", sans-serif';
 const paperOf=(j,n)=>j.paper==='A4'?'A4':j.paper==='A5'?'A5':(n<=4?'A5':'A4');
 const pickOf=(L,id,legacy)=>id!==undefined?(L||[]).find(x=>x.id===id)||null:(legacy?(L||[])[0]||null:null);
-async function drawInvoice(j){
+async function drawInvoice(j,force){
   await stampFonts();
   const li=src=>new Promise(ok=>{if(!src)return ok(null);const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src=src});
   const sset=S.settings,p=P(j.pid)||{name:'',clientId:''},cl=C(p.clientId)||{},bk=(sset.banks||[]).find(x=>x.id===j.bankId);
   const sl=j.profId===''?{}:((sset.profiles||[]).find(x=>x.id===j.profId)||(sset.profiles||[])[0]||sset.seller||{});
   const sgO=pickOf(sset.signs,j.signId,j.oSign),stO=pickOf(sset.stamps,j.stampId,j.oStamp);
   const imLogo=await li(LOGO_URI),imSign=await li(sgO&&sgO.img),imStamp=await li(stO&&stO.img),imId=j.oId?await li(sset.idcard):null;
-  const L=invLines(j).map(l=>Object.assign({},l,{desc:stripDate(l.desc)})),pp=paperOf(j,L.length),k=pp==='A5'?0.8:1,Wp=pp==='A5'?1240:1754,Hp=pp==='A5'?874:1240,DW=Wp/k,DH=Hp/k;
+  const L=invLines(j).map(l=>Object.assign({},l,{desc:stripDate(l.desc)})),pp=force||paperOf(j,L.length),k=pp==='A5'?0.8:1,Wp=pp==='A5'?1240:1754,Hp=pp==='A5'?874:1240,DW=Wp/k,DH=Hp/k;
   invOv=j.digits||null;
   try{
   const rial=j.cur!=='toman',U=rial?'ریال':'تومان',mv=r=>fa(sep(Math.round(rial?r:r/10)));
@@ -1501,7 +1504,7 @@ async function drawInvoice(j){
       if(i===1&&!hd&&lines){lines.forEach((t,kk)=>T(t,xr-14,y+h/2+(kk-(lines.length-1)/2)*36,{sz:26}))}
       else if(cells[i]!=null&&cells[i]!==''){T(cells[i],x0+w/2,y+h/2,{align:'center',sz:hd?25:26,wt:hd?800:400})}
       xr=x0}y+=h};
-  const F=440+(j.pro&&j.preAmt>0?48:0);
+  const F=440+(j.pro&&j.preAmt>0?48:0)+(!j.pro&&j.roundAdj?48:0);
   newPage();head(true);
   party(DW-M-bw,'فروشنده',sl.name,sl.phone,sl.addr);party(M,'خریدار',cl.name,cl.phone,cl.addr);y+=176;
   rowDraw(heads,56,true);
@@ -1510,7 +1513,7 @@ async function drawInvoice(j){
   rows.forEach((r,i)=>{const need=(i===rows.length-1)?F:60;if(y+r.h+need>DH-M){newPage();head(false);rowDraw(heads,56,true)}rowDraw(r.cells,r.h,false,r.lines)});
   if(y+F>DH-M){newPage();head(false)}
   y+=22;
-  const tw=560,rh=48,tr=[['جمع کل:',mv(sub)+' '+U,'#111',400]];if(da>0)tr.push(['تخفیف:',mv(da)+' '+U,'#c00000',700]);tr.push(['قابل پرداخت:',mv(j.amount)+' '+U,'#111',800]);if(j.pro&&j.preAmt>0)tr.push(['پیش‌پرداخت:',mv(j.preAmt)+' '+U,'#1a56a0',800]);
+  const tw=560,rh=48,tr=[['جمع کل:',mv(sub)+' '+U,'#111',400]];if(da>0)tr.push(['تخفیف:',mv(da)+' '+U,'#c00000',700]);if(!j.pro&&j.roundAdj)tr.push(['گرد کردن:',(j.roundAdj>0?'+ ':'− ')+mv(Math.abs(j.roundAdj))+' '+U,'#555',600]);tr.push(['قابل پرداخت:',mv(j.amount)+' '+U,'#111',800]);if(j.pro&&j.preAmt>0)tr.push(['پیش‌پرداخت:',mv(j.preAmt)+' '+U,'#1a56a0',800]);
   box(M,y,tw,tr.length*rh,1.5);cx.strokeStyle='#222';cx.lineWidth=1.5;for(let i=1;i<tr.length;i++){cx.beginPath();cx.moveTo(M,y+i*rh);cx.lineTo(M+tw,y+i*rh);cx.stroke()}
   tr.forEach((r,i)=>{const yy=y+i*rh;T(r[0],M+tw-14,yy+rh/2,{wt:800,sz:26,color:r[2]});T(r[1],M+14,yy+rh/2,{align:'left',wt:r[3],sz:i===tr.length-1?30:26,color:r[2]})});
   const words=numWords(rial?j.amount:j.amount/10)+' '+U;
@@ -1534,6 +1537,7 @@ async function drawInvoice(j){
   if(pages.length>1)pages.forEach((pg,i)=>{const c2=pg.getContext('2d');c2.direction='rtl';c2.textBaseline='middle';c2.font='400 20px '+FN;c2.fillStyle='#888';c2.textAlign='center';c2.fillText('صفحه '+fa(i+1)+' از '+fa(pages.length),DW/2,DH-24)});
   {const c3=pages[pages.length-1].getContext('2d');c3.save();c3.direction='rtl';c3.textBaseline='middle';c3.globalAlpha=0.5;const tx='ساخته‌شده با کارمالی';c3.font='400 19px '+FN;const tw3=c3.measureText(tx).width,lh=30,lw3=imLogo?lh*430/275:0,tot=tw3+(imLogo?lw3+10:0),x0=DW-M-tot;
     c3.fillStyle='#6b7480';c3.textAlign='right';c3.fillText(tx,x0+tot,DH-26);if(imLogo)c3.drawImage(imLogo,x0,DH-26-lh/2,lw3,lh);c3.restore()}
+  if(!force&&pp==='A5'&&j.paper!=='A5'&&pages.length>1)return await drawInvoice(j,'A4');
   return{pages,W:Wp,HT:Hp,paper:pp};
   }finally{invOv=null}
 }
@@ -1566,6 +1570,7 @@ function invReport(j){
   const L=invLines(j),rows=L.map((l,i)=>[fa(i+1),stripDate(l.desc),l.unit||'—',l.qty?fmtD(l.qty):'—',l.price?{m:l.price}:'—',{m:l.total}]);
   const sum=[['جمع ردیف‌ها',{m:j.subtotal==null?j.amount:j.subtotal}]];
   if(j.discAmt>0)sum.push(['تخفیف'+(j.discType==='pct'?' ('+fa(j.disc)+' درصد)':''),{m:-j.discAmt}]);
+  if(j.roundAdj)sum.push(['گرد کردن',{m:j.roundAdj}]);
   sum.push(['مبلغ قابل پرداخت',{m:j.amount}]);
   return{title:'فاکتور شماره‌ی '+fa(j.no||''),sub:fmtJs(j.invoiceDate)+' · '+esc(clientName(p.clientId)),meta,sum,file:'فاکتور-'+(j.no||j.id),
     tables:[{name:'ردیف‌های فاکتور',head:['ردیف','شرح','واحد','تعداد','قیمت واحد ('+unit()+')','مبلغ ('+unit()+')'],rows}]};
@@ -1573,7 +1578,7 @@ function invReport(j){
 function invLinesHTML(j){
   if(!j.lines)return '<ul class="sl">'+SS().filter(x=>x.invId===j.id).map(x=>'<li><span>'+fmtJ(x.date,false)+' — '+esc(x.title)+'</span><b class="num">'+money(x.amount,false)+'</b></li>').join('')+'</ul>';
   return '<ul class="sl">'+j.lines.map((l,i)=>'<li><span>'+fa(i+1)+'. '+esc(l.desc)+(l.k==='item'&&l.qty?' <small class="mut">('+fa(fmtD(l.qty))+' '+esc(l.unit||'')+(l.price?' × '+money(l.price,false):'')+')</small>':'')+'</span><b class="num">'+money(l.total,false)+'</b></li>').join('')+'</ul>'+
-   '<dl class="kv num"><dt>جمع ردیف‌ها</dt><dd>'+money(j.subtotal)+'</dd>'+(j.discAmt>0?'<dt>تخفیف'+(j.discType==='pct'?' ('+fa(j.disc)+' درصد)':'')+'</dt><dd>'+money(-j.discAmt)+'</dd>':'')+'<dt class="tot">مبلغ قابل پرداخت</dt><dd class="tot">'+money(j.amount)+'</dd></dl>';
+   '<dl class="kv num"><dt>جمع ردیف‌ها</dt><dd>'+money(j.subtotal)+'</dd>'+(j.discAmt>0?'<dt>تخفیف'+(j.discType==='pct'?' ('+fa(j.disc)+' درصد)':'')+'</dt><dd>'+money(-j.discAmt)+'</dd>':'')+(j.roundAdj?'<dt>گرد کردن</dt><dd>'+money(j.roundAdj)+'</dd>':'')+'<dt class="tot">مبلغ قابل پرداخت</dt><dd class="tot">'+money(j.amount)+'</dd></dl>';
 }
 function cancelInvoice(jid){
   const j=S.jobs.find(x=>x.id===jid);if(!j)return;
@@ -1842,7 +1847,76 @@ function finalReport(p){
     sum:[['جمع مطالبات',{m:t.earned}],['دریافتی تخصیص‌یافته',{m:t.paid}],['مانده‌ی طلب',{m:Math.max(0,t.balance)}],['مساعده‌ی مصرف‌نشده',{m:t.pool}]],file:'گزارش-کامل-'+p.name,
     tables:[{name:'مطالبات',head:['شرح','مطالبه ('+unit()+')','دریافتی','مانده','وضعیت'],rows:its.map(i=>[i.label,{m:i.earned},{m:i.paid},{m:Math.max(0,i.earned-i.paid)},i.st.text+(i.st.dtext?' — '+i.st.dtext:'')])},{name:'واریزی‌ها',head:['تاریخ','عنوان','حساب','مبلغ ('+unit()+')'],rows:pays}]};
 }
+/* ---- ۱٫۱۹: گزارش کارکرد/مالی جدا و نمای کلی ---- */
+const RC_TITLE={work:' — فقط کارکرد',money:' — فقط مالی'};
+function filterReport(r,cont){
+  if(!r||!cont||cont==='both')return r;
+  const un=unit(),isM=v=>v&&typeof v==='object'&&v.m!=null,out=Object.assign({},r);
+  const wk=t=>/کارکرد روزانه|جلسه‌های ماه|^جلسه‌ها$|کارکرد ماهانه|کارکرد سالانه/.test(t.name);
+  const fin=t=>/واریزی|مطالبات|حقوق ماه‌های|کارها و فاکتورها|^فاکتورها$|تراز|مالی/.test(t.name);
+  if(cont==='work'){
+    out.sum=r.sum.filter(x=>!isM(x[1]));
+    out.tables=(r.tables||[]).filter(t=>!fin(t)||wk(t)).map(t=>{
+      const keep=t.head.map((h,i)=>!(h.indexOf('('+un+')')>=0||/^(دریافتی|مانده|وضعیت|فاکتور|مطالبه|پرداخت‌شده|بدهکار|بستانکار)/.test(h)||t.rows.some(row=>isM(row[i]))));
+      return{name:t.name,head:t.head.filter((h,i)=>keep[i]),rows:t.rows.map(row=>row.filter((c,i)=>keep[i]))}});
+    out.meta=r.meta.filter(x=>!/حقوق|نرخ|مبلغ/.test(String(x[0])));
+  }else{
+    out.sum=r.sum.filter(x=>isM(x[1]));
+    out.tables=(r.tables||[]).filter(t=>!wk(t)||fin(t));
+  }
+  out.title=r.title+RC_TITLE[cont];out.file=(r.file||'گزارش')+(cont==='work'?'-کارکرد':'-مالی');
+  return out}
+function ovData(p){
+  const M={},key=iso=>{const j=toJ(iso);return j.jy+'-'+pad(j.jm)},g=k=>M[k]||(M[k]={d:0,h:0,s:0,e:0,p:0});
+  itemsOf(p).forEach(i=>{const k=i.kind==='month'?i.key:key(i.sort),m=g(k);m.e+=i.earned;
+    if(i.kind==='month'&&i.mc){m.d+=i.mc.rows.filter(r=>r.worked>0).length;m.h+=i.mc.T.worked||0}});
+  if(p.type==='invoice')SS().filter(s=>s.pid===p.id).forEach(s=>{g(key(s.date)).s++});
+  S.pays.filter(x=>x.pid===p.id&&!x.fromAdv).forEach(x=>{g(key(x.date)).p+=x.amount});
+  return M}
+const balTxt=b=>b>1?'بستانکار':b<-1?'بدهکار':'تسویه';
+function overviewReport(scope,cont,brk,yr){
+  const un=unit();let ps,subj;
+  if(scope==='all'){ps=S.projects.slice();subj='همه‌ی فعالیت‌ها'}
+  else if(String(scope).indexOf('c:')===0){const c=C(scope.slice(2));ps=S.projects.filter(p=>p.clientId===scope.slice(2));subj='کارفرما: '+(c?c.name:'')}
+  else{const p=P(scope);ps=p?[p]:[];subj=p?p.name:''}
+  const showW=cont!=='money',showM=cont!=='work',tables=[],tot={e:0,p:0},sumRows=[];let dAll=0,hAll=0,sAll=0;
+  const ok=k=>!yr||String(k).split('-')[0]===String(yr);
+  const sumT={name:'خلاصه‌ی فعالیت‌ها',head:['فعالیت','مدل'].concat(showW?['روز حضور','ساعت حضور','جلسه']:[]).concat(showM?['مطالبه ('+un+')','دریافتی ('+un+')','مانده ('+un+')','وضعیت']:[]),rows:[]};
+  const comb={};
+  ps.forEach(p=>{
+    const M=ovData(p),keys=Object.keys(M).filter(ok).sort();if(!keys.length)return;
+    let a={d:0,h:0,s:0,e:0,p:0};keys.forEach(k=>{['d','h','s','e','p'].forEach(f=>a[f]+=M[k][f]);const c=comb[k]||(comb[k]={e:0,p:0});c.e+=M[k].e;c.p+=M[k].p});
+    dAll+=a.d;hAll+=a.h;sAll+=a.s;tot.e+=a.e;tot.p+=a.p;
+    const bal=a.e-a.p;
+    sumT.rows.push([p.name,TYPE[p.type]].concat(showW?[p.type==='invoice'?'—':fa(fmtD(a.d)),p.type==='invoice'?'—':fa(fmtD(a.h)),p.type==='invoice'?fa(a.s):'—']:[]).concat(showM?[{m:a.e},{m:a.p},{m:Math.abs(bal)},balTxt(bal)]:[]));
+    if(brk==='total')return;
+    const head=[brk==='year'?'سال':'ماه'].concat(showW?(p.type==='invoice'?['جلسه']:['روز حضور','ساعت حضور']):[]).concat(showM?['مطالبه ('+un+')','دریافتی ('+un+')','مانده تجمعی ('+un+')','وضعیت']:[]);
+    const rows=[],yrs={};let cum=0;
+    keys.forEach(k=>{const m=M[k],y=k.split('-')[0];cum+=m.e-m.p;const Y=yrs[y]||(yrs[y]={d:0,h:0,s:0,e:0,p:0,cum:0});['d','h','s','e','p'].forEach(f=>Y[f]+=m[f]);Y.cum=cum;
+      if(brk==='month')rows.push([JM[(+k.split('-')[1])-1]+' '+fa(y)].concat(showW?(p.type==='invoice'?[fa(m.s)]:[fa(fmtD(m.d)),fa(fmtD(m.h))]):[]).concat(showM?[{m:m.e},{m:m.p},{m:Math.abs(cum)},balTxt(cum)]:[]))});
+    Object.keys(yrs).forEach(y=>{const Y=yrs[y];rows.push([(brk==='month'?'جمع سال ':'')+fa(y)].concat(showW?(p.type==='invoice'?[fa(Y.s)]:[fa(fmtD(Y.d)),fa(fmtD(Y.h))]):[]).concat(showM?[{m:Y.e},{m:Y.p},{m:Math.abs(Y.cum)},balTxt(Y.cum)]:[]))});
+    if(brk==='month'&&Object.keys(yrs).length>1||brk==='year')rows.push(['جمع کل فعالیت'].concat(showW?(p.type==='invoice'?[fa(a.s)]:[fa(fmtD(a.d)),fa(fmtD(a.h))]):[]).concat(showM?[{m:a.e},{m:a.p},{m:Math.abs(bal)},balTxt(bal)]:[]));
+    tables.push({name:p.name+' — '+TYPE[p.type],head,rows})});
+  if(showM&&ps.length>1&&brk!=='total'){
+    let cum=0;const ks=Object.keys(comb).sort(),rows=[];
+    if(brk==='month')ks.forEach(k=>{cum+=comb[k].e-comb[k].p;rows.push([JM[(+k.split('-')[1])-1]+' '+fa(k.split('-')[0]),{m:comb[k].e},{m:comb[k].p},{m:Math.abs(cum)},balTxt(cum)])});
+    else{const ys={};ks.forEach(k=>{const y=k.split('-')[0],Y=ys[y]||(ys[y]={e:0,p:0});Y.e+=comb[k].e;Y.p+=comb[k].p});let c2=0;Object.keys(ys).forEach(y=>{c2+=ys[y].e-ys[y].p;rows.push([fa(y),{m:ys[y].e},{m:ys[y].p},{m:Math.abs(c2)},balTxt(c2)])})}
+    tables.unshift({name:'مجموع مالی همه‌ی فعالیت‌ها',head:[brk==='year'?'سال':'ماه','مطالبه ('+un+')','دریافتی ('+un+')','مانده تجمعی ('+un+')','وضعیت'],rows})}
+  tables.unshift(sumT);
+  const bal=tot.e-tot.p;
+  const meta=[['دامنه',subj],['بازه',yr?fa(yr):'همه‌ی سال‌ها'],['تفکیک',brk==='month'?'ماه به ماه':brk==='year'?'سال به سال':'جمع کل']];
+  const sum=[];
+  if(showW){sum.push(['جمع روز حضور',fa(fmtD(dAll))]);sum.push(['جمع ساعت حضور',fa(fmtD(hAll))]);if(sAll)sum.push(['جمع جلسه‌ها',fa(sAll)])}
+  if(showM){sum.push(['جمع مطالبات',{m:tot.e}]);sum.push(['جمع دریافتی',{m:tot.p}]);sum.push([balTxt(bal),{m:Math.abs(bal)}])}
+  return{title:'نمای کلی '+subj+(RC_TITLE[cont]||''),sub:esc(subj)+(yr?' · سال '+fa(yr):''),meta,sum,tables,file:'نمای-کلی-'+subj+(cont==='work'?'-کارکرد':cont==='money'?'-مالی':'')}}
+function ovYears(scope){
+  let ps=scope==='all'?S.projects:String(scope).indexOf('c:')===0?S.projects.filter(p=>p.clientId===scope.slice(2)):S.projects.filter(p=>p.id===scope);
+  const ys={};ps.forEach(p=>Object.keys(ovData(p)).forEach(k=>{ys[k.split('-')[0]]=1}));return Object.keys(ys).sort()}
 function buildReport(){
+  const rc=ui.rcont||'both';
+  if(ui.rmode==='over'||!P(ui.rpid))return overviewReport(ui.rpid||'all',rc,ui.rbrk||'month',ui.ryear||'');
+  return filterReport(buildReport0(),rc)}
+function buildReport0(){
   const p=P(ui.rpid);if(!p)return null;
   if(ui.rmode==='final')return finalReport(p);
   if(ui.rmode==='range'){if(!ui.rfrom)rangeBar();return rangeReport(p,ui.rfrom,ui.rto)}
@@ -1856,11 +1930,15 @@ function reportHTML(r){
 }
 function reportView(){
   if(!S.projects.length)return empty('فعالیتی برای گزارش نیست.');
-  if(!P(ui.rpid))ui.rpid=S.projects[0].id;
+  if(!P(ui.rpid)&&ui.rpid!=='all'&&String(ui.rpid||'').indexOf('c:')!==0)ui.rpid=S.projects[0].id;
   const p=P(ui.rpid),r=buildReport();
-  let h='<div class="card"><div class="fld"><label for="selR">فعالیت</label><select id="selR" data-sel="rpid">'+S.projects.map(x=>'<option value="'+x.id+'"'+(x.id===p.id?' selected':'')+'>'+esc(x.name)+(x.closed?' (بسته)':'')+'</option>').join('')+'</select></div>'+
+  let h='<div class="card"><div class="fld"><label for="selR">فعالیت</label><select id="selR" data-sel="rpid"><option value="all"'+(ui.rpid==='all'?' selected':'')+'>همه‌ی فعالیت‌ها</option>'+S.clients.filter(c=>S.projects.some(q=>q.clientId===c.id)).map(c=>'<option value="c:'+c.id+'"'+(ui.rpid==='c:'+c.id?' selected':'')+'>کارفرما: '+esc(c.name)+'</option>').join('')+S.projects.map(x=>'<option value="'+x.id+'"'+(x.id===ui.rpid?' selected':'')+'>'+esc(x.name)+(x.closed?' (بسته)':'')+'</option>').join('')+'</select></div>'+
     '<div class="acts"><button class="btn sm '+(ui.rmode==='month'?'pri':'')+'" data-act="rmode" data-m="month">گزارش ماهانه</button><button class="btn sm '+(ui.rmode==='range'?'pri':'')+'" data-act="rmode" data-m="range">بازه‌ی دلخواه</button><button class="btn sm '+(ui.rmode==='final'?'pri':'')+'" data-act="rmode" data-m="final">گزارش کامل فعالیت</button></div>'+(ui.rmode==='range'?rangeBar():'')+
-    (ui.rmode==='month'?'<div class="ml"><button class="btn sm" data-act="rprev">قبلی ›</button><span class="t">'+monthTitle(ui.rjy,ui.rjm)+'</span><button class="btn sm" data-act="rnext">‹ بعدی</button></div>':'')+
+    (ui.rmode==='month'&&p?'<div class="ml"><button class="btn sm" data-act="rprev">قبلی ›</button><span class="t">'+monthTitle(ui.rjy,ui.rjm)+'</span><button class="btn sm" data-act="rnext">‹ بعدی</button></div>':'')+
+    (()=>{const isOv=ui.rmode==='over'||!p,seg=(k,cur,opts)=>'<div class="acts">'+opts.map(o=>'<button class="btn sm '+(cur===o[0]?'pri':'')+'" data-act="rset" data-k="'+k+'" data-v="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>';
+      return seg('rcont',ui.rcont||'both',[['both','کارکرد و مالی'],['work','فقط کارکرد'],['money','فقط مالی']])+
+      '<div class="acts"><button class="btn sm '+(isOv?'pri':'')+'" data-act="rmode" data-m="over">نمای کلی (ماه / سال / کل)</button></div>'+
+      (isOv?seg('rbrk',ui.rbrk||'month',[['month','ماه به ماه'],['year','سال به سال'],['total','جمع کل']])+'<div class="fld"><label for="selY">سال</label><select id="selY" data-sel="ryear"><option value="">همه‌ی سال‌ها</option>'+ovYears(ui.rpid||'all').map(y=>'<option value="'+y+'"'+(String(ui.ryear)===y?' selected':'')+'>'+fa(y)+'</option>').join('')+'</select></div>':'')})()+
     '<div class="acts"><button class="btn pri" data-act="xlsx">خروجی اکسل</button><button class="btn pri" data-act="pdf">خروجی PDF</button></div></div>';
   h+='<div class="paper" id="paper">'+reportHTML(r)+'</div>';
   return h;
@@ -1882,8 +1960,14 @@ function projectsView(){
   return h;
 }
 /* ---- version + what is new ---- */
-const APP_VER='1.18.0';
+const APP_VER='1.19.0';
 const VERS=[
+ {v:'1.19.0',t:'ثبت دستی ساده‌تر، گزارش‌های جدا و گرد کردن فاکتور',items:[
+  'ورود دستی و خروج دستی (اقدام سریع) فقط یک پنجرهٔ کوچک با ساعت باز می‌کند؛ ساعت پیش‌فرض الان است و کار «در جریان» می‌ماند.',
+  'پیش‌فاکتور و فاکتور: اگر روی کاغذ A5 به یک صفحه جا نشد، خودکار به A4 می‌رود.',
+  'گزارش‌ها گزینهٔ «کارکرد و مالی / فقط کارکرد / فقط مالی» دارند؛ در حالت فقط کارکرد هیچ مبلغی نمی‌آید.',
+  'گزارش تازهٔ «نمای کلی»: همهٔ فعالیت‌ها یا همهٔ فعالیت‌های یک کارفرما، ماه به ماه، سال به سال یا جمع کل، با وضعیت بستانکار و بدهکار.',
+  'فاکتور نهایی: مبلغ قابل پرداخت به نزدیک‌ترین هزار ریال (یا بالا، پایین، بدون گرد کردن) گرد می‌شود و اختلاف در یک خط روی فاکتور دیده می‌شود.']},
  {v:'1.18.0',t:'کسورات و بازپرداخت',items:[
   'دکمه‌ی تازه‌ی «کسورات و بازپرداخت» در بخش مالی (برای فعالیت‌های ثابت، توافقی و قانون کار).',
   'مساعده: بعد از ثبت، می‌توانید کسر کامل از اولین حقوق یا تقسیط در چند ماه (حتی از ماه دوم) را انتخاب کنید. قسط هر ماه خودکار ثبت می‌شود و از اعتبار مساعده کم می‌شود.',
@@ -2308,6 +2392,26 @@ function render(){
 }
 
 /* ---- actions ---- */
+function quickTime(pid,kind){
+  const p=P(pid);if(!guard(p))return;const t=todayISO();
+  if(kind==='in'){
+    if(runningRec(pid)){toast('ورود قبلی هنوز خروج ندارد');return}
+    const ex=dayOf(pid,t);if(ex&&ex.in){openDay(pid,t);toast('امروز قبلاً ثبت شده؛ ویرایش کنید');return}
+    openSheet('ثبت ورود دستی','<p class="mut">فقط ساعت ورود را بنویسید. کار «در جریان» می‌ماند و خروج را بعداً ثبت می‌کنید.</p>'+fld('ساعت ورود',timeField('qt-t',fmtT(nowMin())),'qt-t'),[{label:'ذخیره',cls:'pri',fn:()=>{
+      const v=val('qt-t');if(!v){toast('ساعت را وارد کنید');return false}
+      if(toM(v)>nowMin()+1){toast('ساعت ورود از الان دیرتر است');return false}
+      if(runningRec(pid)){toast('ورود قبلی هنوز خروج ندارد');return false}
+      const e2=dayOf(pid,t),rec=e2||{id:uid(),pid,date:t,lunch:p.lunch,leaveH:0,leaveType:'paid'};
+      rec.in=v;rec.out=null;rec.src='manual';if(!e2)S.days.push(rec);saveS();render();toast('ورود ثبت شد ✓')}}]);
+  }else{
+    const r=runningRec(pid);if(!r){toast('ورودِ بدون خروج پیدا نشد');return}
+    openSheet('ثبت خروج دستی','<p class="mut">ورودِ باز: '+fmtJs(r.date)+' ساعت '+fa(r.in)+'. فقط ساعت خروج را بنویسید.</p>'+fld('ساعت خروج',timeField('qt-t',fmtT(nowMin())),'qt-t')+'<label class="chk"><input type="checkbox" id="qt-next">خروج در روز بعد است (شیفت شبانه یا ۲۴ ساعته)</label>',[{label:'ذخیره',cls:'pri',fn:()=>{
+      const v=val('qt-t'),nx=$('#qt-next').checked;if(!v){toast('ساعت را وارد کنید');return false}
+      if(!nx&&toM(v)<=toM(r.in)){toast('خروج قبل از ورود است؛ اگر شیفت شبانه است «روز بعد» را بزنید');return false}
+      if(!nx&&r.date===t&&toM(v)>nowMin()+1){toast('ساعت خروج از الان دیرتر است');return false}
+      r.out=v;r.next=nx||undefined;saveS();render();toast('خروج ثبت شد ✓')}}]);
+  }
+}
 function checkIn(p,src){
   if(!guard(p))return;const t=todayISO();
   if(runningRec(p.id)){toast('ورود قبلی هنوز خروج ندارد');return}
@@ -2823,7 +2927,7 @@ const H={
     else if(ui.tab==='prefs'&&ui.hd>0){ui.after=d.tab;history.go(-ui.hd);return}
     else ui.tab=d.tab;
     render();window.scrollTo(0,0)},
-  in:d=>checkIn(P(d.pid)),out:d=>checkOut(P(d.pid)),
+  in:d=>checkIn(P(d.pid)),out:d=>checkOut(P(d.pid)),qtime:d=>quickTime(d.pid,d.k),
   day:d=>{
     if(Date.now()-(ui.supClick||0)<450)return;
     if(ui.sel){if(d.iso<=todayISO()){if(ui.sel.set.has(d.iso))ui.sel.set.delete(d.iso);else ui.sel.set.add(d.iso);bulkSync()}else toast('برای روزهای آینده انتخاب دسته‌ای نیست');return}
@@ -2852,7 +2956,7 @@ const H={
   leave:d=>setLeave(d.pid,d.iso,d.t),
   mprev:()=>{shiftM(ui,-1,'jy','jm');render()},mnext:()=>{shiftM(ui,1,'jy','jm');render()},
   rprev:()=>{shiftM(ui,-1,'rjy','rjm');render()},rnext:()=>{shiftM(ui,1,'rjy','rjm');render()},
-  rmode:d=>{ui.rmode=d.m;render()},
+  rmode:d=>{ui.rmode=d.m;if(d.m==='over'&&!ui.rpid)ui.rpid='all';render()},rset:d=>{ui[d.k]=d.v;render()},
   gotoDays:d=>{ui.tab='days';ui.pid=d.pid;ui.jy=+d.jy;ui.jm=+d.jm;render();window.scrollTo(0,0)},
   item:d=>{if(Date.now()-(ui.supClick||0)<700)return;openItem(d.k,d.pid,d.key)},
   newPay:d=>openPay({pid:d.pid||null}),plans:d=>openPlans(d.pid),plEdit:d=>{const pl=PLN().find(x=>x.id===d.id);if(pl)openPlanForm(pl.pid,pl.kind,pl.id)},
@@ -2891,7 +2995,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
   const s=e.target.closest('[data-sel]');
-  if(s){const k=s.dataset.sel;if(k==='pid')ui.pid=s.value;else if(k==='mpid')ui.mpid=s.value;else if(k==='rpid')ui.rpid=s.value;else if(k==='qpid')ui.qpid=s.value;if(k==='pid')ui.sel=null;render();return}
+  if(s){const k=s.dataset.sel;if(k==='pid')ui.pid=s.value;else if(k==='mpid')ui.mpid=s.value;else if(k==='rpid')ui.rpid=s.value;else if(k==='qpid')ui.qpid=s.value;else if(k==='ryear')ui.ryear=s.value;if(k==='pid')ui.sel=null;render();return}
   if(e.target.id&&e.target.id.indexOf('rg-')===0){ui.rfrom=jdateVal('rg-from');ui.rto=jdateVal('rg-to');render();return}
   if(e.target.id==='restoreFile'){const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!o||!o.projects)throw 0;
     confirmSheet('اطلاعات فعلی با این نسخه‌ی پشتیبان جایگزین شود؟','جایگزین شود',()=>{S=o;S.settings=Object.assign(defaultSettings(),S.settings||{});saveS();render();toast('بازیابی شد');return true})}catch(x){toast('فایل پشتیبان معتبر نیست')}};rd.readAsText(f)}
@@ -3102,7 +3206,7 @@ function openProStatus(id){
 function proConvert(id){
   const q=PQ().find(x=>x.id===id);if(!q)return;const p=P(q.pid);if(!guard(p))return;
   confirmSheet('پیش‌فاکتور «'+esc(q.no)+'» به فاکتور تبدیل شود؟ فاکتور با شماره‌ی بعدی و تاریخ امروز صادر می‌شود و مبلغ آن به مطالبات اضافه می‌شود.','تبدیل شود',()=>{
-    const n2=nextNo(p,true),j={id:uid(),pid:q.pid,title:'فاکتور '+n2.no,no:n2.no,date:todayISO(),invoiceDate:todayISO(),amount:q.amount,subtotal:q.subtotal,discType:q.discType,disc:q.disc,discAmt:q.discAmt,lines:q.lines.map(l=>Object.assign({},l)),when:'',note:q.note||'',sessIds:[],fromPro:q.id,proNo:q.no,
+    const RC=rndCalc(q.amount),n2=nextNo(p,true),j={id:uid(),pid:q.pid,title:'فاکتور '+n2.no,no:n2.no,date:todayISO(),invoiceDate:todayISO(),amount:RC.v,roundAdj:RC.adj,subtotal:q.subtotal,discType:q.discType,disc:q.disc,discAmt:q.discAmt,lines:q.lines.map(l=>Object.assign({},l)),when:'',note:q.note||'',sessIds:[],fromPro:q.id,proNo:q.no,
       bankId:q.bankId||'',cur:q.cur,sub:q.sub||'',oId:!!q.oId,paper:q.paper||'auto',digits:q.digits||'',profId:q.profId||'',signId:q.signId||'',stampId:q.stampId||'',stampPos:q.stampPos||'',sname:q.sname!==false,tSvc:q.tSvc,tGoods:q.tGoods};
     S.jobs.push(j);q.status='converted';q.convertedTo=j.id;saveS();render();toast('فاکتور '+fa(j.no)+' صادر شد');setTimeout(()=>openInvoiceView(j.id),400);return true});
 }
