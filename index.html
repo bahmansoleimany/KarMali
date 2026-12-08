@@ -2002,15 +2002,19 @@ function cbPack(pid,kind,jy,jm,jobId){
 function cbSendSheet(){
   const c=cbCfg();if(!c.code){toast('اول کد همکاری را بسازید');return}
   const ps=S.projects.filter(p=>!p.closed||true);if(!ps.length){toast('فعالیتی ثبت نشده');return}
-  const tj=todayJ(),ms=[];let y=tj.jy,m=tj.jm;for(let i=0;i<12;i++){ms.push([y+'-'+m,JM[m-1]+' '+fa(y)]);m--;if(m<1){m=12;y--}}
+  const tj=todayJ();
+  const hasW=(pid,y,m)=>{const a=fromJ(y,m,1),b=fromJ(y,m,jmLen(y,m));return S.days.some(d=>d.pid===pid&&d.date>=a&&d.date<=b&&(d.in||d.leaveH))};
+  const yrs=[];for(let y=tj.jy;y>=tj.jy-4;y--)yrs.push([y,fa(y)]);
+  const mOpts=(pid,y)=>JM.map((n,i)=>'<option value="'+(i+1)+'"'+(hasW(pid,y,i+1)?'':' disabled')+'>'+n+(hasW(pid,y,i+1)?'':' — بدون کارکرد')+'</option>').join('');
   const invOf=pid=>S.jobs.filter(j=>j.pid===pid&&j.no);
   const body=fld('فعالیت',sel('cs-p',ps.map(p=>[p.id,p.name+(p.type==='invoice'?' (فاکتوری)':'')]),ps[0].id),'cs-p')+
-    '<div id="cs-wm">'+fld('ماه',sel('cs-m',ms,ms[0][0]),'cs-m')+'</div><div id="cs-wi" hidden>'+fld('فاکتور',sel('cs-i',[['','—']],''),'cs-i')+'</div><p class="mut" id="cs-note"></p>';
-  const sync=()=>{const p=S.projects.find(x=>x.id===val('cs-p'));if(!p)return;const inv=p.type==='invoice';$('#cs-wm').hidden=inv;$('#cs-wi').hidden=!inv;
+    '<div id="cs-wm"><div class="r2">'+fld('سال',sel('cs-y',yrs,tj.jy),'cs-y')+fld('ماه','<select id="cs-m"></select>','cs-m')+'</div></div><div id="cs-wi" hidden>'+fld('فاکتور',sel('cs-i',[['','—']],''),'cs-i')+'</div><p class="mut" id="cs-note"></p>';
+  const sync=(e)=>{const p=S.projects.find(x=>x.id===val('cs-p'));if(!p)return;const inv=p.type==='invoice';$('#cs-wm').hidden=inv;$('#cs-wi').hidden=!inv;
+    if(!inv&&(!e||!e.target||e.target.id!=='cs-m')){const y=+val('cs-y'),keep=+val('cs-m');$('#cs-m').innerHTML=mOpts(p.id,y);const pick=[keep,tj.jm,12,11,10,9,8,7,6,5,4,3,2,1].find(m=>m&&hasW(p.id,y,m));if(pick)$('#cs-m').value=String(pick)}
     if(inv){const L=invOf(p.id);$('#cs-i').innerHTML=L.length?L.map(j=>'<option value="'+j.id+'">'+esc(j.no)+' — '+money(j.amount)+'</option>').join(''):'<option value="">فاکتور صادرشده‌ای نیست</option>'}};
   const mk=()=>{const p=S.projects.find(x=>x.id===val('cs-p'));if(!p)return null;
     if(p.type==='invoice'){const id=val('cs-i');if(!id){toast('فاکتوری برای ارسال نیست');return null}return cbPack(p.id,'invoice',0,0,id)}
-    const [y,m]=val('cs-m').split('-').map(Number);return cbPack(p.id,'work',y,m)};
+    const y=+val('cs-y'),m=+val('cs-m');if(!m||!hasW(p.id,y,m)){toast('این ماه کارکردی ندارد');return null}return cbPack(p.id,'work',y,m)};
   openSheet('ارسال به کارفرما',body,[
     {label:'ساخت فایل',cls:'pri',fn:()=>{const k=mk();if(!k)return false;const o=k.obj;const nm='karmali-send-'+c.code+'-'+(o.kind==='work'?o.month.jy+'-'+pad(o.month.jm):'inv-'+o.invoice.no)+'.json';saveFile(nm,k.json)}},
     {label:'کپی متن',fn:()=>{const k=mk();if(!k)return false;copyText('KRM1.'+cbB64(k.json))}}]);
