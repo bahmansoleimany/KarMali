@@ -723,7 +723,7 @@ function catOf(p,iso){
 function earlyRaw(p,d,cat){if(cat!=='work'||!d||!d.in||!p.stdIn)return 0;const e=toM(p.stdIn)-toM(d.in);return e>=15&&e<=180?e:0}
 function earlyCut(p,d,cat){const mode=p.earlyMode||'always';if(mode==='always')return 0;const e=earlyRaw(p,d,cat);if(!e)return 0;return(mode==='ask'&&d.early==='yes')?0:e}
 function dayCalc(p,d,cat,nowM){
-  if(!d.in)return{worked:0,dayH:0,nightH:0,weighted:0,running:false,otH:0,offH:0};
+  if(!d.in)return{worked:0,dayH:0,nightH:0,weighted:0,u1:0,u2:0,u3:0,running:false,otH:0,offH:0};
   let out=d.out,running=false;
   if(!out){running=true;out=nowM!=null?fmtT(nowM):d.in}
   const inM=toM(d.in)+earlyCut(p,d,cat);let total=toM(out)-inM;
@@ -1960,8 +1960,76 @@ function projectsView(){
   return h;
 }
 /* ---- version + what is new ---- */
-const APP_VER='1.19.0';
+
+/* ---- ۱٫۲۰: کد همکاری و ارسال به کارفرما ---- */
+const CB_L={'ا':'A','آ':'A','ب':'B','پ':'P','ت':'T','ث':'S','ج':'J','چ':'C','ح':'H','خ':'K','د':'D','ذ':'Z','ر':'R','ز':'Z','ژ':'J','س':'S','ش':'S','ص':'S','ض':'Z','ط':'T','ظ':'Z','ع':'A','غ':'G','ف':'F','ق':'Q','ک':'K','ك':'K','گ':'G','ل':'L','م':'M','ن':'N','و':'V','ه':'H','ی':'Y','ي':'Y','ئ':'Y'};
+function cbHash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h>>>0}
+function cbLetters(name){
+  const w=String(name||'').replace(/[‌‍]/g,' ').split(/\s+/).filter(Boolean).map(x=>x.split('').map(c=>CB_L[c]||(/[A-Za-z]/.test(c)?c.toUpperCase():'')).join('')).filter(Boolean);
+  let L='';
+  if(w.length>=2)L=w[0][0]+w[w.length-1].slice(0,2);else if(w.length===1)L=w[0].slice(0,3);
+  while(L.length<3)L+='X';
+  return L.slice(0,3)}
+function cbCheck(L,num){let s=0;const t=L+num;for(let i=0;i<t.length;i++)s+=t.charCodeAt(i)*(i+1);return s%10}
+function cbMake(name,seed){const L=cbLetters(name),n=String(1000+cbHash(L+'|'+String(name||'').trim()+'|'+seed)%9000);return L+'-'+n+'-'+cbCheck(L,n)}
+function cbValid(code){const m=/^([A-Z]{3})-(\d{4})-(\d)$/.exec(String(code||'').trim().toUpperCase());return !!m&&cbCheck(m[1],m[2])===+m[3]}
+function cbSum(o){return cbHash(JSON.stringify(o)).toString(36)}
+function cbB64(s){return btoa(unescape(encodeURIComponent(s)))}
+function cbCfg(){if(!S.settings.collab)S.settings.collab={name:'',seed:'',code:''};return S.settings.collab}
+function spCollab(){
+  const c=cbCfg(),nm=c.name||((S.settings.profiles||[])[0]||{}).name||(S.settings.seller||{}).name||'';
+  return '<section class="card"><h2>کد همکاری</h2><p class="mut">اگر برای کارفرمایی کار می‌کنید که او هم از کارمالی استفاده می‌کند، این کد شناسهٔ شماست. کارفرما با همین کد فایل‌های شما را می‌شناسد و کارکرد و فاکتورتان را با سوابق خودش مقایسه می‌کند. کد از روی اسم ساخته می‌شود و اطلاعات شخصی در آن نیست.</p>'+
+   fld('نام و نام خانوادگی',inp('cb-name',nm,'autocomplete="off"'),'cb-name')+
+   (c.code?'<div class="kv"><dt>کد همکاری شما</dt><dd class="num" dir="ltr" id="cb-code" style="font-weight:700;letter-spacing:.06em">'+esc(c.code)+'</dd></div>':'')+
+   '<div class="acts"><button class="btn pri" data-act="cbMake">'+(c.code?'به‌روزرسانی کد با نام':'ساخت کد همکاری')+'</button>'+(c.code?'<button class="btn" data-act="cbCopy">کپی کد</button><button class="btn" data-act="cbNew">ساخت کد تازه</button>':'')+'</div></section>'+
+   '<section class="card"><h2>ارسال به کارفرما</h2><p class="mut">کارکرد یک ماه یا یک فاکتور صادرشده را به‌صورت فایل (یا متن) برای کارفرما بفرستید. کارفرما آن را باز می‌کند، با سوابق خودش مقایسه می‌کند و در صورت تأیید روزهای متفاوت یا مبلغ فاکتور را به‌روز می‌کند. در فایل مبلغ حقوق نیست؛ فقط ساعت‌ها و مرخصی‌ها (یا خودِ فاکتور).</p>'+
+   '<div class="acts"><button class="btn pri" data-act="cbSend"'+(c.code?'':' disabled')+'>ارسال کارکرد یا فاکتور</button></div>'+(c.code?'':'<p class="mut">اول کد همکاری را بسازید.</p>')+'</section>';
+}
+function cbPack(pid,kind,jy,jm,jobId){
+  const c=cbCfg(),p=S.projects.find(x=>x.id===pid);if(!p)return null;
+  const o={app:'karmali',kind,ver:APP_VER,code:c.code,name:c.name,project:p.name,type:p.type,method:p.type==='hourly'?(p.method||'agree'):'',made:todayISO()};
+  if(kind==='work'){
+    const a=fromJ(jy,jm,1),b=fromJ(jy,jm,jmLen(jy,jm)),mc=monthCalc(p,jy,jm);
+    o.month={jy,jm};
+    o.days=S.days.filter(d=>d.pid===pid&&d.date>=a&&d.date<=b).sort((x,y)=>x.date<y.date?-1:1).map(d=>({date:d.date,in:d.in||'',out:d.out||'',next:!!d.next,lunch:d.lunch==null?p.lunch:d.lunch,leaveH:d.leaveH||0,leaveType:d.leaveH?d.leaveType:'',sickMode:d.leaveType==='sick'?(d.sickMode||''):''}));
+    o.sum={worked:Math.round(mc.T.worked*100)/100,weighted:Math.round(mc.T.weighted*100)/100,leavePaid:mc.T.leavePaid,leaveUnpaid:mc.T.leaveUnpaid,absent:Math.round(mc.T.absent*100)/100,days:mc.T.daysWorked}
+  }else{
+    const j=S.jobs.find(x=>x.id===jobId&&x.pid===pid);if(!j)return null;
+    o.invoice={no:j.no,date:j.date,cur:j.cur||S.settings.currency,amount:j.amount,roundAdj:j.roundAdj||0,subtotal:j.subtotal||0,disc:j.discAmt||0,lines:(j.lines||[]).map(l=>({desc:l.desc,qty:l.qty,unit:l.unit,price:l.price,total:l.total}))}
+  }
+  const body=JSON.stringify(o);return{obj:o,json:JSON.stringify({...o,sum2:cbSum(o)})}
+}
+function cbSendSheet(){
+  const c=cbCfg();if(!c.code){toast('اول کد همکاری را بسازید');return}
+  const ps=S.projects.filter(p=>!p.closed||true);if(!ps.length){toast('فعالیتی ثبت نشده');return}
+  const tj=todayJ(),ms=[];let y=tj.jy,m=tj.jm;for(let i=0;i<12;i++){ms.push([y+'-'+m,JM[m-1]+' '+fa(y)]);m--;if(m<1){m=12;y--}}
+  const invOf=pid=>S.jobs.filter(j=>j.pid===pid&&j.no);
+  const body=fld('فعالیت',sel('cs-p',ps.map(p=>[p.id,p.name+(p.type==='invoice'?' (فاکتوری)':'')]),ps[0].id),'cs-p')+
+    '<div id="cs-wm">'+fld('ماه',sel('cs-m',ms,ms[0][0]),'cs-m')+'</div><div id="cs-wi" hidden>'+fld('فاکتور',sel('cs-i',[['','—']],''),'cs-i')+'</div><p class="mut" id="cs-note"></p>';
+  const sync=()=>{const p=S.projects.find(x=>x.id===val('cs-p'));if(!p)return;const inv=p.type==='invoice';$('#cs-wm').hidden=inv;$('#cs-wi').hidden=!inv;
+    if(inv){const L=invOf(p.id);$('#cs-i').innerHTML=L.length?L.map(j=>'<option value="'+j.id+'">'+esc(j.no)+' — '+money(j.amount)+'</option>').join(''):'<option value="">فاکتور صادرشده‌ای نیست</option>'}};
+  const mk=()=>{const p=S.projects.find(x=>x.id===val('cs-p'));if(!p)return null;
+    if(p.type==='invoice'){const id=val('cs-i');if(!id){toast('فاکتوری برای ارسال نیست');return null}return cbPack(p.id,'invoice',0,0,id)}
+    const [y,m]=val('cs-m').split('-').map(Number);return cbPack(p.id,'work',y,m)};
+  openSheet('ارسال به کارفرما',body,[
+    {label:'ساخت فایل',cls:'pri',fn:()=>{const k=mk();if(!k)return false;const o=k.obj;const nm='karmali-send-'+c.code+'-'+(o.kind==='work'?o.month.jy+'-'+pad(o.month.jm):'inv-'+o.invoice.no)+'.json';saveFile(nm,k.json)}},
+    {label:'کپی متن',fn:()=>{const k=mk();if(!k)return false;copyText('KRM1.'+cbB64(k.json))}}]);
+  $('#sheetBody').onchange=sync;sync();
+}
+const H_CB={
+  cbMake:()=>{const c=cbCfg(),nm=(val('cb-name')||'').trim();if(nm.length<3){toast('نام را کامل بنویسید');return}c.name=nm;if(!c.seed)c.seed=uid();c.code=cbMake(nm,c.seed);saveS();render();toast('کد همکاری ساخته شد: '+c.code)},
+  cbNew:()=>{const c=cbCfg(),nm=(val('cb-name')||c.name||'').trim();if(nm.length<3){toast('نام را کامل بنویسید');return}confirmSheet('کد تازه جایگزین کد فعلی می‌شود و کارفرمایی که کد قبلی را دارد باید دوباره شما را معرفی کند. ادامه می‌دهید؟','ساخت کد تازه',()=>{c.name=nm;c.seed=uid();c.code=cbMake(nm,c.seed);saveS();render();toast('کد تازه ساخته شد')})},
+  cbCopy:()=>{const c=cbCfg();if(c.code)copyText(c.code)},
+  cbSend:()=>cbSendSheet()
+};
+
+const APP_VER='1.20.0';
 const VERS=[
+ {v:'1.20.0',t:'کد همکاری و ارسال به کارفرما',items:[
+  'تنظیمات ← «همکاری با کارفرما»: با نام شما یک «کد همکاری» یکتا ساخته می‌شود (سه حرف از نام، یک عدد چهاررقمی یک‌طرفه و رقم کنترل).',
+  'دکمهٔ «ارسال کارکرد یا فاکتور»: کارکرد یک ماه (ورود، خروج، نهار، مرخصی‌ها و جمع ساعت‌ها، بدون مبلغ حقوق) یا یک فاکتور صادرشده را به‌صورت فایل یا متن برای کارفرما می‌سازد؛ فایل نسخه، کد و رقم کنترل دارد.',
+  'اصلاح خطا: در روش «قانون کار ساعتی»، اگر در ماه یک روز فقط مرخصی ثبت شده بود، نتیجهٔ ماه «NaN» می‌شد؛ درست شد.',
+ ]},
  {v:'1.19.0',t:'ثبت دستی ساده‌تر، گزارش‌های جدا و گرد کردن فاکتور',items:[
   'ورود دستی و خروج دستی (اقدام سریع) فقط یک پنجرهٔ کوچک با ساعت باز می‌کند؛ ساعت پیش‌فرض الان است و کار «در جریان» می‌ماند.',
   'پیش‌فاکتور و فاکتور: اگر روی کاغذ A5 به یک صفحه جا نشد، خودکار به A4 می‌رود.',
@@ -2161,6 +2229,7 @@ function tourEnd(){const e=$('#tour');if(e)e.hidden=true;ui.tab='today';render()
 /* ---- settings: a list of pages, each page registers itself here ---- */
 const sv=p=>'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
 const SI={
+  collab:sv('<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M17 7v6M14 10h6"/>'),
   look:sv('<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.4-2-.7-1.2 0-2.5 1.4-2.5H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/>'),
   money:sv('<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>'),
   geo:sv('<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
@@ -2362,6 +2431,7 @@ const SPAGES=[
  {id:'geo',t:'ثبت با لوکیشن',s:'ورود و خروج خودکار',k:'موقعیت مکان gps',view:spGeo},
  {id:'hol',t:'تعطیلات و مناسبت‌ها',s:'رسمی، محلی و قهری؛ تقویم‌های شمسی، قمری، میلادی، شاهنشاهی',k:'مناسبت تقویم شاهنشاهی قمری میلادی سربرگ تعطیل',view:spHol},
  {id:'lawp',t:'پارامترهای قانونی سال',s:'حداقل مزد، بن، مسکن، اولاد، بیمه، مالیات',k:'قانون کار حداقل مزد پایه سنوات عیدی مالیات بیمه سال',view:spLawP},
+ {id:'collab',t:'همکاری با کارفرما',s:'کد همکاری و ارسال کارکرد یا فاکتور',k:'کارفرما کد همکاری ارسال فایل کارکرد فاکتور پرسنل',view:spCollab},
  {id:'data',t:'پشتیبان و اطلاعات',s:'نسخه‌ی پشتیبان و پاک‌کردن',k:'بکاپ بازیابی حذف',view:spData},
  {id:'help',t:'راهنما',s:'تور، پرسش‌های رایج، صفحه‌ی اصلی',k:'آموزش تور سوال',view:spHelp},
  {id:'about',t:'درباره و تازه‌ها',s:'نسخه‌ی برنامه و تغییرات',k:'ورژن نسخه تازه',view:spAbout}
@@ -2988,6 +3058,7 @@ const H={
   wipe:()=>confirmSheet('همه‌ی فعالیت‌ها، کارکردها و واریزی‌ها پاک شود؟ این کار برگشت ندارد. اول نسخه‌ی پشتیبان بگیرید.','همه پاک شود',()=>{const k=S.settings;S=emptyState();S.settings=k;saveS();render();return true}),
   closeSheet:()=>closeSheet()
 };
+Object.assign(H,H_CB);
 document.addEventListener('click',e=>{
   const sb=e.target.closest('[data-sheet]');
   if(sb){const a=sheetActs[+sb.dataset.sheet];if(a){const r=a.fn?a.fn():undefined;if(r!==false)closeSheet()}return}

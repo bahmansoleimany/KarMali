@@ -24,6 +24,9 @@ const its=itemsOf(e,'2027-01-10').filter(i=>i.kind==='sev');
 out.D=its.map(i=>({k:i.key,earned:i.earned,rng:i.rng}));
 // E: eidi months rule
 out.E={a:eidMonths(fromJ(1405,1,1),fromJ(1405,3,19)),b:eidMonths(fromJ(1405,1,1),fromJ(1405,3,21)),c:eidMonths(fromJ(1405,1,1),fromJ(1405,3,10)),full:eidMonths(fromJ(1405,1,1),fromJ(1405,12,29))};
+// F: law hourly month with a leave-only day must be finite
+{const lp=mk({p:{startDate:fromJ(1405,8,1)},l:Object.assign({base:166255500},off)});S.days=[1,2,3].map(d=>({id:'f'+d,pid:lp.id,date:fromJ(1405,8,d),in:'08:00',out:'17:00',lunch:60,leaveH:0,leaveType:'paid'}));
+ out.F={};['paid','reward','unpaid','sick'].forEach(t=>{S.days.push({id:'fl'+t,pid:lp.id,date:fromJ(1405,8,7),in:'',out:'',lunch:60,leaveH:8,leaveType:t});const pay=monthCalc(lp,1405,8,'2027-01-01').pay;out.F[t]=['X','extra','gross','total'].every(k=>isFinite(pay[k]));S.days.pop()})}
 out.Y={one:yearsBetween(fromJ(1404,5,10),fromJ(1405,5,10)),half:yearsBetween(fromJ(1405,1,1),fromJ(1405,6,31))};
 return out});
 console.log(JSON.stringify(r));
@@ -37,5 +40,6 @@ ok('E 2/3 rule: 2 months 18 days ->2 + frac',r.E.a<3&&r.E.a>2.5);
 ok('E 2 months 21 days (>= 2/3 of month) -> 3',r.E.b===3);
 ok('E full year 12',r.E.full===12);
 ok('Y one year',Math.abs(r.Y.one-1)<1e-9);
+ok('F leave-only day gives finite numbers',Object.values(r.F).every(Boolean));
 ok('no errs',errs.length===0);
 console.log('FAILS',f);await b.close();process.exit(f?1:0)})();
