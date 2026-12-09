@@ -132,6 +132,7 @@ b,strong{font-weight:700}
 .rcard{display:grid;gap:10px}
 .acts.two{display:grid;grid-template-columns:1fr 1fr}.acts.two .btn{width:100%}
 .row.sel{border-color:var(--brand);background:var(--soft)}
+.acts.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.acts.three .btn{width:100%;padding:6px 4px;font-size:calc(13px*var(--fs,1));white-space:nowrap}
 mark{background:rgba(255,200,40,.45);color:inherit;border-radius:3px;padding:0 1px}
 .item{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:12px 14px;border:1.5px solid var(--st);background:var(--stbg);color:var(--stink);border-radius:18px;cursor:pointer;text-align:right;width:100%;font:inherit;transition:transform .22s var(--spring)}
 .item:active{transform:scale(.97)}
@@ -628,7 +629,7 @@ const OCC_H=[[1,1,'آغاز سال قمری'],[1,9,'تاسوعای حسینی'],
 const OCC_G=[[1,1,'آغاز سال میلادی'],[2,14,'روز ولنتاین'],[3,8,'روز جهانی زن'],[4,22,'روز جهانی زمین'],[5,1,'روز جهانی کارگر'],[12,10,'روز جهانی حقوق بشر'],[12,25,'کریسمس'],[12,31,'پایان سال میلادی']];
 const HOL_F=[["2026-03-21","نوروز و تعطیل عید فطر","official"],["2026-03-22","عید نوروز","official"],["2026-03-23","عید نوروز","official"],["2026-03-24","عید نوروز","official"],["2026-04-01","روز جمهوری اسلامی ایران","official"],["2026-04-02","روز طبیعت (سیزده بدر)","official"],["2026-04-13","شهادت امام جعفر صادق (ع)","official"],["2026-05-24","شهادت امام محمد باقر (ع)","official"],["2026-05-27","عید قربان","official"],["2026-06-04","رحلت امام خمینی و عید غدیر","official"],["2026-06-05","قیام ۱۵ خرداد","official"],["2026-06-24","تاسوعا","official"],["2026-06-25","عاشورا","official"],["2026-07-04","تعطیلی استان تهران","local"],["2026-07-05","تعطیلی کل کشور","official"],["2026-07-06","تعطیلی سراسری کشور","official"],["2026-07-07","تعطیلی استان تهران","local"],["2026-08-04","اربعین حسینی","official"],["2026-08-12","رحلت پیامبر و شهادت امام حسن مجتبی (ع)","official"],["2026-08-13","شهادت امام رضا (ع)","official"],["2026-08-21","شهادت امام حسن عسکری (ع)","official"],["2026-08-30","ولادت پیامبر و ولادت امام صادق (ع)","official"],["2026-11-13","شهادت حضرت فاطمه زهرا (س)","official"],["2026-12-23","ولادت امام علی (ع) (روز پدر)","official"],["2027-01-06","مبعث پیامبر","official"],["2027-01-24","ولادت امام زمان و نیمه شعبان","official"],["2027-02-11","پیروزی انقلاب اسلامی","official"],["2027-02-28","شهادت امام علی (ع)","official"],["2027-03-10","عید فطر","official"],["2027-03-11","تعطیل عید فطر","official"],["2027-03-20","ملی شدن صنعت نفت","official"]];
 const OCC_F=[["2026-03-21","روز جهانی جنگل‌ها","g"],["2026-03-21","روز جهانی شعر","g"],["2026-03-21","روز جهانی سندرم داون","g"],["2026-03-22","روز جهانی آب","g"],["2026-03-23","روز جهانی هواشناسی","g"],["2026-03-24","روز جهانی سل","g"],["2026-03-26","زادروز زرتشت (روز امید)","a"],["2026-03-27","روز جهانی تئاتر","g"],["2026-03-30","روز جهانی صفر پسماند","g"],["2026-04-02","روز جهانی آگاهی از اوتیسم","g"],["2026-04-06","روز جهانی ورزش برای توسعه و صلح","g"],["2026-04-07","روز جهانی بهداشت","g"],["2026-04-08","جشن فروردینگان","a"],["2026-04-09","روز ملی فناوری هسته‌ای","j"],["2026-04-12","روز دندانپزشک","j"],["2026-04-14","روز بزرگداشت عطار","j"],["2026-04-18","روز ارتش","j"],["2026-04-18","ولادت حضرت معصومه (روز دختر)","h"],["2026-04-21","روز سعدی","j"],["2026-04-21","روز جهانی خلاقیت و نوآوری","g"],["2026-04-22","روز زمین پاک","j"],["2026-04-23","روز معمار","j"],["2026-04-23","روز بزرگداشت شیخ بهایی","j"],["2026-04-23","روز جهانی کتاب و حق مؤلف","g"],["2026-04-25","حادثه طبس","j"],["2026-04-25","روز جهانی مالاریا","g"],["2026-04-27","روز جهانی طراحی و گرافیک","g"],["2026-04-28","روز جهانی ایمنی و بهداشت در کار","g"],["2026-04-28","ولادت امام رضا (ع)","h"],["2026-04-29","روز شوراها","j"],["2026-04-30","روز خلیج فارس","j"],["2026-05-01","روز جهانی کارگر","g"],["2026-05-02","روز معلم","j"],["2026-05-03","روز جهانی آزادی مطبوعات","g"],["2026-05-05","روز شیراز","j"],["2026-05-05","روز جهانی ماما","g"],["2026-05-08","روز هلال احمر و صلیب سرخ","j"],["2026-05-12","روز جهانی پرستار","g"],["2026-05-13","روز بهداشت و سلامت ایران","j"],["2026-05-15","روز فردوسی","j"],["2026-05-15","روز جهانی خانواده","g"],["2026-05-16","روز جهانی پسر","g"],["2026-05-17","روز جهانی ارتباطات و جامعه اطلاعاتی","g"],["2026-05-17","شهادت امام محمد تقی (امام جواد) (ع)","h"],["2026-05-18","بزرگداشت حکیم عمر خیام","j"],["2026-05-18","روز جهانی موزه و میراث فرهنگی","g"],["2026-05-18","سالروز ازدواج حضرت علی (ع) و حضرت فاطمه (س)","h"],["2026-05-20","روز جهانی زنبور عسل","g"],["2026-05-21","روز جهانی تنوع فرهنگی","g"],["2026-05-22","بزرگداشت ملاصدرا","j"],["2026-05-22","روز جهانی تنوع زیستی","g"],["2026-05-24","فتح خرمشهر","j"],["2026-05-26","روز عرفه","h"],["2026-05-31","روز جهانی بدون دخانیات","g"],["2026-06-01","روز جهانی شیر (لبنیات)","g"],["2026-06-03","روز جهانی دوچرخه","g"],["2026-06-05","روز محیط زیست","j"],["2026-06-06","ولادت امام موسی کاظم (ع)","h"],["2026-06-08","روز جهانی اقیانوس‌ها","g"],["2026-06-10","روز جهانی صنایع دستی","g"],["2026-06-10","روز مباهله","h"],["2026-06-12","روز جهانی مبارزه با کار کودکان","g"],["2026-06-14","روز جهانی اهداکنندگان خون","g"],["2026-06-15","روز ملی گل و گیاه","j"],["2026-06-17","روز جهانی بیابان‌زدایی","g"],["2026-06-20","روز جهانی پناهندگان","g"],["2026-06-21","روز جهانی پدر","g"],["2026-06-21","روز جهانی یوگا / روز جهانی موسیقی","g"],["2026-06-22","روز اصناف","j"],["2026-06-26","روز جهانی مبارزه با مواد مخدر","g"],["2026-06-27","شهادت امام زین‌العابدین (ع)","h"],["2026-06-28","روز قوه قضاییه","j"],["2026-06-30","روز جهانی سیارک‌ها","g"],["2026-07-01","روز صنعت و معدن","j"],["2026-07-01","روز بزرگداشت صائب تبریزی","j"],["2026-07-04","جشن تیرگان","a"],["2026-07-05","روز قلم","j"],["2026-07-11","روز جهانی جمعیت","g"],["2026-07-13","روز فناوری اطلاعات","j"],["2026-07-15","روز جهانی مهارت‌های جوانان","g"],["2026-07-16","روز بهزیستی و تامین اجتماعی","j"],["2026-07-17","روز جهانی ایموجی","g"],["2026-07-18","روز جهانی نلسون ماندلا","g"],["2026-07-20","روز جهانی شطرنج","g"],["2026-07-28","روز جهانی هپاتیت","g"],["2026-07-30","روز جهانی مبارزه با قاچاق انسان","g"],["2026-07-30","روز جهانی دوستی","g"],["2026-08-01","آغاز هفته جهانی شیردهی","g"],["2026-08-01","روز جهانی دوست‌دختر","g"],["2026-08-04","روز دریانوردی","j"],["2026-08-08","روز خبرنگار","j"],["2026-08-12","روز جهانی جوانان","g"],["2026-08-13","روز جهانی چپ‌دست‌ها","g"],["2026-08-14","هجرت پیامبر (ص)","h"],["2026-08-19","روز جهانی عکاسی","g"],["2026-08-19","روز جهانی بشردوستی","g"],["2026-08-20","کنکور سراسری علوم تجربی ۱۴۰۵","j"],["2026-08-22","آغاز امامت امام زمان (عج)","h"],["2026-08-23","روز پزشک","j"],["2026-08-24","آغاز هفته دولت","j"],["2026-08-25","آغاز هفته وحدت","j"],["2026-08-27","روز داروساز","j"],["2026-08-28","ماه‌گرفتگی ۶ شهریور ۱۴۰۵","g"],["2026-09-01","روز بانکداری اسلامی","j"],["2026-09-02","روز پرستار","j"],["2026-09-03","روز مددکار اجتماعی","j"],["2026-09-08","روز جهانی سوادآموزی","g"],["2026-09-09","رویداد اپل ۱۸ شهریور ۱۴۰۵","g"],["2026-09-10","روز جهانی پیشگیری از خودکشی","g"],["2026-09-11","حادثه ۱۱ سپتامبر","g"],["2026-09-12","روز سینمای ایران","j"],["2026-09-13","روز برنامه‌نویس","j"],["2026-09-15","روز جهانی دموکراسی","g"],["2026-09-16","روز جهانی حفاظت از لایه اوزون","g"],["2026-09-16","ولادت حضرت عبدالعظیم حسنی (ع)","h"],["2026-09-17","روز اورژانس و فوریت‌های پزشکی","j"],["2026-09-17","روز جهانی ایمنی بیمار","g"],["2026-09-17","اعلام نتایج اولیه کنکور سراسری","j"],["2026-09-18","روز شعر و ادب فارسی (شهریار)","j"],["2026-09-20","ولادت امام حسن عسکری (ع)","h"],["2026-09-21","روز جهانی صلح / گفتگوی تمدن‌ها","g"],["2026-09-21","یوم کیپور ۱۴۰۵ - 2026","g"],["2026-09-22","روز دفاع مقدس","j"],["2026-09-22","وفات حضرت معصومه (س)","h"],["2026-09-22","آغاز هفته دفاع مقدس","j"],["2026-09-23","روز جهانی زبان اشاره","g"],["2026-09-26","روز گرامیداشت سربازان وطن","j"],["2026-09-27","شکست حصر آبادان","j"],["2026-09-27","روز جهانی جهانگردی (توریسم)","g"],["2026-09-28","روز جهانی دسترسی همگانی به اطلاعات","g"],["2026-09-28","روز جهانی هاری","g"],["2026-09-29","روز آتش‌نشانی","j"],["2026-09-29","روز جهانی اتلاف و هدررفت غذا","g"],["2026-09-29","روز جهانی قلب","g"],["2026-09-30","بزرگداشت مولوی","j"],["2026-09-30","روز جهانی ترجمه","g"],["2026-09-30","روز جهانی ناشنوایان","g"],["2026-10-01","روز جهانی سالمندان","g"],["2026-10-02","جشن مهرگان","a"],["2026-10-02","روز جهانی بدون خشونت","g"],["2026-10-03","روز جهانی دوست پسر","g"],["2026-10-04","مقابله زحل ۱۲ مهر ۱۴۰۵","g"],["2026-10-04","آغاز هفته جهانی فضا ۲۰۲۶","g"],["2026-10-05","روز نیروی انتظامی","j"],["2026-10-05","روز جهانی معلم","g"],["2026-10-05","آغاز هفته نیروی انتظامی","j"],["2026-10-06","روز دامپزشکی","j"],["2026-10-06","روز جهانی مربی","g"],["2026-10-08","جشن مهرگان / روز ملی کودک","a"],["2026-10-09","روز جهانی تخم‌مرغ","g"],["2026-10-10","روز جهانی بهداشت روان","g"],["2026-10-11","روز جهانی دختر بچه (Girl Child)","g"],["2026-10-11","روز جهانی دختر","g"],["2026-10-12","روز حافظ","j"],["2026-10-13","روز جهانی کاهش خطر بلایای طبیعی","g"],["2026-10-14","روز جهانی استاندارد","g"],["2026-10-15","روز جهانی زنان روستایی","g"],["2026-10-15","روز جهانی عصای سفید","g"],["2026-10-16","روز جهانی غذا","g"],["2026-10-16","ولادت حضرت زینب (س) و روز پرستار","h"],["2026-10-17","روز جهانی پاستا","g"],["2026-10-18","روز تربیت بدنی و ورزش","j"],["2026-10-18","آغاز هفته تربیت بدنی و ورزش","j"],["2026-10-20","روز جهانی آمار","g"],["2026-10-20","روز جهانی تنبل","g"],["2026-10-21","روز ملی کوهنورد","j"],["2026-10-22","بارش شهابی جباری ۳۰ مهر ۱۴۰۵","g"],["2026-10-23","روز آمار و برنامه‌ریزی","j"],["2026-10-24","روز ملل متحد","j"],["2026-10-24","روز جهانی پولیو","g"],["2026-10-24","آغاز فاطمیه اول","h"],["2026-10-25","روز جهانی هنرمند","g"],["2026-10-26","روز جهانی کدو تنبل","g"],["2026-10-29","روز کوروش بزرگ","a"],["2026-10-30","روز نوجوان (شهادت حسین فهمیده)","h"],["2026-10-31","روز جهانی شهرها","g"],["2026-10-31","هالووین","g"],["2026-11-03","انتخابات میان‌دوره‌ای آمریکا ۲۰۲۶","g"],["2026-11-04","روز دانش‌آموز","j"],["2026-11-04","روز مبارزه با استکبار","j"],["2026-11-05","روز فرهنگ عمومی","j"],["2026-11-05","روز جهانی آگاهی از سونامی","g"],["2026-11-08","روز جهانی کاپوچینو","g"],["2026-11-11","روز جهانی مجردها","g"],["2026-11-13","روز جهانی مهربانی","g"],["2026-11-13","آغاز فاطمیه دوم","h"],["2026-11-14","روز جهانی دیابت","g"],["2026-11-15","روز کتاب و کتابخوانی","j"],["2026-11-15","آغاز هفته کتاب و کتابخوانی","j"],["2026-11-16","روز جهانی مدارا","g"],["2026-11-17","روز جهانی دانش‌آموز","g"],["2026-11-17","بارش شهابی اسدی ۱۴۰۵","g"],["2026-11-19","روز آرایشگر","j"],["2026-11-19","روز جهانی مرد","g"],["2026-11-19","روز جهانی توالت","g"],["2026-11-20","روز جهانی کودک","g"],["2026-11-20","هفته بسیج ۱۴۰۵","j"],["2026-11-21","روز جهانی تلویزیون","g"],["2026-11-22","روز اصفهان","j"],["2026-11-25","روز جهانی مبارزه با خشونت علیه زنان","g"],["2026-11-26","روز بسیج مستضعفان","j"],["2026-11-26","روز جهانی کیک","g"],["2026-11-27","جمعه سیاه چه روزی است","g"],["2026-11-30","ولادت حضرت فاطمه (روز مادر)","h"],["2026-11-30","سایبرماندی ۱۴۰۵","g"],["2026-12-01","روز جهانی ایدز","g"],["2026-12-03","روز جهانی معلولین","g"],["2026-12-04","روز جهانی جوراب","g"],["2026-12-05","روز جهانی خاک","g"],["2026-12-06","روز حسابدار","j"],["2026-12-07","روز دانشجو","j"],["2026-12-09","روز جهانی مبارزه با فساد","g"],["2026-12-10","روز جهانی حقوق بشر","g"],["2026-12-11","روز جهانی کوهستان","g"],["2026-12-11","ولادت امام محمد باقر (ع)","h"],["2026-12-12","روز خیاط","j"],["2026-12-12","روز جهانی پوشش همگانی سلامت","g"],["2026-12-13","شهادت امام هادی (ع)","h"],["2026-12-13","بارش شهابی جوزایی ۲۲ آذر ۱۴۰۵","g"],["2026-12-14","روز جهانی میمون","g"],["2026-12-15","روز جهانی چای (نسخه سنتی)","g"],["2026-12-16","روز پژوهش و فناوری","j"],["2026-12-16","روز پژوهش و آغاز هفته پژوهش و فناوری","j"],["2026-12-18","روز جهانی مهاجران","g"],["2026-12-20","روز جهانی همبستگی انسانی","g"],["2026-12-20","ولادت امام جواد (ع)","h"],["2026-12-21","شب یلدا - شب چله","a"],["2026-12-21","روز جهانی دختران کوتاه‌قد","g"],["2026-12-23","آغاز اعتکاف رجبیه ۱۴۰۵","h"],["2026-12-25","روز بزرگداشت رودکی","j"],["2026-12-25","جشن کریسمس","g"],["2026-12-25","وفات حضرت زینب (س)","h"],["2026-12-25","کریسمس ۱۴۰۵ (۲۰۲۶)","g"],["2026-12-26","سالروز زلزله بم (روز ایمنی در برابر زلزله)","j"],["2026-12-26","سالروز درگذشت زرتشت","a"],["2026-12-27","روز جهانی کیک میوه‌ای","g"],["2026-12-29","روز ملی موسیقی ایرانی","j"],["2026-12-31","روز تربیت بدنی و ورزش","j"],["2027-01-01","جشن آغاز سال نو میلادی","g"],["2027-01-03","شهادت سردار سلیمانی","h"],["2027-01-03","بارش شهابی کوادرانتی ۱۳ دی ۱۴۰۵","g"],["2027-01-04","روز جهانی خط بریل (نابینایان)","g"],["2027-01-04","روز جهانی اسپاگتی","g"],["2027-01-04","شهادت امام موسی کاظم (ع)","h"],["2027-01-05","روز جهانی پرنده","g"],["2027-01-07","افتتاحیه جام ملت‌های آسیا ۲۰۲۷","g"],["2027-01-11","روز جهانی شیر (نسخه آمریکایی)","g"],["2027-01-12","ولادت امام حسین (ع) و روز پاسدار","h"],["2027-01-13","ولادت حضرت ابوالفضل (ع) و روز جانباز","h"],["2027-01-14","ولادت امام زین العابدین (ع)","h"],["2027-01-15","روز جهانی کلاه","g"],["2027-01-19","روز هوای پاک","j"],["2027-01-20","ولادت حضرت علی‌اکبر (ع) و روز جوان","h"],["2027-01-21","روز جهانی بغل کردن","g"],["2027-01-24","روز جهانی آموزش","g"],["2027-01-26","روز جهانی انرژی پاک","g"],["2027-01-26","آغاز هفته دیزاین تهران (دوره سوم ۱۴۰۵)","g"],["2027-01-27","روز جهانی یادبود قربانیان هولوکاست","g"],["2027-01-29","روز جهانی پازل","g"],["2027-01-30","جشن سده","a"],["2027-01-31","روز جهانی هات‌چاکلت","g"],["2027-02-02","روز جهانی تالاب‌ها","g"],["2027-02-04","روز جهانی سرطان","g"],["2027-02-05","فینال جام ملت‌های آسیا ۲۰۲۷","g"],["2027-02-08","روز نیروی هوایی","j"],["2027-02-08","آغاز ماه رمضان ۱۴۰۵","h"],["2027-02-09","روز جهانی پیتزا","g"],["2027-02-11","روز جهانی زنان و دختران در علم","g"],["2027-02-11","مقابله مشتری ۲۲ بهمن ۱۴۰۵","g"],["2027-02-13","روز جهانی رادیو","g"],["2027-02-14","روز جهانی عشق (ولنتاین)","g"],["2027-02-17","روز جهانی عطر","g"],["2027-02-18","جشن سپندارمذگان (روز عشق ایرانی)","a"],["2027-02-20","روز جهانی عدالت اجتماعی","g"],["2027-02-21","روز جهانی زبان مادری","g"],["2027-02-22","ولادت امام حسن مجتبی (ع)","h"],["2027-02-24","روز مهندس","j"],["2027-02-25","شب احیای ۱۹ رمضان ۱۴۰۵","h"],["2027-02-27","شب احیای ۲۱ رمضان ۱۴۰۵","h"],["2027-03-01","شب احیای ۲۳ رمضان ۱۴۰۵","h"],["2027-03-03","روز جهانی حیات وحش","g"],["2027-03-05","روز قدس","h"],["2027-03-06","روز درختکاری","j"],["2027-03-08","روز جهانی زن","g"],["2027-03-13","روز بزرگداشت شهدا","j"],["2027-03-15","مراسم اسکار ۲۰۲۷","g"],["2027-03-16","چهارشنبه سوری ۱۴۰۵","j"],["2027-03-20","روز جهانی شادمانی","g"]];
-const OCC_A=[[1,19,'جشن فروردینگان'],[2,3,'جشن اردیبهشتگان'],[3,6,'جشن خردادگان'],[4,13,'جشن تیرگان'],[5,7,'جشن امردادگان'],[6,4,'جشن شهریورگان'],[7,16,'جشن مهرگان'],[8,10,'جشن آبانگان'],[9,9,'جشن آذرگان'],[9,30,'شب یلدا'],[10,8,'جشن دیگان'],[11,2,'جشن بهمنگان'],[11,10,'جشن سده'],[12,5,'جشن سپندارمذگان']];
+const OCC_A=[[1,6,'زادروز زرتشت'],[1,19,'جشن فروردینگان'],[2,3,'جشن اردیبهشتگان'],[3,6,'جشن خردادگان'],[4,13,'جشن تیرگان'],[5,7,'جشن امردادگان'],[6,4,'جشن شهریورگان'],[7,16,'جشن مهرگان'],[8,10,'جشن آبانگان'],[9,9,'جشن آذرگان'],[9,30,'شب یلدا'],[10,8,'جشن دیگان'],[11,2,'جشن بهمنگان'],[11,10,'جشن سده'],[12,5,'جشن سپندارمذگان']];
 const CAL_DEF={j:{on:1,w:'both',hd:0},h:{on:1,w:'both',hd:0},g:{on:1,w:'day',hd:0},a:{on:1,w:'both',hd:0}};
 const calCfg=k=>Object.assign({},CAL_DEF[k],((S&&S.settings&&S.settings.cal)||{})[k]||{});
 const F_FROM='2026-03-21',F_TO='2027-03-20';
@@ -818,15 +819,15 @@ function monthCalc(p,jy,jm,today){
     const its=lawItems(p,jy,jm),fixed=its.reduce((a,i)=>a+lawAmt(i),0),bse=its.filter(i=>i.inBase).reduce((a,i)=>a+lawAmt(i),0),div=lawDiv(p),rate=bse/div;
     const shiftMoney=(SHIFTP[p.shift]||0)*bse*fr,absMoney=T.absent*fixed/30+(T.sickD||0)*fixed/30*2/3;
     const X=T.u1+T.u2+T.u3,extra=X*rate+shiftMoney,base=fixed*fr;
-    const gross=Math.max(0,base+extra-absMoney);
+    const inNet=!!(p.law2&&p.law2.amtType==='net'&&p.law2.otIn),gross=Math.max(0,base+(inNet?0:extra)-absMoney);
     const insFix=its.filter(i=>i.ins).reduce((a,i)=>a+lawAmt(i),0),gg=fixed>0?fr-absMoney/fixed:fr,PP=lawParams(jy);
     let ins=0,tax=0,ib1=0,txBase=0;
-    if(p.lawIns||(p.law2&&p.law2.empBox)){const ib0=Math.max(0,insFix*gg+extra);ib1=p.law2?Math.min(ib0,PP.insCap*PP.minDay*len):ib0;if(p.lawIns)ins=ib1*(p.insPct>0?p.insPct:p.law2?PP.insPct:7)/100}
+    if(p.lawIns||(p.law2&&p.law2.empBox)){const ib0=Math.max(0,insFix*gg+(inNet?0:extra));ib1=p.law2?Math.min(ib0,PP.insCap*PP.minDay*len):ib0;if(p.lawIns)ins=ib1*(p.insPct>0?p.insPct:p.law2?PP.insPct:7)/100}
     if(p.lawTax){if(p.law2){const txS=its.filter(i=>i.tx).reduce((a,i)=>a+lawAmt(i),0)*gg;txBase=Math.max(0,gross-txS);
       if(_txDepth>0)tax=0;else if((p.law2.taxMode||'eq')==='cum'&&p.law2.amtType!=='net')tax=lawTaxCum(p,jy,jm,txBase,PP,today);else tax=lawTaxP(txBase,PP)}else tax=lawTax(Math.max(0,gross-ins))}
     const ded=p.law2?(p.law2.ded||[]).reduce((a,d)=>a+(d.amount||0),0):0,emp=p.law2&&p.law2.empBox?ib1*.23:0;
     T.weighted=std+X;
-    pay={frac:fr,std,X,base,extra,deduct:absMoney,rate,gross,ins,tax,txBase,ded,emp,total:Math.max(0,gross-ins-tax-ded),full:fixed,law:true,shiftMoney,absMoney,div,fixed,its,prov:PP.prov?PP.provFrom:0};
+    pay={otIn:inNet,frac:fr,std,X,base,extra,deduct:absMoney,rate,gross,ins,tax,txBase,ded,emp,total:Math.max(0,gross-ins-tax-ded),full:fixed,law:true,shiftMoney,absMoney,div,fixed,its,prov:PP.prov?PP.provFrom:0};
   }else{
     const fr=T.expAll>0?(done?T.expAct:T.expTo)/T.expAll:(done?1:0);
     const std=p.stdHours*fr,X=T.weighted-std;
@@ -1190,7 +1191,8 @@ function quickView(){
     const man='data-act="qtime" data-k="'+(run?'out':'in')+'" data-pid="'+p.id+'"';
     T.push('<div class="qt qsplit '+(run?'xo':'xi')+'" role="group" aria-label="'+(run?'ثبت خروج':'ثبت ورود')+'"><button class="qh a" '+(run?'data-act="out"':'data-act="in"')+' data-pid="'+p.id+'"><span class="qi">'+(run?QI.out:QI.in)+'</span><b>'+(run?'خروج':'ورود')+'</b><small>الان</small></button><button class="qh b" '+man+'><span class="qi">'+QI.edit+'</span><b>'+(run?'خروج':'ورود')+'</b><small>دستی</small></button></div>');
     T.push('<button class="qt" data-act="qleave" data-pid="'+p.id+'"><span class="qi qm">م</span><b>مرخصی امروز</b><small>با حقوق، کل روز</small></button>');
-  }else T.push(tl(QI.job,'ثبت جلسه','تاریخ، عملیات و هزینه','data-act="newSess" data-pid="'+p.id+'"','pri'));
+  }else if(p.daily){T.push(tl(QI.job,'فاکتور سریع','مشتری، ردیف‌ها و وجه','data-act="quickInv"','pri'));T.push(tl(QI.job,'پیش‌فاکتور سریع','برای مشتری روزمره','data-act="newPro" data-pid="'+p.id+'"'))}
+  else T.push(tl(QI.job,'ثبت جلسه','تاریخ، عملیات و هزینه','data-act="newSess" data-pid="'+p.id+'"','pri'));
   T.push(tl(QI.pay,'ثبت واریزی','دریافت از کارفرما','data-act="newPay" data-pid="'+p.id+'"'));
   T.push(tl(QI.report,'گزارش فعالیت','ماهانه یا کامل','data-act="qreport" data-pid="'+p.id+'"'));
   if(p.type==='invoice')T.push(tl(QI.inv,'صدور فاکتور',fa(unbilled(p.id).length)+' جلسه فاکتورنشده','data-act="qissue" data-pid="'+p.id+'"'));
@@ -1316,7 +1318,22 @@ function openItemMenu(el){
 })();
 
 /* ---- 1.5: sessions of project (invoice) jobs ---- */
+function dailyView(p){
+  const tj=todayJ(),inM=d=>{if(!d)return false;const j=toJ(d);return j.jy===tj.jy&&j.jm===tj.jm};
+  const itc={};itemsOf(p).forEach(i=>{if(i.kind==='job')itc[i.key]=i});
+  const rem=j=>{const it=itc[j.id];return Math.max(0,(j.amount||0)-(it?it.paid:0))};
+  const all=S.jobs.filter(j=>j.pid===p.id&&j.no&&inM(j.invoiceDate)).sort((a,b)=>(b.invoiceDate||'')<(a.invoiceDate||'')?-1:1);
+  const un=all.filter(j=>rem(j)>.5),pd=all.filter(j=>rem(j)<=.5);
+  const row=j=>{const it=itc[j.id];return '<button class="item st-'+(it?it.st.c:'green')+'" data-act="openInvDoc" data-id="'+j.id+'"><span><span class="t num">'+esc(j.no)+' · '+esc(buyerName(j))+'</span><br><span class="s">'+fmtJ(j.invoiceDate,false)+(it?' · '+esc(it.st.text):'')+((j.buyer&&j.buyer.phone)?' · '+esc(j.buyer.phone):'')+'</span></span><span class="a num">'+money(j.amount,false)+'<small>'+unit()+'</small></span></button>'};
+  const sec=(t,L,e)=>'<div class="sec-title"><span>'+t+'</span><span class="mut num">'+fa(L.length)+' فاکتور · '+money(L.reduce((a,j)=>a+(j.amount||0),0))+'</span></div>'+(L.length?'<div class="list">'+L.map(row).join('')+'</div>':empty(e));
+  const pq=PQ().filter(q=>q.pid===p.id&&!proArch(q)&&proStat(q)!=='converted').sort((a,b)=>(b.date||'')<(a.date||'')?-1:1);
+  const proRow=q=>'<button class="item st-pink" data-act="openProDoc" data-id="'+q.id+'"><span><span class="t num">'+esc(q.no)+' · '+esc(buyerName(q))+'</span><br><span class="s">'+fmtJ(q.date,false)+' · '+PRO_ST[proStat(q)]+'</span></span><span class="a num">'+money(q.amount,false)+'<small>'+unit()+'</small></span></button>';
+  let h='<div class="card">'+projSelHTML(p)+(p.closed?'<div class="banner"><b>فعالیت بسته است؛ فقط‌خواندنی.</b></div>':'<div class="acts"><button class="btn pri" data-act="quickInv">فاکتور سریع</button><button class="btn" data-act="newPro" data-pid="'+p.id+'">پیش‌فاکتور سریع</button></div>')+'<p class="mut">فقط فاکتورهای این ماه ('+monthTitle(tj.jy,tj.jm)+') اینجا می‌آید. فاکتورهای ماه‌های قبل را در «مالی ← فاکتورها» جست‌وجو و ببینید.</p></div>';
+  h+=sec('وصول‌نشده',un,'فاکتور وصول‌نشده‌ای در این ماه نیست.')+sec('وصول‌شده',pd,'هنوز فاکتور وصول‌شده‌ای در این ماه نیست.');
+  if(pq.length)h+='<div class="sec-title"><span>پیش‌فاکتورهای فعال</span><span class="mut num">'+fa(pq.length)+' مورد</span></div><div class="list">'+pq.slice(0,30).map(proRow).join('')+'</div>';
+  return h}
 function sessionsView(p){
+  if(p.daily)return dailyView(p);
   const all=SS().filter(s=>s.pid===p.id).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
   const open=all.filter(s=>!invOf(s)),done=all.filter(s=>invOf(s));
   ui.ssel=(ui.ssel||[]).filter(id=>open.some(s=>s.id===id));
@@ -1435,7 +1452,7 @@ function openInvoice(pid,keep){
   const rowH=c.rows.map((r,i)=>'<div class="ph ivr"><span class="ivn num">'+fa(i+1)+'</span><span class="ivd">'+esc(r.desc)+(lineSub(r)?'<br><small class="mut num">'+lineSub(r)+'</small>':'')+'</span><b class="num">'+money(r.total,false)+'</b>'+(r.sess?'':'<button class="btn sm" data-act="ivEdit" data-i="'+r.idx+'">ویرایش</button>')+'</div>').join('');
   const dv=d.discType==='pct'?d.disc:toDisp(d.disc);
   const qd=!!d.quick,hubP=!!p.daily,by=d.buyer||{};
-  const qHead=qd?fld('فاکتور برای',sel('qi-act',[['__d','مشتری روزمره (فروش روزمره)']].concat(invActs().filter(x=>!x.daily).map(x=>[x.id,x.name+' — '+clientName(x.clientId)])),hubP?'__d':d.pid),'qi-act'):'';
+  const qHead=qd?fld('فاکتور برای',sel('qi-act',[['__d','مشتری روزمره']].concat(invActs().filter(x=>!x.daily).map(x=>[x.id,x.name+' — '+clientName(x.clientId)])),hubP?'__d':d.pid),'qi-act'):'';
   const buyerH=qd&&hubP?'<p class="lbl">مشخصات مشتری (روی فاکتور می‌آید)</p><div class="g2">'+fld('فامیل',inp('qb-fam',by.fam||'','list="dl-cust" autocomplete="off"'),'qb-fam')+fld('نام (اختیاری)',inp('qb-first',by.first||'','autocomplete="off"'),'qb-first')+'</div>'+
     fld('شماره تماس (اختیاری)',inp('qb-phone',by.phone||'','inputmode="tel" dir="ltr" autocomplete="off"'),'qb-phone')+fld('آدرس (اختیاری)',inp('qb-addr',by.addr||'','autocomplete="off"'),'qb-addr')+
     '<datalist id="dl-cust">'+CU().map(x=>'<option value="'+esc(x.fam)+'">').join('')+'</datalist>':'';
@@ -1648,12 +1665,16 @@ const CU=()=>S.cust||(S.cust=[]);
 const nk=s=>String(s==null?'':s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\u064b-\u065f]/g,' ').toLowerCase();
 const buyerName=j=>j&&j.buyer?j.buyer.name:clientName((P(j&&j.pid)||{}).clientId);
 function dailyHub(){let p=S.projects.find(x=>x.daily);if(p)return p;
-  let c=S.clients.find(x=>x.kind==='daily');if(!c){c={id:uid(),name:'فروش روزمره',phone:'',kind:'daily',abbr:'',addr:'',title:''};c.abbr=autoAbbr(c.name,c.id);S.clients.push(c)}
-  p=Object.assign(newProject('invoice'),{name:'فروش روزمره',clientId:c.id,daily:true});S.projects.push(p);saveS();return p}
+  let c=S.clients.find(x=>x.kind==='daily');if(!c){c={id:uid(),name:'مشتریان روزمره',phone:'',kind:'daily',abbr:'',addr:'',title:''};c.abbr=autoAbbr(c.name,c.id);S.clients.push(c)}
+  p=Object.assign(newProject('invoice'),{name:'مشتریان روزمره',clientId:c.id,daily:true});S.projects.push(p);saveS();return p}
 function cuFind(by){const ph=nk(by.phone||'').replace(/\D/g,''),fm=nk(by.fam||'').trim();
   return CU().find(x=>(ph.length>=7&&nk(x.phone).replace(/\D/g,'')===ph)||(!ph&&fm&&nk(x.fam).trim()===fm&&nk(x.first||'').trim()===nk(by.first||'').trim()))}
 function cuSave(by){let c=cuFind(by);if(!c){c={id:uid(),fam:'',first:'',phone:'',addr:''};CU().push(c)}
   Object.assign(c,{fam:by.fam||c.fam,first:by.first||c.first,phone:by.phone||c.phone,addr:by.addr||c.addr});return c.id}
+const buyerBlk=d=>{const p=P(d.pid)||{},by=d.buyer||{};if(!p.daily)return '';
+  return '<p class="lbl">مشخصات مشتری (روی برگه می‌آید)</p><div class="g2">'+fld('فامیل',inp('qb-fam',by.fam||'','list="dl-cust" autocomplete="off"'),'qb-fam')+fld('نام (اختیاری)',inp('qb-first',by.first||'','autocomplete="off"'),'qb-first')+'</div>'+
+  fld('شماره تماس (اختیاری)',inp('qb-phone',by.phone||'','inputmode="tel" dir="ltr" autocomplete="off"'),'qb-phone')+fld('آدرس (اختیاری)',inp('qb-addr',by.addr||'','autocomplete="off"'),'qb-addr')+
+  '<datalist id="dl-cust">'+CU().map(x=>'<option value="'+esc(x.fam)+'">').join('')+'</datalist>'};
 function quickInv(){
   const st=S.settings,h=dailyHub(),ok=(L,id)=>(L||[]).some(x=>x.id===id)?id:'',first=L=>((L||[])[0]||{}).id||'';
   ui.invDraft={pid:h.id,quick:true,ids:[],lines:[],discType:'pct',disc:0,date:todayISO(),bank:st.lastBank||'',note:'',cur:'rial',sub:'',oId:false,abbr:'',paper:'auto',digits:'',sname:true,
@@ -1877,8 +1898,10 @@ function invoiceReport(p,jy,jm){
   const pays=S.pays.filter(x=>x.pid===p.id&&x.date>=a&&x.date<=b).map(x=>[fmtJs(x.date),x.title,x.acct||'—',{m:x.amount}]);
   return{title:'گزارش ماهانه‌ی '+p.name,sub:monthTitle(jy,jm)+' · '+esc(clientName(p.clientId)),meta:[['فعالیت',p.name],['کارفرما',clientName(p.clientId)],['ماه',monthTitle(jy,jm)]],
     sum:[['جمع کارهای این ماه',{m:E}],['دریافت‌شده',{m:Pd}],['مانده',{m:E-Pd}]],file:p.name+'-'+JM[jm-1]+'-'+jy,
-    tables:[{name:'جلسه‌های ماه',head:['تاریخ','شرح عملیات','هزینه ('+unit()+')','فاکتور'],rows:SS().filter(x=>x.pid===p.id&&x.date>=a&&x.date<=b).sort((x,y)=>x.date<y.date?-1:1).map(x=>{const j=invOf(x);return [fmtJs(x.date),x.title,{m:x.amount},j?fa(j.no||j.title):'فاکتور نشده']})},{name:'کارها و فاکتورها',head:['تاریخ کار','شرح','زمان انجام','تاریخ فاکتور','مبلغ ('+unit()+')','دریافتی','وضعیت'],rows:its.map(i=>[fmtJs(i.job.date),i.label,i.job.when||'—',i.invoiceDate?fmtJs(i.invoiceDate):'فاکتور نشده',{m:i.earned},{m:i.paid},i.st.text])},{name:'واریزی‌های این ماه',head:['تاریخ','عنوان','حساب','مبلغ ('+unit()+')'],rows:pays}]};
+    tables:[(p.daily?DLY(p,a,b):{name:'جلسه‌های ماه',head:['تاریخ','شرح عملیات','هزینه ('+unit()+')','فاکتور'],rows:SS().filter(x=>x.pid===p.id&&x.date>=a&&x.date<=b).sort((x,y)=>x.date<y.date?-1:1).map(x=>{const j=invOf(x);return [fmtJs(x.date),x.title,{m:x.amount},j?fa(j.no||j.title):'فاکتور نشده']})}),{name:'کارها و فاکتورها',head:['تاریخ کار','شرح','زمان انجام','تاریخ فاکتور','مبلغ ('+unit()+')','دریافتی','وضعیت'],rows:its.map(i=>[fmtJs(i.job.date),i.label,i.job.when||'—',i.invoiceDate?fmtJs(i.invoiceDate):'فاکتور نشده',{m:i.earned},{m:i.paid},i.st.text])},{name:'واریزی‌های این ماه',head:['تاریخ','عنوان','حساب','مبلغ ('+unit()+')'],rows:pays}]};
 }
+function DLY(p,a,b){const L=S.jobs.filter(j=>j.pid===p.id&&j.no&&(j.invoiceDate||j.date)>=a&&(j.invoiceDate||j.date)<=b).sort((x,y)=>(x.invoiceDate||'')<(y.invoiceDate||'')?-1:1);
+  return{name:'مشتریان ماه',head:['تاریخ','شماره','مشتری','شرح کار'],rows:L.map(j=>[fmtJs(j.invoiceDate||j.date),fa(j.no),buyerName(j),(j.lines||[]).map(l=>l.desc).filter(Boolean).join('، ')||'—'])}}
 function finalReport(p){
   const its=itemsOf(p).slice().reverse(),t=totalsOf(p,its);
   const pays=S.pays.filter(x=>x.pid===p.id).sort((a,b)=>a.date<b.date?-1:1).map(x=>[fmtJs(x.date),x.title,x.acct||(x.fromAdv?'از مساعده':'—'),{m:x.amount}]);
@@ -1891,7 +1914,7 @@ const RC_TITLE={work:' — فقط کارکرد',money:' — فقط مالی'};
 function filterReport(r,cont){
   if(!r||!cont||cont==='both')return r;
   const un=unit(),isM=v=>v&&typeof v==='object'&&v.m!=null,out=Object.assign({},r);
-  const wk=t=>/کارکرد روزانه|جلسه‌های ماه|^جلسه‌ها$|کارکرد ماهانه|کارکرد سالانه/.test(t.name);
+  const wk=t=>/کارکرد روزانه|مشتریان ماه|جلسه‌های ماه|^جلسه‌ها$|کارکرد ماهانه|کارکرد سالانه/.test(t.name);
   const fin=t=>/واریزی|مطالبات|حقوق ماه‌های|کارها و فاکتورها|^فاکتورها$|تراز|مالی/.test(t.name);
   if(cont==='work'){
     out.sum=r.sum.filter(x=>!isM(x[1]));
@@ -1985,7 +2008,7 @@ function reportView(){
 }
 
 function projectsView(){
-  let h='<div class="acts"><button class="btn pri" data-act="newProject">فعالیت جدید</button><button class="btn" data-act="newClient">کارفرمای جدید</button><button class="btn" data-act="quickInv">صدور فاکتور سریع</button>'+(obAOnly()?'<button class="btn" data-act="obSalaried">افزودن فعالیت حقوق‌بگیری</button>':'')+'</div>';
+  let h='<div class="acts three"><button class="btn pri" data-act="newProject">فعالیت جدید</button><button class="btn" data-act="newClient">کارفرمای جدید</button><button class="btn" data-act="quickInv">فاکتور سریع</button>'+(obAOnly()?'<button class="btn" data-act="obSalaried">افزودن فعالیت حقوق‌بگیری</button>':'')+'</div>';
   const ordered=S.projects.slice().sort((a,b)=>(a.closed?1:0)-(b.closed?1:0));
   if(!ordered.length)h+=empty('هنوز فعالیتی ندارید.');
   ordered.forEach(p=>{
@@ -2067,8 +2090,17 @@ const H_CB={
   cbSend:()=>cbSendSheet()
 };
 
-const APP_VER='1.21.0';
+const APP_VER='1.22.0';
 const VERS=[
+ {v:'1.22.0',t:'مشتریان روزمره کامل‌تر شد',items:[
+  'فعالیت «فروش روزمره» اسمش «مشتریان روزمره» شد (فعالیت‌های قبلی خودکار تغییر می‌کنند).',
+  'سه دکمهٔ هم‌اندازهٔ «فعالیت جدید»، «کارفرمای جدید» و «فاکتور سریع» در یک ردیف.',
+  'برای مشتریان روزمره، در تب سریع و تب کارکرد به‌جای «ثبت جلسه»، دکمه‌های «فاکتور سریع» و «پیش‌فاکتور سریع» هست.',
+  'پیش‌فاکتور سریع با مشخصات مشتری؛ از همان فهرست به فاکتور اصلی تبدیل می‌شود (با گزینهٔ دریافت وجه) یا رد و ابطال می‌شود.',
+  'در تب کارکرد زیر «مشتریان روزمره»، فاکتورهای وصول‌نشده و وصول‌شده‌ی ماه جاری دیده می‌شود؛ ماه‌های قبل در مالی ← فاکتورها.',
+  'حقوق قانون کار با «خالص تضمین‌شده»: کلید «اضافه‌کار داخل همین مبلغ خالص حساب شود».',
+  'جشن‌های باستانی: زادروز زرتشت (۶ فروردین) افزوده شد.',
+ ]},
  {v:'1.21.0',t:'فاکتور سریع، جست‌وجوی هوشمند و گزارش مرتب‌تر',items:[
   'دکمهٔ «صدور فاکتور سریع» در تب فعالیت‌ها و تب فاکتورها: یا یکی از فعالیت‌های فاکتوری را برمی‌گزینید یا «مشتری روزمره». برای مشتری روزمره فقط فامیل لازم است؛ نام، شماره تماس و آدرس اختیاری‌اند و روی فاکتور می‌آیند.',
   'همهٔ فاکتورهای مشتری روزمره زیر فعالیت خودکار «فروش روزمره» با یک ردیف شمارهٔ مشترک ثبت می‌شوند. مشتری با شماره تماس یا فامیل شناخته می‌شود و دفعهٔ بعد مشخصاتش خودکار پر می‌شود.',
@@ -2576,7 +2608,7 @@ function openProject(id){
   const lwHTML=()=>{const L=LW.L,j=todayJ(),P=lawParams(j.jy),atl={base:'مزد پایه',gross:'ناخالص کل',net:'خالص تضمین‌شده'};
     const head='<div class="lw-top">'+lwSumH(L)+segHTML('lwMode',[['simple','ساده'],['adv','پیشرفته']],L.mode).replace(/data-act="lwMode"/g,'data-lw="mode"')+'</div>';
     const amtB=fld('مبلغی که در قرارداد یا فیش دارید چیست؟',sel('lw-at',[['base','مزد پایه (حقوق پایه‌ی قراردادی)'],['gross','ناخالص کل (جمع همه‌ی اقلام قبل از کسور)'],['net','خالص تضمین‌شده (رقم نهایی که کف دریافتی است)']],L.amtType),'lw-at')+
-      fld('مبلغ ماهانه — '+atl[L.amtType]+' ('+unit()+')',moneyIn('lw-base',L.base),'lw-base')+'<p class="mut">'+({base:'مثال: مزد پایه ۱۶٫۶ میلیون؛ بقیه‌ی مزایا روی آن اضافه می‌شود.',gross:'مثال: ناخالص ۲۵ میلیون؛ مزد پایه از کم‌کردن مزایا به‌دست می‌آید.',net:'مثال: خالص ۲۰ میلیون؛ مزد پایه با محاسبه‌ی معکوس پیدا می‌شود و اضافه‌کار و مزایا جدا روی آن اضافه می‌شود.'})[L.amtType]+'</p>';
+      fld('مبلغ ماهانه — '+atl[L.amtType]+' ('+unit()+')',moneyIn('lw-base',L.base),'lw-base')+(L.amtType==='net'?lwChk('lw-otin','اضافه‌کار داخل همین مبلغ خالص حساب شود (روی آن اضافه نشود)',!!L.otIn)+'<p class="mut">خاموش: اضافه‌کار جدا روی خالص تضمینی اضافه می‌شود. روشن: خالص تضمینی رقم نهایی ماه است و اضافه‌کار از داخل آن پرداخت‌شده حساب می‌شود؛ فقط غیبت از آن کم می‌شود.</p>':'')+'<p class="mut">'+({base:'مثال: مزد پایه ۱۶٫۶ میلیون؛ بقیه‌ی مزایا روی آن اضافه می‌شود.',gross:'مثال: ناخالص ۲۵ میلیون؛ مزد پایه از کم‌کردن مزایا به‌دست می‌آید.',net:'مثال: خالص ۲۰ میلیون؛ مزد پایه با محاسبه‌ی معکوس پیدا می‌شود و اضافه‌کار و مزایا جدا روی آن اضافه می‌شود.'})[L.amtType]+'</p>';
     if(L.mode==='simple'){
       return head+amtB+'<div class="chks">'+lwChk('lw-married','متأهل هستم',L.married)+lwChk('lw-ins','بیمه‌ی سهم کارگر کسر شود',L.insOn)+lwChk('lw-tax','مالیات کسر شود',L.taxOn)+'</div>'+
         fld('تعداد فرزند',inp('lw-kn',L.kids.length,'inputmode="numeric"'),'lw-kn')+(L.kids.length?lwChk('lw-720','سابقه‌ی ۷۲۰ روز بیمه دارم (شرط حق اولاد)',L.ins720):'')+
@@ -2597,7 +2629,7 @@ function openProject(id){
       lwChk('lw-emp','نمایش هزینه‌ی بیمه‌ای کارفرما (۲۰٪ + ۳٪ بیکاری)',L.empBox);
     return head+lwAcc('base','پایه',atl[L.amtType],base)+lwAcc('perk','مزایا','بن، مسکن، تأهل، اولاد',perk)+lwAcc('ded','کسورات',(L.insOn||L.taxOn||(L.ded||[]).length)?'فعال':'خاموش',ded)};
   const lwCollect=()=>{const L=LW.L,has=id=>!!$('#'+id),chk=id=>$('#'+id).checked,mny=id=>Math.round(fromDisp(num(val(id)))),P=lawParams(todayJ().jy);
-    if(has('lw-at'))L.amtType=val('lw-at');if(has('lw-base'))L.base=mny('lw-base');if(has('lw-div'))L.div=num(val('lw-div'))||220;
+    if(has('lw-at'))L.amtType=val('lw-at');L.otIn=has('lw-otin')?chk('lw-otin'):(L.amtType==='net'?!!L.otIn:false);if(has('lw-base'))L.base=mny('lw-base');if(has('lw-div'))L.div=num(val('lw-div'))||220;
     if(has('lw-married'))L.married=chk('lw-married');if(has('lw-720'))L.ins720=chk('lw-720');
     if(has('lw-kn')){const n=Math.max(0,Math.min(20,Math.round(num(val('lw-kn')))));while(L.kids.length>n)L.kids.pop();while(L.kids.length<n)L.kids.push({bd:null,student:false,end:null})}
     L.kids.forEach((k,i)=>{if(has('lw-kh'+i)){k.bd=chk('lw-kh'+i)?(has('lw-kb'+i)?jdateVal('lw-kb'+i):fromJ(todayJ().jy-10,1,1)):null;k.student=chk('lw-ks'+i);k.end=k.student?(has('lw-ke'+i)?jdateVal('lw-ke'+i):todayISO()):null}});
@@ -3134,8 +3166,9 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='iv-dv')updInv()});
 document.addEventListener('change',async e=>{if(e.target.id==='iv-dt')updInv();
+  if(e.target.id==='pq-act'&&ui.invDraft&&ui.invDraft.pro){invSync();openProforma(ui.invDraft.pid,true,ui.invDraft.editId);return}
   if(e.target.id==='qi-act'&&ui.invDraft&&ui.invDraft.quick){invSync();const v=val('qi-act');ui.invDraft.pid=v==='__d'?dailyHub().id:v;openInvoice(ui.invDraft.pid,true);return}
-  if((e.target.id==='qb-phone'||e.target.id==='qb-fam')&&ui.invDraft&&ui.invDraft.quick){const by={fam:val('qb-fam'),first:val('qb-first'),phone:val('qb-phone'),addr:val('qb-addr')},c=cuFind(by);
+  if((e.target.id==='qb-phone'||e.target.id==='qb-fam')&&ui.invDraft&&(ui.invDraft.quick||ui.invDraft.pro)){const by={fam:val('qb-fam'),first:val('qb-first'),phone:val('qb-phone'),addr:val('qb-addr')},c=cuFind(by);
     if(c){[['qb-fam','fam'],['qb-first','first'],['qb-phone','phone'],['qb-addr','addr']].forEach(([id,k])=>{const el=$('#'+id);if(el&&!el.value.trim()&&c[k])el.value=c[k]});toast('مشتری قبلی پیدا شد')}}
   if(e.target.id==='iv-bank'){const w=$('#iv-bw');if(w)w.textContent=bankWarn((S.settings.banks||[]).find(b=>b.id===e.target.value))}
   if((e.target.id==='iv-tsvc'||e.target.id==='iv-tgoods')&&ui.invDraft)ui.invDraft.tTouched=true;
@@ -3176,6 +3209,7 @@ function insDedFor(p,jy,jm){
   (S.plans||[]).forEach(x=>{if(x.pid===p.id&&x.kind==='ins'&&x.mode==='self'&&pkNum(x.start)<=k&&(!x.end||pkNum(x.end)>=k))s+=(x.per||0)*(x.persons||1)});
   return s}
 function syncPlans(){
+  S.projects.forEach(p=>{if(p.daily&&p.name==='فروش روزمره')p.name='مشتریان روزمره'});S.clients.forEach(c=>{if(c.kind==='daily'&&c.name==='فروش روزمره')c.name='مشتریان روزمره'});
   const pls=(S.plans||[]).filter(x=>x.kind==='adv'||x.kind==='loan');if(!pls.length||syncPlans._r)return;
   syncPlans._r=1;let ch=false;
   try{pls.forEach(pl=>{
@@ -3289,12 +3323,13 @@ function openProforma(pid,keep,editId){
       :{pro:true,pid,ids:[],lines:[],discType:'pct',disc:0,date:todayISO(),bank:st.lastBank||'',note:'',cur:'rial',sub:'',oId:false,abbr:'',paper:'auto',digits:'',sname:true,
         profId:p0.profId?ok(st.profiles,p0.profId):first(st.profiles),signId:p0.signId?ok(st.signs,p0.signId):first(st.signs),stampId:p0.stampId?ok((st.stamps||[]).filter(x=>x.img),p0.stampId):first((st.stamps||[]).filter(x=>x.img)),stampPos:'',valid:st.proValid||15,preT:'pct',preV:0};
   }
+  if(!ui.invDraft.buyer){const eb=editId?((PQ().find(x=>x.id===editId)||{}).buyer):null;ui.invDraft.buyer=eb?{fam:eb.fam||'',first:eb.first||'',phone:eb.phone||'',addr:eb.addr||''}:{fam:'',first:'',phone:'',addr:''}}
   const d=ui.invDraft,p=P(d.pid);if(!guard(p))return;const c=invCalc(d,[]),acts=invActs();
   const rowH=c.rows.map((r,i)=>'<div class="ph ivr"><span class="ivn num">'+fa(i+1)+'</span><span class="ivd">'+esc(r.desc)+(lineSub(r)?'<br><small class="mut num">'+lineSub(r)+'</small>':'')+'</span><b class="num">'+money(r.total,false)+'</b><button class="btn sm" data-act="ivEdit" data-i="'+r.idx+'">ویرایش</button></div>').join('');
   const dv=d.discType==='pct'?d.disc:toDisp(d.disc),pv=d.preT==='pct'?d.preV:toDisp(d.preV);
   const body=(acts.length>1&&!d.editId?fld('فعالیت (کارفرما)',sel('pq-act',acts.map(x=>[x.id,x.name+' — '+clientName(x.clientId)]),d.pid),'pq-act'):'<dl class="kv num"><dt>فعالیت</dt><dd>'+esc(p.name)+'</dd><dt>کارفرما</dt><dd>'+esc(clientName(p.clientId))+'</dd></dl>')+
     '<p class="lbl">ردیف‌های پیش‌فاکتور</p><div class="list">'+rowH+'</div>'+
-    '<div class="acts"><button class="btn sm" data-act="ivAdd" data-k="item">+ افزودن ردیف</button></div><p class="mut">مثل فاکتور: هر ردیف شرح و قیمت دارد و تعداد و واحد اختیاری است.</p>'+
+    '<div class="acts"><button class="btn sm" data-act="ivAdd" data-k="item">+ افزودن ردیف</button></div><p class="mut">مثل فاکتور: هر ردیف شرح و قیمت دارد و تعداد و واحد اختیاری است.</p>'+buyerBlk(d)+
     '<div class="g2">'+fld('نوع تخفیف',sel('iv-dt',[['pct','درصد'],['amt','مبلغ ثابت ('+unit()+')']],d.discType),'iv-dt')+fld('مقدار تخفیف','<input type="text" inputmode="decimal" id="iv-dv" data-money value="'+(dv?fmtNum(dv):'')+'" autocomplete="off">','iv-dv')+'</div>'+
     '<dl class="kv num"><dt>جمع ردیف‌ها</dt><dd id="iv-sub">'+money(c.sub)+'</dd><dt>تخفیف</dt><dd id="iv-da">'+(c.da?money(-c.da):'—')+'</dd><dt class="tot">مبلغ پیش‌فاکتور</dt><dd class="tot" id="iv-pay">'+money(c.pay)+'</dd></dl>'+
     '<p class="lbl">پیش‌پرداخت درخواستی (اختیاری)</p><div class="g2">'+fld('نوع',sel('pq-pre-t',[['pct','درصد'],['amt','مبلغ ثابت ('+unit()+')']],d.preT),'pq-pre-t')+fld('مقدار','<input type="text" inputmode="decimal" id="pq-pre-v" data-money value="'+(pv?fmtNum(pv):'')+'" autocomplete="off">','pq-pre-v')+'</div><p class="mut">اگر خالی بماند، در پیش‌فاکتور چاپ نمی‌شود.</p>'+
@@ -3305,11 +3340,13 @@ function openProforma(pid,keep,editId){
     invSync();const c2=invCalc(d,[]);if(!c2.rows.length||c2.pay<=0){toast('حداقل یک ردیف با قیمت بنویسید');return false}
     const pp=P(d.pid),tf=titleFlags(c2.rows,d.tSvc,d.tGoods);
     const lines=c2.rows.map(r=>({k:r.qty>0?'item':'svc',desc:r.desc,unit:r.unit||'',qty:r.qty||0,price:r.price||0,total:r.total}));
+    if(pp.daily&&!(d.buyer&&d.buyer.fam)){toast('فامیل مشتری را بنویسید');return false}
     const until=addDays(d.date,Math.max(1,d.valid||15)),preAmt=proPreAmt(c2.pay,d.preT,d.preV);
     const fields={pid:d.pid,date:d.date,invoiceDate:d.date,valid:d.valid,until,lines,subtotal:c2.sub,discType:d.discType,disc:d.disc,discAmt:c2.da,amount:c2.pay,preT:d.preT,preV:d.preV,preAmt,note:d.note.trim(),bankId:d.bank||'',cur:d.cur,sub:d.sub||'',oId:!!d.oId,paper:d.paper||'auto',digits:d.digits||'',profId:d.profId||'',signId:d.signId||'',stampId:d.stampId||'',stampPos:d.stampPos||'',sname:d.sname!==false,tSvc:tf.tS,tGoods:tf.tG};
     let q;
     if(d.editId){q=PQ().find(x=>x.id===d.editId);Object.assign(q,fields)}
     else{q=Object.assign({id:uid(),pro:true,status:'draft',no:proNoNext(pp,true),created:todayISO()},fields);PQ().push(q)}
+    if(pp.daily){const b=d.buyer||{};q.buyer={fam:b.fam||'',first:b.first||'',phone:b.phone||'',addr:b.addr||'',name:[b.first,b.fam].filter(Boolean).join(' '),cid:cuSave(b)}}else delete q.buyer;
     st.proValid=d.valid;if(q.bankId)st.lastBank=q.bankId;ui.invDraft=null;saveS();render();toast('پیش‌فاکتور '+fa(q.no)+' ذخیره شد');setTimeout(()=>openProView(q.id),400)}}]);
 }
 async function openProView(id){
@@ -3331,9 +3368,12 @@ function openProStatus(id){
 }
 function proConvert(id){
   const q=PQ().find(x=>x.id===id);if(!q)return;const p=P(q.pid);if(!guard(p))return;
-  confirmSheet('پیش‌فاکتور «'+esc(q.no)+'» به فاکتور تبدیل شود؟ فاکتور با شماره‌ی بعدی و تاریخ امروز صادر می‌شود و مبلغ آن به مطالبات اضافه می‌شود.','تبدیل شود',()=>{
+  const accL=(S.settings.banks||[]).map(bankLabel).concat(S.settings.accounts||[]).filter((a,i,L)=>a&&L.indexOf(a)===i);
+  const ask=(msg,label,fn)=>q.buyer?openSheet('تبدیل به فاکتور','<p>'+msg+'</p><div class="chks">'+chk('pc-pay','دریافت وجه همین الان (فاکتور تسویه‌شده ثبت شود)',false)+'</div>'+fld('به چه حسابی',sel('pc-acct',[['','—']].concat(accL.map(a=>[a,a])),''),'pc-acct'),[{label:'انصراف'},{label,cls:'pri',fn}]):confirmSheet(msg,label,fn);
+  ask('پیش‌فاکتور «'+esc(q.no)+'» به فاکتور تبدیل شود؟ فاکتور با شماره‌ی بعدی و تاریخ امروز صادر می‌شود.','تبدیل شود',()=>{
     const RC=rndCalc(q.amount),n2=nextNo(p,true),j={id:uid(),pid:q.pid,title:'فاکتور '+n2.no,no:n2.no,date:todayISO(),invoiceDate:todayISO(),amount:RC.v,roundAdj:RC.adj,subtotal:q.subtotal,discType:q.discType,disc:q.disc,discAmt:q.discAmt,lines:q.lines.map(l=>Object.assign({},l)),when:'',note:q.note||'',sessIds:[],fromPro:q.id,proNo:q.no,
       bankId:q.bankId||'',cur:q.cur,sub:q.sub||'',oId:!!q.oId,paper:q.paper||'auto',digits:q.digits||'',profId:q.profId||'',signId:q.signId||'',stampId:q.stampId||'',stampPos:q.stampPos||'',sname:q.sname!==false,tSvc:q.tSvc,tGoods:q.tGoods};
+    if(q.buyer){j.buyer=Object.assign({},q.buyer);j.title+=' — '+q.buyer.name;if($('#pc-pay')&&$('#pc-pay').checked)S.pays.push({id:uid(),pid:q.pid,date:todayISO(),amount:j.amount,title:'بابت فاکتور',acct:val('pc-acct')||'',tt:'job',tk:j.id})}
     S.jobs.push(j);q.status='converted';q.convertedTo=j.id;saveS();render();toast('فاکتور '+fa(j.no)+' صادر شد');setTimeout(()=>openInvoiceView(j.id),400);return true});
 }
 const normD=s=>String(s==null?'':s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).toLowerCase();
@@ -3354,7 +3394,7 @@ function docsList(){
   const pq=(fa0&&F.st!=='pro'?[]:PQ()).filter(q=>hit(q,PRO_ST[proStat(q)])&&inPer(q.date)&&(!F.act||q.pid===F.act)),act=pq.filter(q=>!proArch(q)).sort((a,b)=>(b.date||'')<(a.date||'')?-1:1),arch=pq.filter(proArch).sort((a,b)=>(b.date||'')<(a.date||'')?-1:1);
   const cap=(L,fn)=>L.slice(0,CAP).map(fn).join('')+(L.length>CAP?'<p class="mut">'+fa(L.length-CAP)+' مورد دیگر هم هست؛ برای پیدا کردن، جست‌وجو را دقیق‌تر کنید.</p>':'');
   const invRow=j=>{const it=itc[j.id],p=P(j.pid)||{};return '<button class="item st-'+(it?it.st.c:'green')+'" data-act="openInvDoc" data-id="'+j.id+'"><span><span class="t num">'+hl(j.no)+' · '+hl(buyerName(j))+'</span><br><span class="s">'+fmtJ(j.invoiceDate,false)+(it?' · '+esc(it.st.text):'')+((j.buyer&&j.buyer.phone)?' · '+hl(j.buyer.phone):'')+'</span></span><span class="a num">'+money(j.amount,false)+'<small>'+unit()+'</small></span></button>'};
-  const proRow=q=>{const p=P(q.pid)||{},s=proStat(q);return '<button class="item st-pink" data-act="openProDoc" data-id="'+q.id+'"><span><span class="t num">'+esc(q.no)+' · '+esc(clientName(p.clientId))+'</span><br><span class="s">'+fmtJ(q.date,false)+' · '+PRO_ST[s]+(s==='draft'||s==='sent'?' · اعتبار تا '+fmtJ(q.until,false):'')+'</span></span><span class="a num">'+money(q.amount,false)+'<small>'+unit()+'</small></span></button>'};
+  const proRow=q=>{const p=P(q.pid)||{},s=proStat(q);return '<button class="item st-pink" data-act="openProDoc" data-id="'+q.id+'"><span><span class="t num">'+esc(q.no)+' · '+esc(buyerName(q))+'</span><br><span class="s">'+fmtJ(q.date,false)+' · '+PRO_ST[s]+(s==='draft'||s==='sent'?' · اعتبار تا '+fmtJ(q.until,false):'')+'</span></span><span class="a num">'+money(q.amount,false)+'<small>'+unit()+'</small></span></button>'};
   let h=(kind?'<p class="mut">جست‌وجو در: '+kind+'</p>':'')+'<div class="sec-title"><span>فاکتورها</span><span class="mut num">'+fa(inv.length)+' مورد</span></div>'+(inv.length&&(toks.length||(F.st&&F.st!=='all')||F.act||(F.per&&F.per!=='all'))?'<dl class="kv num"><dt>جمع مبلغ فاکتورهای پیداشده</dt><dd>'+money(sumA)+'</dd><dt>مانده‌ی وصول‌نشده‌ی آن‌ها</dt><dd>'+money(sumR)+'</dd></dl>':'')+(inv.length?'<div class="list">'+cap(inv,invRow)+'</div>':empty(nq?'فاکتوری با این جست‌وجو پیدا نشد.':'هنوز فاکتوری صادر نشده.'));
   h+='<div class="sec-title"><span>پیش‌فاکتورها</span><span class="mut num">'+fa(act.length)+' مورد</span></div>'+(act.length?'<div class="list">'+cap(act,proRow)+'</div>':empty(nq?'پیش‌فاکتور فعالی نیست.':'پیش‌فاکتوری با این جست‌وجو پیدا نشد.'));
   if(arch.length)h+='<details class="faq"><summary>بایگانی پیش‌فاکتورها (ردشده و منقضی) — '+fa(arch.length)+' مورد</summary><div class="list">'+cap(arch,proRow)+'</div><div class="acts"><button class="btn danger sm" data-act="proPurge">پاک‌کردن همه‌ی بایگانی</button></div></details>';
