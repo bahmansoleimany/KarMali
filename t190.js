@@ -8,14 +8,14 @@ await pg.waitForTimeout(200);
 // manual entry: click manual half of the entry tile
 await pg.click('[data-act="qtime"][data-k="in"]');await pg.waitForTimeout(200);
 ok('small sheet has only time',await pg.evaluate(()=>!!document.querySelector('#qt-t')&&!document.querySelector('#df-next')));
-await pg.fill('#qt-t','06:00');await pg.click('#sheet [data-sheet="0"]');await pg.waitForTimeout(200);
+await pg.fill('#qt-t','00:02');await pg.click('#sheet [data-sheet="0"]');await pg.waitForTimeout(200);
 const r1=await pg.evaluate(()=>{const d=S.days.find(x=>x.pid==='h1');return d&&{in:d.in,out:d.out}});
-ok('entry saved without exit',r1&&r1.in==='06:00'&&!r1.out,JSON.stringify(r1));
+ok('entry saved without exit',r1&&r1.in==='00:02'&&!r1.out,JSON.stringify(r1));
 await pg.evaluate(()=>{ui.tab='quick';render()});await pg.waitForTimeout(200);
 await pg.click('[data-act="qtime"][data-k="out"]');await pg.waitForTimeout(200);
-await pg.fill('#qt-t','05:00');await pg.click('#sheet [data-sheet="0"]');await pg.waitForTimeout(200);
+await pg.fill('#qt-t','00:01');await pg.click('#sheet [data-sheet="0"]');await pg.waitForTimeout(200);
 ok('exit before entry blocked',await pg.evaluate(()=>!S.days[0].out));
-await pg.fill('#qt-t','06:01');await pg.evaluate(()=>{document.querySelector('#sheet [data-sheet="0"]').click()});await pg.waitForTimeout(200);
+await pg.fill('#qt-t','00:03');await pg.evaluate(()=>{document.querySelector('#sheet [data-sheet="0"]').click()});await pg.waitForTimeout(200);
 const r2=await pg.evaluate(()=>S.days[0].out);
 ok("exit saved",!!r2,String(r2));
 // rounding

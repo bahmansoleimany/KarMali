@@ -1,0 +1,24 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:400,height:850}});const errs=[];pg.on('pageerror',e=>errs.push(e.message));
+await pg.goto('file:///home/claude/w18/index.html');await pg.waitForTimeout(500);
+let f=0;const ok=(n,c)=>{console.log((c?'PASS ':'FAIL ')+n);if(!c)f++};
+await pg.evaluate(()=>{S.settings.ob=Object.assign(S.settings.ob||{},{done:true});try{obHide()}catch(e){}
+ S.clients=[{id:'c1',name:'شرکت آرمه‌نو',kind:'company',abbr:'ARM'},{id:'c2',name:'مهندس بهرامی',kind:'person',abbr:'BHR'}];
+ S.projects=[Object.assign(newProject('fixed'),{id:'p1',name:'کارگاه شمال',clientId:'c1'}),Object.assign(newProject('invoice'),{id:'p2',name:'نقشه‌برداری برج',clientId:'c1'}),Object.assign(newProject('hourly'),{id:'p3',name:'ویلا',clientId:'c2'}),Object.assign(newProject('invoice'),{id:'p4',name:'فروش روزمره',daily:true,clientId:''})];
+ ui.tab='money';ui.mtab='report';ui.rmode='month';ui.rpid='p1';render()});
+await pg.evaluate(()=>window.scrollTo(0,0));await pg.waitForTimeout(300);
+await pg.screenshot({path:'/home/claude/tests/r1.png'});
+await pg.click('[data-act=rpick]');await pg.waitForTimeout(300);
+await pg.screenshot({path:'/home/claude/tests/r2.png'});
+ok('list has groups',await pg.evaluate(()=>document.querySelectorAll('#rp-l [data-rp]').length)>=6);
+await pg.fill('#rp-q','ویلا');
+ok('search narrows',await pg.evaluate(()=>document.querySelectorAll('#rp-l [data-rp]').length)<=2);
+await pg.click('#rp-l [data-rp=p3]');await pg.waitForTimeout(300);
+ok('picked',await pg.evaluate(()=>ui.rpid==='p3'));
+await pg.click('[data-act=rmode][data-m=over]');await pg.waitForTimeout(200);
+await pg.click('[data-act=ropts]');await pg.waitForTimeout(200);
+await pg.selectOption('#ro-c','work');await pg.selectOption('#ro-b','year');await pg.click('[data-sheet="0"]');await pg.waitForTimeout(300);
+ok('opts applied',await pg.evaluate(()=>ui.rcont==='work'&&ui.rbrk==='year'));
+await pg.evaluate(()=>window.scrollTo(0,0));await pg.screenshot({path:'/home/claude/tests/r3.png'});
+ok('no overflow',await pg.evaluate(()=>document.documentElement.scrollWidth<=400));
+console.log(errs,'FAILS',f);await b.close()})();

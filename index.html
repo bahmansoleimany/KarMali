@@ -122,6 +122,17 @@ b,strong{font-weight:700}
 .st-dark{--st:var(--dark-bg);--stbg:var(--dark-bg);--stink:var(--dark)}
 .st-pink{--st:#d9788f;--stbg:rgba(236,130,160,.16);--stink:#b0405f}
 .st-blue{--st:var(--credit);--stbg:var(--credit-bg);--stink:var(--credit)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:16px;background:var(--soft);border:1px solid var(--glass-b)}
+.seg button{border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:calc(13px*var(--fs,1));min-height:38px;border-radius:12px;cursor:pointer;padding:4px 6px}
+.seg button.on{background:var(--grad);color:var(--brand-ink);box-shadow:0 4px 10px -4px var(--brand)}
+.pick,.opt{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:8px 14px;border-radius:14px;border:1px solid var(--glass-b);background:var(--glass);color:var(--ink);font:inherit;cursor:pointer;text-align:start}
+.pick b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.opt{min-height:40px;font-size:calc(13px*var(--fs,1))}
+.pick .chev,.opt .chev{margin-inline-start:auto;font-size:16px}
+.rcard{display:grid;gap:10px}
+.acts.two{display:grid;grid-template-columns:1fr 1fr}.acts.two .btn{width:100%}
+.row.sel{border-color:var(--brand);background:var(--soft)}
+mark{background:rgba(255,200,40,.45);color:inherit;border-radius:3px;padding:0 1px}
 .item{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:12px 14px;border:1.5px solid var(--st);background:var(--stbg);color:var(--stink);border-radius:18px;cursor:pointer;text-align:right;width:100%;font:inherit;transition:transform .22s var(--spring)}
 .item:active{transform:scale(.97)}
 .item.st-dark{color:#fff}
@@ -1390,7 +1401,9 @@ function invSync(){const d=ui.invDraft;if(!d||!$('#iv-date'))return;d.date=jdate
   const g=id=>$('#'+id);if(g('iv-st'))d.sub=val('iv-st').trim();if(g('iv-cur'))d.cur=val('iv-cur');if(g('iv-oid'))d.oId=g('iv-oid').checked;if(g('iv-abbr'))d.abbr=val('iv-abbr');
   if(g('iv-paper'))d.paper=val('iv-paper');if(g('iv-dig'))d.digits=val('iv-dig');if(g('iv-prof'))d.profId=val('iv-prof');if(g('iv-sign'))d.signId=val('iv-sign');if(g('iv-stamp'))d.stampId=val('iv-stamp');if(g('iv-spos'))d.stampPos=val('iv-spos');if(g('iv-sname'))d.sname=g('iv-sname').checked;
   if(g('pq-valid'))d.valid=Math.max(1,Math.round(num(val('pq-valid')))||15);if(g('pq-pre-t')){d.preT=val('pq-pre-t');const pv=num(val('pq-pre-v'));d.preV=d.preT==='pct'?pv:Math.round(fromDisp(pv))}if(g('pq-act'))d.pid=val('pq-act');
-  if(g('iv-tsvc')&&d.tTouched){d.tSvc=g('iv-tsvc').checked;d.tGoods=g('iv-tgoods').checked}}
+  if(g('iv-tsvc')&&d.tTouched){d.tSvc=g('iv-tsvc').checked;d.tGoods=g('iv-tgoods').checked}
+  if(g('qb-fam'))d.buyer={fam:val('qb-fam').trim(),first:val('qb-first').trim(),phone:val('qb-phone').trim(),addr:val('qb-addr').trim()};
+  if(g('qb-pay')){d.payNow=g('qb-pay').checked;d.payAcct=val('qb-acct')}}
 function invSess(d){return unbilled(d.pid).filter(x=>d.ids.includes(x.id)).sort((x,y)=>x.date<y.date?-1:1)}
 function updInv(){const d=ui.invDraft;if(!d||!$('#iv-pay'))return;invSync();const c=invCalc(d,invSess(d));$('#iv-sub').textContent=money(c.sub);$('#iv-da').textContent=c.da?money(-c.da):'—';$('#iv-pay').textContent=money(c.pay)}
 const chk=(id,lab,on)=>'<label class="chk"><input type="checkbox" id="'+id+'"'+(on?' checked':'')+'>'+lab+'</label>';
@@ -1421,20 +1434,29 @@ function openInvoice(pid,keep){
   const d=ui.invDraft,ss=invSess(d),c=invCalc(d,ss),nn=nextNo(p,false),cl=C(p.clientId);
   const rowH=c.rows.map((r,i)=>'<div class="ph ivr"><span class="ivn num">'+fa(i+1)+'</span><span class="ivd">'+esc(r.desc)+(lineSub(r)?'<br><small class="mut num">'+lineSub(r)+'</small>':'')+'</span><b class="num">'+money(r.total,false)+'</b>'+(r.sess?'':'<button class="btn sm" data-act="ivEdit" data-i="'+r.idx+'">ویرایش</button>')+'</div>').join('');
   const dv=d.discType==='pct'?d.disc:toDisp(d.disc);
-  const body='<dl class="kv num"><dt>شماره‌ی فاکتور</dt><dd>'+fa(nn.no)+'</dd><dt>کارفرما</dt><dd>'+esc(clientName(p.clientId))+'</dd></dl>'+
+  const qd=!!d.quick,hubP=!!p.daily,by=d.buyer||{};
+  const qHead=qd?fld('فاکتور برای',sel('qi-act',[['__d','مشتری روزمره (فروش روزمره)']].concat(invActs().filter(x=>!x.daily).map(x=>[x.id,x.name+' — '+clientName(x.clientId)])),hubP?'__d':d.pid),'qi-act'):'';
+  const buyerH=qd&&hubP?'<p class="lbl">مشخصات مشتری (روی فاکتور می‌آید)</p><div class="g2">'+fld('فامیل',inp('qb-fam',by.fam||'','list="dl-cust" autocomplete="off"'),'qb-fam')+fld('نام (اختیاری)',inp('qb-first',by.first||'','autocomplete="off"'),'qb-first')+'</div>'+
+    fld('شماره تماس (اختیاری)',inp('qb-phone',by.phone||'','inputmode="tel" dir="ltr" autocomplete="off"'),'qb-phone')+fld('آدرس (اختیاری)',inp('qb-addr',by.addr||'','autocomplete="off"'),'qb-addr')+
+    '<datalist id="dl-cust">'+CU().map(x=>'<option value="'+esc(x.fam)+'">').join('')+'</datalist>':'';
+  const accL=(S.settings.banks||[]).map(bankLabel).concat(S.settings.accounts||[]).filter((a,i,L)=>a&&L.indexOf(a)===i);
+  const payH=qd?'<div class="chks">'+chk('qb-pay','دریافت وجه همین الان (فاکتور تسویه‌شده ثبت شود)',!!d.payNow)+'</div>'+fld('به چه حسابی',sel('qb-acct',[['','—']].concat(accL.map(a=>[a,a])),d.payAcct||''),'qb-acct'):'';
+  const body=qHead+'<dl class="kv num"><dt>شماره‌ی فاکتور</dt><dd>'+fa(nn.no)+'</dd>'+(hubP?'':'<dt>کارفرما</dt><dd>'+esc(clientName(p.clientId))+'</dd>')+'</dl>'+
     '<p class="lbl">ردیف‌های فاکتور</p><div class="list">'+rowH+'</div>'+
-    '<div class="acts"><button class="btn sm" data-act="ivAdd" data-k="item">+ افزودن ردیف</button></div><p class="mut">هر ردیف شرح و قیمت دارد؛ تعداد و واحد اختیاری است. اگر در هیچ ردیفی تعداد ننویسید، ستون‌های تعداد و واحد چاپ نمی‌شود. جمع همه‌ی ردیف‌ها پایین فاکتور می‌آید.</p>'+
+    '<div class="acts"><button class="btn sm" data-act="ivAdd" data-k="item">+ افزودن ردیف</button></div><p class="mut">هر ردیف شرح و قیمت دارد؛ تعداد و واحد اختیاری است. اگر در هیچ ردیفی تعداد ننویسید، ستون‌های تعداد و واحد چاپ نمی‌شود. جمع همه‌ی ردیف‌ها پایین فاکتور می‌آید.</p>'+buyerH+
     '<div class="g2">'+fld('نوع تخفیف',sel('iv-dt',[['pct','درصد'],['amt','مبلغ ثابت ('+unit()+')']],d.discType),'iv-dt')+fld('مقدار تخفیف','<input type="text" inputmode="decimal" id="iv-dv" data-money value="'+(dv?fmtNum(dv):'')+'" autocomplete="off">','iv-dv')+'</div>'+
     '<dl class="kv num"><dt>جمع ردیف‌ها</dt><dd id="iv-sub">'+money(c.sub)+'</dd><dt>تخفیف</dt><dd id="iv-da">'+(c.da?money(-c.da):'—')+'</dd><dt class="tot">مبلغ قابل پرداخت</dt><dd class="tot" id="iv-pay">'+money(c.pay)+'</dd></dl>'+
     fld('تاریخ صدور فاکتور',jdateField('iv-date',d.date))+fld('گرد کردن مبلغ نهایی',sel('iv-rnd',[['near','نزدیک‌ترین هزار ریال'],['up','به بالا'],['down','به پایین'],['off','بدون گرد کردن']],S.settings.rnd||'near'),'iv-rnd')+optsHTML(d,c.rows)+fld('یادداشت داخلی (روی فاکتور نمی‌آید)',inp('iv-note',d.note),'iv-note')+
-    '<p class="mut">بعد از صدور، جلسه‌ها از حالت فاکتورنشده بیرون می‌آیند و «مبلغ قابل پرداخت» به مطالبات اضافه می‌شود. رنگ معوق از تاریخ صدور حساب می‌شود.</p>';
+    payH+'<p class="mut">بعد از صدور، جلسه‌ها از حالت فاکتورنشده بیرون می‌آیند و «مبلغ قابل پرداخت» به مطالبات اضافه می‌شود. رنگ معوق از تاریخ صدور حساب می‌شود.</p>';
   openSheet('صدور فاکتور — '+p.name,body,[{label:'صدور فاکتور',cls:'pri',fn:()=>{
     invSync();const c2=invCalc(d,invSess(d));if(c2.pay<=0){toast('مبلغ قابل پرداخت صفر است');return false}
+    if(d.quick&&p.daily&&!(d.buyer&&d.buyer.fam)){toast('فامیل مشتری را بنویسید');return false}
     const RA=rndCalc(c2.pay,val('iv-rnd'));S.settings.rnd=val('iv-rnd')||'near';const n2=nextNo(p,true),sess=invSess(d),tf=titleFlags(c2.rows,d.tSvc,d.tGoods);
     const lines=c2.rows.map(r=>({k:r.sess?(r.k||'svc'):(r.qty>0?'item':'svc'),desc:r.desc,unit:r.unit||'',qty:r.qty||0,price:r.price||0,total:r.total,sess:!!r.sess}));
     const j={id:uid(),pid,title:'فاکتور '+n2.no,no:n2.no,date:d.date,invoiceDate:d.date,amount:RA.v,roundAdj:RA.adj,subtotal:c2.sub,discType:d.discType,disc:d.disc,discAmt:c2.da,lines,when:'',note:d.note.trim(),sessIds:sess.map(x=>x.id),bankId:d.bank||'',cur:d.cur,sub:d.sub||'',oId:!!d.oId,
       paper:d.paper||'auto',digits:d.digits||'',profId:d.profId||'',signId:d.signId||'',stampId:d.stampId||'',stampPos:d.stampPos||'',tSvc:tf.tS,tGoods:tf.tG};
-    S.jobs.push(j);sess.forEach(x=>{x.invId=j.id});if(j.bankId)S.settings.lastBank=j.bankId;ui.ssel=[];ui.invDraft=null;saveS();render();toast('فاکتور '+fa(n2.no)+' صادر شد');setTimeout(()=>openInvoiceView(j.id),400)}}]);
+    if(d.quick&&p.daily){const b=d.buyer||{};j.buyer={name:[b.first,b.fam].filter(Boolean).join(' '),phone:b.phone||'',addr:b.addr||'',cid:cuSave(b)};j.title+=' — '+j.buyer.name}
+    S.jobs.push(j);sess.forEach(x=>{x.invId=j.id});if(d.quick&&d.payNow)S.pays.push({id:uid(),pid,date:d.date,amount:j.amount,title:'بابت فاکتور',acct:d.payAcct||'',tt:'job',tk:j.id});if(j.bankId)S.settings.lastBank=j.bankId;ui.ssel=[];ui.invDraft=null;saveS();render();toast('فاکتور '+fa(n2.no)+' صادر شد');setTimeout(()=>openInvoiceView(j.id),400)}}]);
 }
 function openLine(kind,idx){
   const d=ui.invDraft;if(!d)return;const ex=idx>=0?d.lines[idx]:null,l=ex||{desc:'',unit:'',qty:0,price:0,total:0};
@@ -1506,7 +1528,7 @@ async function drawInvoice(j,force){
       xr=x0}y+=h};
   const F=440+(j.pro&&j.preAmt>0?48:0)+(!j.pro&&j.roundAdj?48:0);
   newPage();head(true);
-  party(DW-M-bw,'فروشنده',sl.name,sl.phone,sl.addr);party(M,'خریدار',cl.name,cl.phone,cl.addr);y+=176;
+  party(DW-M-bw,'فروشنده',sl.name,sl.phone,sl.addr);party(M,'خریدار',(j.buyer||cl).name,(j.buyer||cl).phone,(j.buyer||cl).addr);y+=176;
   rowDraw(heads,56,true);
   const rows=L.map((l,i)=>{const lines=wrap(l.desc,cw[1]-28,26,400,3),cells=hasQ?[fa(i+1),'',l.qty>0?fa(fmtD(l.qty)):'—',l.qty>0?(l.unit||'—'):'—',l.qty>0&&l.price?mv(l.price):'—',mv(l.total)]:[fa(i+1),'',mv(l.total)];return{cells,h:Math.max(52,lines.length*36+16),lines}});
   while(rows.length<2)rows.push({cells:hasQ?['','','','','','']:['','',''],h:52,lines:[]});
@@ -1565,14 +1587,14 @@ async function exportInvPdf(jid){
 }
 function invReport(j){
   const p=P(j.pid)||{name:'',clientId:''},bk=(S.settings.banks||[]).find(x=>x.id===j.bankId);
-  const meta=[['شماره‌ی فاکتور',fa(j.no||'')],['کارفرما',clientName(p.clientId)],['فعالیت',p.name],['تاریخ صدور',fmtJs(j.invoiceDate)]];
+  const meta=[['شماره‌ی فاکتور',fa(j.no||'')],['کارفرما',buyerName(j)],['فعالیت',p.name],['تاریخ صدور',fmtJs(j.invoiceDate)]];
   if(bk){meta.push(['حساب دریافت',bankLabel(bk)]);if(bk.holder)meta.push(['به نام',bk.holder]);if(bk.card)meta.push(['شماره کارت',fa(grp4(bk.card))]);if(bk.sheba)meta.push(['شماره شبا','IR'+fa(bk.sheba)])}
   const L=invLines(j),rows=L.map((l,i)=>[fa(i+1),stripDate(l.desc),l.unit||'—',l.qty?fmtD(l.qty):'—',l.price?{m:l.price}:'—',{m:l.total}]);
   const sum=[['جمع ردیف‌ها',{m:j.subtotal==null?j.amount:j.subtotal}]];
   if(j.discAmt>0)sum.push(['تخفیف'+(j.discType==='pct'?' ('+fa(j.disc)+' درصد)':''),{m:-j.discAmt}]);
   if(j.roundAdj)sum.push(['گرد کردن',{m:j.roundAdj}]);
   sum.push(['مبلغ قابل پرداخت',{m:j.amount}]);
-  return{title:'فاکتور شماره‌ی '+fa(j.no||''),sub:fmtJs(j.invoiceDate)+' · '+esc(clientName(p.clientId)),meta,sum,file:'فاکتور-'+(j.no||j.id),
+  return{title:'فاکتور شماره‌ی '+fa(j.no||''),sub:fmtJs(j.invoiceDate)+' · '+esc(buyerName(j)),meta,sum,file:'فاکتور-'+(j.no||j.id),
     tables:[{name:'ردیف‌های فاکتور',head:['ردیف','شرح','واحد','تعداد','قیمت واحد ('+unit()+')','مبلغ ('+unit()+')'],rows}]};
 }
 function invLinesHTML(j){
@@ -1621,7 +1643,24 @@ function openBank(id){
 }
 
 /* ---- 1.5: clients page ---- */
-const clientWord=c=>c&&c.kind==='person'?'کارفرما':'شرکت';
+const clientWord=c=>c&&c.kind==='daily'?'':c&&c.kind==='person'?'کارفرما':'شرکت';
+const CU=()=>S.cust||(S.cust=[]);
+const nk=s=>String(s==null?'':s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\u064b-\u065f]/g,' ').toLowerCase();
+const buyerName=j=>j&&j.buyer?j.buyer.name:clientName((P(j&&j.pid)||{}).clientId);
+function dailyHub(){let p=S.projects.find(x=>x.daily);if(p)return p;
+  let c=S.clients.find(x=>x.kind==='daily');if(!c){c={id:uid(),name:'فروش روزمره',phone:'',kind:'daily',abbr:'',addr:'',title:''};c.abbr=autoAbbr(c.name,c.id);S.clients.push(c)}
+  p=Object.assign(newProject('invoice'),{name:'فروش روزمره',clientId:c.id,daily:true});S.projects.push(p);saveS();return p}
+function cuFind(by){const ph=nk(by.phone||'').replace(/\D/g,''),fm=nk(by.fam||'').trim();
+  return CU().find(x=>(ph.length>=7&&nk(x.phone).replace(/\D/g,'')===ph)||(!ph&&fm&&nk(x.fam).trim()===fm&&nk(x.first||'').trim()===nk(by.first||'').trim()))}
+function cuSave(by){let c=cuFind(by);if(!c){c={id:uid(),fam:'',first:'',phone:'',addr:''};CU().push(c)}
+  Object.assign(c,{fam:by.fam||c.fam,first:by.first||c.first,phone:by.phone||c.phone,addr:by.addr||c.addr});return c.id}
+function quickInv(){
+  const st=S.settings,h=dailyHub(),ok=(L,id)=>(L||[]).some(x=>x.id===id)?id:'',first=L=>((L||[])[0]||{}).id||'';
+  ui.invDraft={pid:h.id,quick:true,ids:[],lines:[],discType:'pct',disc:0,date:todayISO(),bank:st.lastBank||'',note:'',cur:'rial',sub:'',oId:false,abbr:'',paper:'auto',digits:'',sname:true,
+    buyer:{fam:'',first:'',phone:'',addr:''},payNow:false,payAcct:'',
+    profId:first(st.profiles),signId:first(st.signs),stampId:first((st.stamps||[]).filter(x=>x.img)),stampPos:''};
+  openInvoice(h.id,true)}
+
 function spClients(){
   const L=S.clients;
   return '<section class="card"><h2>شرکت‌ها و کارفرماها</h2><p class="mut">برای افزودن، ویرایش یا حذف. کارفرمایی که فعالیت دارد حذف نمی‌شود؛ اول فعالیت‌هایش را به کارفرمای دیگر منتقل کنید.</p>'+
@@ -1932,20 +1971,21 @@ function reportView(){
   if(!S.projects.length)return empty('فعالیتی برای گزارش نیست.');
   if(!P(ui.rpid)&&ui.rpid!=='all'&&String(ui.rpid||'').indexOf('c:')!==0)ui.rpid=S.projects[0].id;
   const p=P(ui.rpid),r=buildReport();
-  let h='<div class="card"><div class="fld"><label for="selR">فعالیت</label><select id="selR" data-sel="rpid"><option value="all"'+(ui.rpid==='all'?' selected':'')+'>همه‌ی فعالیت‌ها</option>'+S.clients.filter(c=>S.projects.some(q=>q.clientId===c.id)).map(c=>'<option value="c:'+c.id+'"'+(ui.rpid==='c:'+c.id?' selected':'')+'>کارفرما: '+esc(c.name)+'</option>').join('')+S.projects.map(x=>'<option value="'+x.id+'"'+(x.id===ui.rpid?' selected':'')+'>'+esc(x.name)+(x.closed?' (بسته)':'')+'</option>').join('')+'</select></div>'+
-    '<div class="acts"><button class="btn sm '+(ui.rmode==='month'?'pri':'')+'" data-act="rmode" data-m="month">گزارش ماهانه</button><button class="btn sm '+(ui.rmode==='range'?'pri':'')+'" data-act="rmode" data-m="range">بازه‌ی دلخواه</button><button class="btn sm '+(ui.rmode==='final'?'pri':'')+'" data-act="rmode" data-m="final">گزارش کامل فعالیت</button></div>'+(ui.rmode==='range'?rangeBar():'')+
-    (ui.rmode==='month'&&p?'<div class="ml"><button class="btn sm" data-act="rprev">قبلی ›</button><span class="t">'+monthTitle(ui.rjy,ui.rjm)+'</span><button class="btn sm" data-act="rnext">‹ بعدی</button></div>':'')+
-    (()=>{const isOv=ui.rmode==='over'||!p,seg=(k,cur,opts)=>'<div class="acts">'+opts.map(o=>'<button class="btn sm '+(cur===o[0]?'pri':'')+'" data-act="rset" data-k="'+k+'" data-v="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>';
-      return seg('rcont',ui.rcont||'both',[['both','کارکرد و مالی'],['work','فقط کارکرد'],['money','فقط مالی']])+
-      '<div class="acts"><button class="btn sm '+(isOv?'pri':'')+'" data-act="rmode" data-m="over">نمای کلی (ماه / سال / کل)</button></div>'+
-      (isOv?seg('rbrk',ui.rbrk||'month',[['month','ماه به ماه'],['year','سال به سال'],['total','جمع کل']])+'<div class="fld"><label for="selY">سال</label><select id="selY" data-sel="ryear"><option value="">همه‌ی سال‌ها</option>'+ovYears(ui.rpid||'all').map(y=>'<option value="'+y+'"'+(String(ui.ryear)===y?' selected':'')+'>'+fa(y)+'</option>').join('')+'</select></div>':'')})()+
-    '<div class="acts"><button class="btn pri" data-act="xlsx">خروجی اکسل</button><button class="btn pri" data-act="pdf">خروجی PDF</button></div></div>';
+  const isOv=ui.rmode==='over'||!p;
+  const pickName=ui.rpid==='all'?'همه‌ی فعالیت‌ها':String(ui.rpid).indexOf('c:')===0?'کارفرما: '+esc(clientName(ui.rpid.slice(2))):esc(p.name)+(p.closed?' (بسته)':'');
+  const cont={both:'کارکرد و مالی',work:'فقط کارکرد',money:'فقط مالی'}[ui.rcont||'both'],brk={month:'ماه به ماه',year:'سال به سال',total:'جمع کل'}[ui.rbrk||'month'];
+  let h='<div class="card rcard"><button class="pick" data-act="rpick"><span class="mut">فعالیت</span><b>'+pickName+'</b><span class="chev">⌄</span></button>'+
+    '<div class="seg">'+[['month','ماهانه'],['range','بازه'],['final','کامل'],['over','نمای کلی']].map(m=>'<button class="'+((isOv?'over':ui.rmode)===m[0]?'on':'')+'" data-act="rmode" data-m="'+m[0]+'">'+m[1]+'</button>').join('')+'</div>'+
+    (ui.rmode==='range'&&!isOv?rangeBar():'')+
+    (ui.rmode==='month'&&p&&!isOv?'<div class="ml"><button class="btn sm" data-act="rprev">قبلی ›</button><span class="t">'+monthTitle(ui.rjy,ui.rjm)+'</span><button class="btn sm" data-act="rnext">‹ بعدی</button></div>':'')+
+    '<button class="opt" data-act="ropts"><span class="mut">گزینه‌ها:</span> '+cont+(isOv?' · '+brk+(ui.ryear?' · '+fa(ui.ryear):''):'')+'<span class="chev">⌄</span></button>'+
+    '<div class="acts two"><button class="btn pri" data-act="xlsx">خروجی اکسل</button><button class="btn pri" data-act="pdf">خروجی PDF</button></div></div>';
   h+='<div class="paper" id="paper">'+reportHTML(r)+'</div>';
   return h;
 }
 
 function projectsView(){
-  let h='<div class="acts"><button class="btn pri" data-act="newProject">فعالیت جدید</button><button class="btn" data-act="newClient">کارفرمای جدید</button>'+(obAOnly()?'<button class="btn" data-act="obSalaried">افزودن فعالیت حقوق‌بگیری</button>':'')+'</div>';
+  let h='<div class="acts"><button class="btn pri" data-act="newProject">فعالیت جدید</button><button class="btn" data-act="newClient">کارفرمای جدید</button><button class="btn" data-act="quickInv">صدور فاکتور سریع</button>'+(obAOnly()?'<button class="btn" data-act="obSalaried">افزودن فعالیت حقوق‌بگیری</button>':'')+'</div>';
   const ordered=S.projects.slice().sort((a,b)=>(a.closed?1:0)-(b.closed?1:0));
   if(!ordered.length)h+=empty('هنوز فعالیتی ندارید.');
   ordered.forEach(p=>{
@@ -2027,8 +2067,16 @@ const H_CB={
   cbSend:()=>cbSendSheet()
 };
 
-const APP_VER='1.20.0';
+const APP_VER='1.21.0';
 const VERS=[
+ {v:'1.21.0',t:'فاکتور سریع، جست‌وجوی هوشمند و گزارش مرتب‌تر',items:[
+  'دکمهٔ «صدور فاکتور سریع» در تب فعالیت‌ها و تب فاکتورها: یا یکی از فعالیت‌های فاکتوری را برمی‌گزینید یا «مشتری روزمره». برای مشتری روزمره فقط فامیل لازم است؛ نام، شماره تماس و آدرس اختیاری‌اند و روی فاکتور می‌آیند.',
+  'همهٔ فاکتورهای مشتری روزمره زیر فعالیت خودکار «فروش روزمره» با یک ردیف شمارهٔ مشترک ثبت می‌شوند. مشتری با شماره تماس یا فامیل شناخته می‌شود و دفعهٔ بعد مشخصاتش خودکار پر می‌شود.',
+  'گزینهٔ «دریافت وجه همین الان»: فاکتور هم‌زمان با واریز ثبت و تسویه می‌شود؛ بدون آن، فاکتور «وصول‌نشده» می‌ماند.',
+  'جست‌وجوی فاکتورها هوشمند شد: نام، فامیل، شماره تماس، آدرس، شرح ردیف‌ها، شماره، مبلغ و تاریخ؛ هر کلمهٔ تازه دامنه را کوچک‌تر می‌کند، بخش پیداشده رنگی می‌شود و جمع مبلغ نتایج دیده می‌شود.',
+  'دکمهٔ «فیلتر» کنار جست‌وجو: ترتیب (تاریخ، مبلغ، نام)، وضعیت، بازهٔ زمانی و فعالیت.',
+  'تب گزارش مرتب‌تر شد: انتخاب فعالیت در پنجرهٔ جست‌وجودار و گروه‌بندی‌شده با نام شرکت یا شخص، چهار حالت گزارش در یک نوار، و بقیهٔ گزینه‌ها داخل یک پنجرهٔ بازشو.',
+ ]},
  {v:'1.20.0',t:'کد همکاری و ارسال به کارفرما',items:[
   'تنظیمات ← «همکاری با کارفرما»: با نام شما یک «کد همکاری» یکتا ساخته می‌شود (سه حرف از نام، یک عدد چهاررقمی یک‌طرفه و رقم کنترل).',
   'دکمهٔ «ارسال کارکرد یا فاکتور»: کارکرد یک ماه (ورود، خروج، نهار، مرخصی‌ها و جمع ساعت‌ها، بدون مبلغ حقوق) یا یک فاکتور صادرشده را به‌صورت فایل یا متن برای کارفرما می‌سازد؛ فایل نسخه، کد و رقم کنترل دارد.',
@@ -3038,7 +3086,7 @@ const H={
   offDel:d=>{const o=OFF().find(x=>x.id===d.id);if(!o)return;confirmSheet('این تهاتر برگردانده شود؟','برگردانده شود',()=>{S.offsets=OFF().filter(x=>x!==o);saveS();render();toast('تهاتر برگشت');return true})},lawCalc:d=>openLawCalc(d.pid),editPay:d=>{if(Date.now()-(ui.supClick||0)<700)return;openPay({id:d.id})},
   newClaim:d=>openClaim(d.pid||null),newJob:d=>openJob(d.pid),
   newProject:()=>openProject(),editProject:d=>openProject(d.pid),
-  newClient:()=>openClient(),editClient:d=>openClient(d.id),
+  quickInv:()=>quickInv(),newClient:()=>openClient(),editClient:d=>openClient(d.id),
   sanAsk:d=>{const p=P(d.pid);p.sanBreaks=(p.sanBreaks||[]).filter(x=>x.to!==d.to).concat([{to:d.to,choice:d.v}]);saveS();render()},
   closeProj:d=>closeProject(d.pid),
   reopen:d=>{const p=P(d.pid);confirmSheet('فعالیت دوباره باز و قابل ویرایش شود؟','باز شود',()=>{p.closed=false;p.endDate=null;saveS();render();toast('فعالیت باز شد');return true})},
@@ -3086,6 +3134,9 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='iv-dv')updInv()});
 document.addEventListener('change',async e=>{if(e.target.id==='iv-dt')updInv();
+  if(e.target.id==='qi-act'&&ui.invDraft&&ui.invDraft.quick){invSync();const v=val('qi-act');ui.invDraft.pid=v==='__d'?dailyHub().id:v;openInvoice(ui.invDraft.pid,true);return}
+  if((e.target.id==='qb-phone'||e.target.id==='qb-fam')&&ui.invDraft&&ui.invDraft.quick){const by={fam:val('qb-fam'),first:val('qb-first'),phone:val('qb-phone'),addr:val('qb-addr')},c=cuFind(by);
+    if(c){[['qb-fam','fam'],['qb-first','first'],['qb-phone','phone'],['qb-addr','addr']].forEach(([id,k])=>{const el=$('#'+id);if(el&&!el.value.trim()&&c[k])el.value=c[k]});toast('مشتری قبلی پیدا شد')}}
   if(e.target.id==='iv-bank'){const w=$('#iv-bw');if(w)w.textContent=bankWarn((S.settings.banks||[]).find(b=>b.id===e.target.value))}
   if((e.target.id==='iv-tsvc'||e.target.id==='iv-tgoods')&&ui.invDraft)ui.invDraft.tTouched=true;
   if(e.target.id==='stp-file'){const f=e.target.files&&e.target.files[0];if(!f)return;try{const im=await loadImg(f);const u=cleanSign(im,true);if(!u){toast('مهری پیدا نشد؛ روی کاغذ سفید و در نور بهتر دوباره عکس بگیرید');return}(S.settings.stamps||(S.settings.stamps=[])).push({id:uid(),label:'مهر '+fa((S.settings.stamps||[]).length+1),img:u,photo:true,pos:'r'});saveS();render();toast('مهر از روی عکس آماده شد')}catch(x){toast('خواندن عکس انجام نشد')}return}
@@ -3287,25 +3338,55 @@ function proConvert(id){
 }
 const normD=s=>String(s==null?'':s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).toLowerCase();
 function docsList(){
-  const nq=normD(ui.dq||'').trim(),q2=nq.replace(/[٬,]/g,''),CAP=60;
-  const hit=(o,extra)=>{if(!nq)return true;const p=P(o.pid)||{},h=normD([o.no,clientName(p.clientId),p.name,o.sub,fmtJs(o.invoiceDate||o.date),String(Math.round(toDisp(o.amount||0))),extra].join(' | '));return h.includes(nq)||h.includes(q2)};
+  const nq=nk(ui.dq||'').trim(),CAP=60,toks=nq.replace(/[٬,]/g,'').split(/\s+/).filter(Boolean),F=ui.dfl||{},fa0=F.st&&F.st!=='all';
+  const hay=(o,extra)=>{const p=P(o.pid)||{},cl=C(p.clientId)||{},b=o.buyer||{},d=o.invoiceDate||o.date||'',a=Math.round(toDisp(o.amount||0));
+    return nk([o.no,buyerName(o),b.phone||cl.phone,b.addr||cl.addr,p.name,o.sub,o.note,(o.lines||[]).map(l=>l.desc).join(' '),fmtJs(d),d,d.replace(/-/g,'/'),String(a),fmtNum(a),extra].join(' | ')).replace(/[٬,]/g,'')};
+  const hit=(o,extra)=>{if(!toks.length)return true;const h=hay(o,extra);return toks.every(t=>h.includes(t))};
+  const kind=toks.length?(toks.some(t=>/^\d{7,}$/.test(t)&&!/^1[34]\d\d/.test(t))?'شماره تماس':toks.some(t=>/^[a-z]{2,}\d*-/.test(t)||/^[a-z]{3}/.test(t))?'شماره فاکتور':toks.every(t=>/^[\d\/\-]+$/.test(t))?'مبلغ، تاریخ یا شماره':'نام، آدرس و شرح ردیف‌ها'):'';
+  const hl=t=>{let r=esc(t);toks.filter(x=>/[^\d\/\-]/.test(x)&&x.length>1).forEach(x=>{const e=x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');r=r.replace(new RegExp('('+e+')','gi'),'<mark>$1</mark>')});return r};
+  const tj=todayJ(),inPer=d=>{const pr=F.per||'all';if(pr==='all'||!d)return true;const j=toJ(d);
+    if(pr==='m')return j.jy===tj.jy&&j.jm===tj.jm;if(pr==='pm'){let y=tj.jy,m=tj.jm-1;if(m<1){m=12;y--}return j.jy===y&&j.jm===m}if(pr==='y')return j.jy===tj.jy;if(pr==='py')return j.jy===tj.jy-1;return true};
   const itc={};S.projects.forEach(p=>{if(p.type==='invoice')itemsOf(p).forEach(i=>{if(i.kind==='job')itc[i.key]=i})});
-  const inv=S.jobs.filter(j=>j.no).filter(j=>hit(j)).sort((a,b)=>(b.invoiceDate||'')<(a.invoiceDate||'')?-1:1);
-  const pq=PQ().filter(q=>hit(q,PRO_ST[proStat(q)])),act=pq.filter(q=>!proArch(q)).sort((a,b)=>(b.date||'')<(a.date||'')?-1:1),arch=pq.filter(proArch).sort((a,b)=>(b.date||'')<(a.date||'')?-1:1);
+  const remOf=j=>{const it=itc[j.id];return Math.max(0,(j.amount||0)-(it?it.paid:0))};
+  let inv=S.jobs.filter(j=>j.no).filter(j=>hit(j)&&inPer(j.invoiceDate)&&(!F.act||j.pid===F.act)&&(F.st==='unpaid'?remOf(j)>0.5:F.st==='paid'?remOf(j)<=0.5:F.st==='pro'?false:true));
+  const so=F.sort||'dd',cmpS={dd:(a,b)=>(b.invoiceDate||'')<(a.invoiceDate||'')?-1:1,da:(a,b)=>(a.invoiceDate||'')<(b.invoiceDate||'')?-1:1,ad:(a,b)=>(b.amount||0)-(a.amount||0),aa:(a,b)=>(a.amount||0)-(b.amount||0),nm:(a,b)=>String(buyerName(a)).localeCompare(String(buyerName(b)),'fa')};
+  inv=inv.sort(cmpS[so]||cmpS.dd);const sumA=inv.reduce((t,j)=>t+(j.amount||0),0),sumR=inv.reduce((t,j)=>t+remOf(j),0);
+  const pq=(fa0&&F.st!=='pro'?[]:PQ()).filter(q=>hit(q,PRO_ST[proStat(q)])&&inPer(q.date)&&(!F.act||q.pid===F.act)),act=pq.filter(q=>!proArch(q)).sort((a,b)=>(b.date||'')<(a.date||'')?-1:1),arch=pq.filter(proArch).sort((a,b)=>(b.date||'')<(a.date||'')?-1:1);
   const cap=(L,fn)=>L.slice(0,CAP).map(fn).join('')+(L.length>CAP?'<p class="mut">'+fa(L.length-CAP)+' مورد دیگر هم هست؛ برای پیدا کردن، جست‌وجو را دقیق‌تر کنید.</p>':'');
-  const invRow=j=>{const it=itc[j.id],p=P(j.pid)||{};return '<button class="item st-'+(it?it.st.c:'green')+'" data-act="openInvDoc" data-id="'+j.id+'"><span><span class="t num">'+esc(j.no)+' · '+esc(clientName(p.clientId))+'</span><br><span class="s">'+fmtJ(j.invoiceDate,false)+(it?' · '+esc(it.st.text):'')+'</span></span><span class="a num">'+money(j.amount,false)+'<small>'+unit()+'</small></span></button>'};
+  const invRow=j=>{const it=itc[j.id],p=P(j.pid)||{};return '<button class="item st-'+(it?it.st.c:'green')+'" data-act="openInvDoc" data-id="'+j.id+'"><span><span class="t num">'+hl(j.no)+' · '+hl(buyerName(j))+'</span><br><span class="s">'+fmtJ(j.invoiceDate,false)+(it?' · '+esc(it.st.text):'')+((j.buyer&&j.buyer.phone)?' · '+hl(j.buyer.phone):'')+'</span></span><span class="a num">'+money(j.amount,false)+'<small>'+unit()+'</small></span></button>'};
   const proRow=q=>{const p=P(q.pid)||{},s=proStat(q);return '<button class="item st-pink" data-act="openProDoc" data-id="'+q.id+'"><span><span class="t num">'+esc(q.no)+' · '+esc(clientName(p.clientId))+'</span><br><span class="s">'+fmtJ(q.date,false)+' · '+PRO_ST[s]+(s==='draft'||s==='sent'?' · اعتبار تا '+fmtJ(q.until,false):'')+'</span></span><span class="a num">'+money(q.amount,false)+'<small>'+unit()+'</small></span></button>'};
-  let h='<div class="sec-title"><span>فاکتورها</span><span class="mut num">'+fa(inv.length)+' مورد</span></div>'+(inv.length?'<div class="list">'+cap(inv,invRow)+'</div>':empty(nq?'فاکتوری با این جست‌وجو پیدا نشد.':'هنوز فاکتوری صادر نشده.'));
+  let h=(kind?'<p class="mut">جست‌وجو در: '+kind+'</p>':'')+'<div class="sec-title"><span>فاکتورها</span><span class="mut num">'+fa(inv.length)+' مورد</span></div>'+(inv.length&&(toks.length||(F.st&&F.st!=='all')||F.act||(F.per&&F.per!=='all'))?'<dl class="kv num"><dt>جمع مبلغ فاکتورهای پیداشده</dt><dd>'+money(sumA)+'</dd><dt>مانده‌ی وصول‌نشده‌ی آن‌ها</dt><dd>'+money(sumR)+'</dd></dl>':'')+(inv.length?'<div class="list">'+cap(inv,invRow)+'</div>':empty(nq?'فاکتوری با این جست‌وجو پیدا نشد.':'هنوز فاکتوری صادر نشده.'));
   h+='<div class="sec-title"><span>پیش‌فاکتورها</span><span class="mut num">'+fa(act.length)+' مورد</span></div>'+(act.length?'<div class="list">'+cap(act,proRow)+'</div>':empty(nq?'پیش‌فاکتور فعالی نیست.':'پیش‌فاکتوری با این جست‌وجو پیدا نشد.'));
   if(arch.length)h+='<details class="faq"><summary>بایگانی پیش‌فاکتورها (ردشده و منقضی) — '+fa(arch.length)+' مورد</summary><div class="list">'+cap(arch,proRow)+'</div><div class="acts"><button class="btn danger sm" data-act="proPurge">پاک‌کردن همه‌ی بایگانی</button></div></details>';
   return h;
 }
 function docsView(){
-  return '<div class="card"><div class="acts"><button class="btn pri" data-act="newPro">پیش‌فاکتور جدید</button></div>'+fld('جست‌وجو (شماره‌ی فاکتور، کارفرما، مبلغ یا تاریخ)','<input type="text" inputmode="search" id="dq" value="'+esc(ui.dq||'')+'" autocomplete="off" placeholder="مثلاً SBD-017 یا نام کارفرما">','dq')+'</div><div id="dq-list">'+docsList()+'</div>';
+  const F=ui.dfl||{},nf=['st','act','per'].filter(k=>F[k]&&F[k]!=='all').length+(F.sort&&F.sort!=='dd'?1:0);
+  return '<div class="card"><div class="acts"><button class="btn pri" data-act="newPro">پیش‌فاکتور جدید</button><button class="btn" data-act="quickInv">صدور فاکتور سریع</button></div>'+fld('جست‌وجو','<div class="srow"><input type="text" inputmode="search" id="dq" value="'+esc(ui.dq||'')+'" autocomplete="off" placeholder="نام، فامیل، شماره تماس، آدرس، شماره‌ی فاکتور، مبلغ…"><button class="btn sm" data-act="dfl" aria-label="فیلتر و ترتیب">فیلتر'+(nf?' ('+fa(nf)+')':'')+'</button></div>','dq')+'</div><div id="dq-list">'+docsList()+'</div>';
 }
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='dq'){ui.dq=e.target.value;const l=$('#dq-list');if(l)l.innerHTML=docsList()}});
 Object.assign(H,{
   newPro:d=>{const a=invActs();if(!a.length){toast('اول یک فعالیت فاکتوری بسازید');return}ui.invDraft=null;openProforma(d&&d.pid&&a.some(x=>x.id===d.pid)?d.pid:(a.find(x=>x.id===ui.pid)||a[0]).id)},
+  ropts:()=>{const isOv=ui.rmode==='over'||!P(ui.rpid);
+    openSheet('گزینه‌های گزارش',fld('محتوای گزارش',sel('ro-c',[['both','کارکرد و مالی'],['work','فقط کارکرد (بدون مبلغ)'],['money','فقط مالی']],ui.rcont||'both'),'ro-c')+
+      (isOv?fld('تفکیک نمای کلی',sel('ro-b',[['month','ماه به ماه'],['year','سال به سال'],['total','جمع کل']],ui.rbrk||'month'),'ro-b')+fld('سال',sel('ro-y',[['','همه‌ی سال‌ها']].concat(ovYears(ui.rpid||'all').map(y=>[String(y),fa(y)])),String(ui.ryear||'')),'ro-y'):''),
+      [{label:'اعمال',cls:'pri',fn:()=>{ui.rcont=val('ro-c');if($('#ro-b')){ui.rbrk=val('ro-b');ui.ryear=val('ro-y')}render()}}])},
+  rpick:()=>{
+    const build=q=>{q=nk(q).trim();const row=(id,t,sub)=>'<button class="row'+(ui.rpid===id?' sel':'')+'" data-rp="'+id+'"><span class="rt"><b>'+t+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></button>';
+      let o='';if(!q||nk('همه‌ی فعالیت‌ها').includes(q))o+=row('all','همه‌ی فعالیت‌ها','نمای کلی');
+      const grp=(title,cid,ps,cm)=>{const pm=ps.filter(x=>cm||nk(x.name).includes(q));if(!pm.length&&!cm)return '';return '<p class="lbl">'+esc(title)+'</p>'+(cid&&ps.length>1?row('c:'+cid,'همه‌ی فعالیت‌های این '+(((C(cid)||{}).kind)==='person'?'کارفرما':'مجموعه'),''):'')+pm.map(x=>row(x.id,esc(x.name)+(x.closed?' (بسته)':''),TYPE[x.type])).join('')};
+      const srt=L=>L.slice().sort((a,b)=>(!!a.closed-!!b.closed)||String(a.name).localeCompare(String(b.name),'fa'));
+      S.clients.filter(c=>S.projects.some(x=>x.clientId===c.id)).sort((a,b)=>String(a.name).localeCompare(String(b.name),'fa')).forEach(c=>{o+=grp((clientWord(c)+' '+c.name).trim(),c.id,srt(S.projects.filter(x=>x.clientId===c.id)),!q||nk(c.name).includes(q))});
+      const nc=srt(S.projects.filter(x=>!C(x.clientId)));if(nc.length)o+=grp('بدون کارفرما','',nc,false);
+      return o||'<p class="mut">موردی پیدا نشد.</p>'};
+    openSheet('انتخاب فعالیت','<input type="text" id="rp-q" inputmode="search" placeholder="جست‌وجوی نام فعالیت، شرکت یا شخص" autocomplete="off"><div class="rows" id="rp-l">'+build('')+'</div>',[]);
+    $('#sheetBody').oninput=e=>{if(e.target.id==='rp-q')$('#rp-l').innerHTML=build(e.target.value)};
+    $('#sheetBody').onclick=e=>{const b=e.target.closest('[data-rp]');if(!b)return;ui.rpid=b.dataset.rp;closeSheet();render();window.scrollTo(0,0)}},
+  dfl:()=>{const F=ui.dfl||{};openSheet('فیلتر و ترتیب',fld('ترتیب',sel('df-so',[['dd','تاریخ — تازه‌ترین'],['da','تاریخ — قدیمی‌ترین'],['ad','مبلغ — بیشتر'],['aa','مبلغ — کمتر'],['nm','نام مشتری — الفبا']],F.sort||'dd'),'df-so')+
+    fld('وضعیت',sel('df-st',[['all','همه'],['unpaid','وصول‌نشده'],['paid','وصول‌شده'],['pro','فقط پیش‌فاکتور']],F.st||'all'),'df-st')+
+    fld('بازه‌ی زمانی',sel('df-per',[['all','همه'],['m','این ماه'],['pm','ماه قبل'],['y','امسال'],['py','پارسال']],F.per||'all'),'df-per')+
+    fld('فعالیت',sel('df-act',[['','همه']].concat(S.projects.filter(p=>p.type==='invoice').map(p=>[p.id,p.name])),F.act||''),'df-act'),
+    [{label:'اعمال',cls:'pri',fn:()=>{ui.dfl={sort:val('df-so'),st:val('df-st'),per:val('df-per'),act:val('df-act')};render()}},{label:'پاک‌کردن فیلترها',fn:()=>{ui.dfl=null;render()}}])},
   openInvDoc:d=>openInvoiceView(d.id),openProDoc:d=>openProView(d.id),
   proPurge:()=>confirmSheet('همه‌ی پیش‌فاکتورهای ردشده و منقضی برای همیشه پاک شوند؟','پاک شوند',()=>{const n=PQ().filter(proArch).length;S.proformas=PQ().filter(q=>!proArch(q));saveS();render();toast(fa(n)+' پیش‌فاکتور پاک شد');return true})
 });
